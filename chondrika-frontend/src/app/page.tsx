@@ -84,6 +84,7 @@ const products = [
 ];
 
 const FB_PAGE = "https://web.facebook.com/ChondrikaOfficial";
+const FB_PAGE2 = "https://web.facebook.com/ChondrikaOfficial";
 
 /* ─────────────────────────────────────────────
    Tag colour mapping (using CSS vars / tailwind)
