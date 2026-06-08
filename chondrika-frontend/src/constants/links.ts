@@ -1,0 +1,1 @@
+export const FB_PAGE_Link = "https://web.facebook.com/ChondrikaOfficial";
