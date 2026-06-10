@@ -2,26 +2,41 @@
 // https://tailwindcss.com/docs/font-family
 import type { Metadata } from "next";
 import {
+  Inter,
   Playfair_Display,
-  Cormorant_Garamond,
+  Lora,
   JetBrains_Mono,
+  Hind_Siliguri,
 } from "next/font/google";
 import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
+import Footer from "@/components/shared/Footer";
+import Navbar from "@/components/shared/Navbar";
 
-const fontSans = Playfair_Display({
+const fontSans = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
+  variable: "--font-inter",
 });
 
-const fontSerif = Cormorant_Garamond({
+const fontSerif = Playfair_Display({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-playfair-display",
+});
+
+const fontLora = Lora({
+  subsets: ["latin"],
+  variable: "--font-lora",
 });
 
 const fontMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
+});
+
+const fontBengali = Hind_Siliguri({
+  subsets: ["bengali", "latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-hind-siliguri",
 });
 
 export const metadata: Metadata = {
@@ -37,10 +52,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${fontSans.variable} ${fontSerif.variable} ${fontMono.variable} antialiased`}
+        className={`${fontSans.variable} ${fontSerif.variable} ${fontLora.variable} ${fontMono.variable} ${fontBengali.variable} antialiased`}
       >
         <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID!} />
+        <Navbar/>
         {children}
+        <Footer/>
       </body>
     </html>
   );
