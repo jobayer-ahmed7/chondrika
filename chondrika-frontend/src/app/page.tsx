@@ -1,4 +1,5 @@
 
+import ContactSection from "@/components/home/ContactSection";
 import FeaturedCombo from "@/components/home/FeaturedCombo";
 import HeroSection from "@/components/home/HeroSection";
 import HowToOrder from "@/components/home/HowToOrder";
@@ -8,6 +9,7 @@ const Home = () => {
     <div>
       <HeroSection />
       <FeaturedCombo />
+      <ContactSection />
       <HowToOrder />
     </div>
   );

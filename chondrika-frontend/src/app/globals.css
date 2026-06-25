@@ -6,7 +6,7 @@
 
 :root {
   /* Exact Brand Colors from User Specification */
-  --background: #F7F3EE; /* cream */
+  --background: oklch(0.97 0.01 68); /* #F7F3EE *//* cream */
   --foreground: #2A0D5C; /* purple */
   
   --card: #FFFFFF; /* white */
@@ -15,10 +15,10 @@
   --popover: #FFFFFF;
   --popover-foreground: #2A0D5C;
   
-  --primary: #2A0D5C; /* purple */
+--primary: oklch(0.21 0.13 285);   /* #2A0D5C *//* purple */
   --primary-foreground: #FFFFFF;
   
-  --secondary: #C9A55A; /* gold */
+--secondary: oklch(0.72 0.13 68);  /* #C9A55A */ /* gold */
   --secondary-foreground: #2A0D5C;
   
   --muted: rgba(42, 13, 92, 0.05); /* very light purple tint */
@@ -127,7 +127,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif tracking-tight;
+    @apply tracking-tight;
   }
 
   ::selection {

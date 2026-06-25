@@ -1,10 +1,9 @@
-import React from 'react'
 
 function HeroCard({ height, label, price, fill, bg, borderColor }: { height: number, label: string, price: string, fill: string, bg: string, borderColor: string }) {
   return (
     <div
       style={{ height, background: bg, border: `0.5px solid ${borderColor}` }}
-      className="relative flex w-[100px] flex-col items-center justify-end overflow-hidden rounded-t-lg p-3"
+      className="relative flex w-25 flex-col items-center justify-end overflow-hidden rounded-t-lg p-3"
     >
       {/* Decorative saree shape */}
       <svg
@@ -43,17 +42,17 @@ const includesItems = [
 
 function IncludesStrip() {
   return (
-    <div className="flex items-center justify-between border-t border-secondary/20 bg-primary px-8 py-4.5 container mx-auto">
-      <span className="font-sans text-[10px] tracking-[0.2em] text-primary-foreground/40 uppercase">
+    <div className=" text-secondary flex flex-col lg:flex-row justify-between  px-8 py-4.5 container mx-auto ">
+      <p className="font-sans  tracking-[0.2em]  uppercase mb-3">
         প্রতিটি কম্বোতে
-      </span>
-      <div className="flex gap-7">
+      </p>
+      <div className="flex gap-3 flex-wrap lg:gap-7 text-primary-foreground/80">
         {includesItems.map((item) => (
           <div key={item.label} className="flex items-center gap-1.5">
-            <span className="text-base" aria-hidden="true">
+            <span className="" aria-hidden="true">
               {item.icon}
             </span>
-            <span className="font-sans text-[11px] text-primary-foreground/75">
+            <span className="font-sans text-[11px] ">
               {item.label}
             </span>
           </div>
@@ -65,8 +64,14 @@ function IncludesStrip() {
 
 const HeroSection = () => {
   return (
-    <div className="bg-primary">
-      <section className="flex min-h-[280px] items-end justify-between overflow-hidden container mx-auto px-8 pt-13 pb-0">
+    <div className="relative bg-primary overflow-hidden">
+      {/* Background Image Layer */}
+      <div
+        className="absolute inset-0 bg-[url('/hero-background.webp')] bg-cover bg-center bg-no-repeat opacity-30"
+        aria-hidden="true"
+      />
+
+      <section className="relative z-10 flex min-h-[55vh] items-center justify-between container mx-auto px-8 pt-13 pb-0">
         {/* Text */}
         <div className="flex-1 pb-12">
           <p className="mb-3.5 font-sans text-[11px] tracking-[0.3em] text-secondary uppercase">
@@ -78,7 +83,7 @@ const HeroSection = () => {
             <span className="text-secondary">তোমার গল্প</span>
           </h1>
           <p className="mb-7 max-w-[320px] font-sans text-[13px] leading-relaxed text-primary-foreground/60">
-            সাড়ে চোদ্দটি রঙে সাজানো শাড়ি কম্বো — শাড়ি, গহনা, চুড়ি, বিন্দি ও
+            বিভিন্ন রঙে সাজানো শাড়ি কম্বো — শাড়ি, গহনা, চুড়ি, বিন্দি ও
             মেহেদি একসাথে।
           </p>
           <div className="flex gap-3">
@@ -92,7 +97,7 @@ const HeroSection = () => {
         </div>
 
         {/* Product preview cards */}
-        <div className="flex shrink-0 items-end gap-3">
+        <div className="md:flex shrink-0 items-end gap-3 hidden">
           <HeroCard
             height={195}
             label="Katan Silk"
@@ -111,7 +116,9 @@ const HeroSection = () => {
           />
         </div>
       </section>
-      <IncludesStrip />
+      <div className="relative z-10">
+        <IncludesStrip />
+      </div>
     </div>
   );
 };
