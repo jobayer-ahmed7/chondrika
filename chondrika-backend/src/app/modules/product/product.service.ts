@@ -5,6 +5,12 @@ const getAllProductsFromDB = async () => {
   return products;
 };
 
+const getProductByIdFromDB = async (productId: string) => {
+    const product = await Product.findById(productId);
+    return product;
+}
+
 export const ProductService = {
   getAllProductsFromDB,
+  getProductByIdFromDB,
 };
