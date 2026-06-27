@@ -1,4 +1,5 @@
-import type { Server } from 'http';
+
+import { Server } from 'http';
 import app from './app';
 import config from './app/config';
 import mongoose from 'mongoose';
@@ -18,7 +19,6 @@ async function main() {
 }
 
 void main();
-
 
 // if unexpected error occurs, we will close the server and exit the process
 
