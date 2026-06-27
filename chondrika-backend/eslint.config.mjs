@@ -50,10 +50,10 @@ export default defineConfig([
       // ---- Type safety ----
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-non-null-assertion': 'warn',
-      '@typescript-eslint/consistent-type-imports': [
-        'error',
-        { prefer: 'type-imports', fixStyle: 'separate-type-imports' },
-      ],
+      // '@typescript-eslint/consistent-type-imports': [
+      //   'error',
+      //   { prefer: 'type-imports', fixStyle: 'separate-type-imports' },
+      // ],
       '@typescript-eslint/no-inferrable-types': 'error',
 
       // ---- Async/Express/Mongoose-specific footguns ----

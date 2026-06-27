@@ -1,0 +1,1 @@
+export const productCategories = ['katan-silk', 'half-silk'] as const;
