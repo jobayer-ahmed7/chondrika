@@ -1,10 +1,11 @@
 import { Types } from "mongoose";
+import { productCategories } from "./product.constant";
 
 
 export interface IProduct {
   _id: Types.ObjectId;
   name: string;                       // e.g. "অফ-হোয়াইট হাফ সিল্ক শড়ি কম্বো"
-  category: "katan-silk" | "half-silk";
+  category: typeof productCategories[number];  // "katan-silk" | "half-silk"
   price: number;                      // 1350 or 1450
   description: string;                // combo contents, Bengali, plain text
   comboIncludes: string[];            // ["ম্যাচিং ব্লাউজ পিস", "ভেলভেট চুড়ি", ...]

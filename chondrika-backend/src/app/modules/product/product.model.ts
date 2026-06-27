@@ -1,12 +1,13 @@
 import { model, Schema } from 'mongoose';
 import { IProduct } from './product.interface';
+import { productCategories } from './product.constant';
 
 const ProductSchema = new Schema<IProduct>(
   {
     name: { type: String, required: true, trim: true },
     category: {
       type: String,
-      enum: ['katan-silk', 'half-silk'],
+      enum: productCategories,
       required: true,
     },
     price: { type: Number, required: true, min: 0 },
