@@ -1,36 +1,16 @@
-"use client";
 
-import HeroSection from "@/components/home/HeroSection";
-import Navbar from "@/components/shared/Navbar";
-import NoticeBanner from "@/components/shared/NoticeBanner";
-import WhyChondrika from "@/components/home/WhyChondrika";
-import HomeCTA from "@/components/home/HomeCTA";
-import Footer from "@/components/shared/Footer";
+import ContactSection from "@/components/home/ContactSection";
 import FeaturedCombo from "@/components/home/FeaturedCombo";
+import HeroSection from "@/components/home/HeroSection";
+import HowToOrder from "@/components/home/HowToOrder";
 
 const Home = () => {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      {/* ── Navbar ──────────────────────────────── */}
-      <Navbar />
-
-      {/* ── Hero ────────────────────────────────── */}
+    <div>
       <HeroSection />
-
-      {/* ── Notice Banner ──────────────────────── */}
-      <NoticeBanner />
-
-      {/* ── Featured Combo ───────────────────────── */}
       <FeaturedCombo />
-
-      {/* ── Why Chondrika ───────────────────────── */}
-      <WhyChondrika />
-
-      {/* ── CTA ─────────────────────────────────── */}
-      <HomeCTA />
-
-      {/* ── Footer ──────────────────────────────── */}
-      <Footer />
+      <ContactSection />
+      <HowToOrder />
     </div>
   );
 };
