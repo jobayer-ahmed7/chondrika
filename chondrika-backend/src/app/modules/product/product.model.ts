@@ -32,10 +32,11 @@ const ProductSchema = new Schema<IProduct>(
   { timestamps: true },
 );
 
-
 // product model
 
 const Product = model<IProduct>('Product', ProductSchema);
 
 export default Product;
+
+
 

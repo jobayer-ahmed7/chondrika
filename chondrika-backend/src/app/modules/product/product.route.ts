@@ -1,9 +1,8 @@
 import { Router } from 'express';
+import { ProductController } from './product.controller';
 
 const ProductRouter = Router();
 
-ProductRouter.get('/', (req, res) => {
-  res.send('Product route is working!');
-});
+ProductRouter.get('/', ProductController.getAllProducts);
 
 export const ProductRoutes = ProductRouter;
