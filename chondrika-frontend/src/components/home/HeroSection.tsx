@@ -75,7 +75,7 @@ const HeroSection = () => {
         {/* Text */}
         <div className="flex-1 pb-12">
           <p className="mb-3.5 font-sans text-[11px] tracking-[0.3em] text-secondary uppercase">
-            নতুন কালেকশন ২০২৫
+            নতুন কালেকশন ২০২৬
           </p>
           <h1 className="mb-4 font-serif text-[38px] font-semibold leading-tight text-primary-foreground">
             প্রতিটি রঙে
