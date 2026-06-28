@@ -2,7 +2,7 @@ import { ObjectId } from 'mongoose';
 import { DeliveryStatus, PaymentMethods, PaymentStatuses } from './order.constant';
 
 export interface IOrder {
-  _id: ObjectId;
+  _id?: ObjectId;
   orderId: string; // e.g. CHN-001
   customer: {
     name: string;
