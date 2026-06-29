@@ -4,7 +4,7 @@ import FeaturedCombo from "@/components/home/FeaturedCombo";
 import HeroSection from "@/components/home/HeroSection";
 import HowToOrder from "@/components/home/HowToOrder";
 
-const Home = () => {
+const HomePage = () => {
   return (
     <div>
       <HeroSection />
@@ -15,4 +15,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default HomePage;

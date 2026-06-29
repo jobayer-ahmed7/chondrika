@@ -10,8 +10,6 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { GoogleTagManager } from "@next/third-parties/google";
-import Footer from "@/components/shared/Footer";
-import Navbar from "@/components/shared/Navbar";
 
 const fontSans = Inter({
   subsets: ["latin"],
@@ -55,9 +53,7 @@ export default function RootLayout({
         className={`${fontSans.variable} ${fontSerif.variable} ${fontLora.variable} ${fontMono.variable} ${fontBengali.variable} antialiased`}
       >
         <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID!} />
-        <Navbar/>
         {children}
-        <Footer/>
       </body>
     </html>
   );
