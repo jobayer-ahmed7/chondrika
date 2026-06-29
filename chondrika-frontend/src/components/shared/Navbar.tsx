@@ -1,9 +1,17 @@
 "use client";
 
-import { Heart, Search, ShoppingCart } from "lucide-react";
-import Image from "next/image";
+import { Menu, Search, ShoppingCart } from "lucide-react";
 import Link from "next/link";
-import {usePathname} from "next/navigation";
+import { usePathname } from "next/navigation";
+import AnimatedBrandLogo from "./AnimatedBrandLogo";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "../ui/sheet";
+import { useState } from "react";
 
 const Navbar = () => {
   const NavLinks = [
@@ -27,32 +35,64 @@ const Navbar = () => {
 
   const pathname = usePathname();
 
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
   return (
-    <nav className="bg-primary sticky top-0 z-50">
-      <div className=" flex items-center justify-between  px-8 py-3.5 container mx-auto">
-        {/* Brand */}
-        <Link href="/" className="flex items-center gap-2">
-          <Image
-            src="/logo.png"
-            alt="Chondrika Logo"
-            width={40}
-            height={40}
-            className="rounded-full"
-          />
-          <span className="font-sans text-2xl  font-semibold tracking-wider text-secondary">
-            চন্দ্রিকা
-          </span>
-        </Link>
+    <nav className="bg-primary sticky top-0 z-50 py-3.5 px-3">
+      <div className=" flex items-center justify-between   container mx-auto">
+        <div className="flex items-center gap-3">
+
+          {/* mobile navigation bar */}
+          <div className="md:hidden">
+
+          <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
+            <SheetTrigger >
+                <Menu className="text-primary-foreground/60" />
+            </SheetTrigger>
+            <SheetContent side="left" className="px-3">
+              <SheetHeader className=" text-left">
+                <SheetTitle className="text-xl font-semibold text-primary">
+                  <AnimatedBrandLogo size={35} textClassName="text-lg" />
+                </SheetTitle>
+              </SheetHeader>
+
+              <nav className="flex flex-col gap-2">
+                {NavLinks.map((link) => {
+                  const isActive = pathname === link.href;
+
+                  return (
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setMobileNavOpen(false)}
+                      className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                        isActive
+                          ? "bg-primary text-secondary"
+                          : "text-foreground hover:bg-accent hover:text-accent-foreground"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </SheetContent>
+          </Sheet>
+          </div>
+          {/* Brand */}
+          <AnimatedBrandLogo size={35} />
+        </div>
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-7">
           {NavLinks.map((link, i) => (
-            
             <Link
               href={link.href}
               key={i}
               className={`cursor-pointer bg-none border-none p-0 text-sm transition-colors hover:text-secondary ${
-                pathname === link.href ? "text-secondary" : "text-primary-foreground/60"
+                pathname === link.href
+                  ? "text-secondary"
+                  : "text-primary-foreground/60"
               }`}
             >
               {link.label}
@@ -64,8 +104,6 @@ const Navbar = () => {
         <div className="flex items-center gap-4">
           {/* Search icon */}
           <Search className="text-primary-foreground/60" size={18} />
-          {/* Heart icon */}
-          <Heart className="text-primary-foreground/60" size={18} />
 
           {/*cart */}
           <ShoppingCart className="text-primary-foreground/60" size={18} />
