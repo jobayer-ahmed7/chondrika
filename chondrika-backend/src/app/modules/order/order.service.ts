@@ -4,7 +4,7 @@ import Order from './order.model';
 const getAllOrdersFromDB = async () => {
   const orders = await Order.find();
   return orders;
-};
+}; 
 
 const createOrderIntoDB = async (orderData: IOrder) => {
   const newOrder =  Order.create(orderData);

@@ -11,6 +11,6 @@ const getProductByIdFromDB = async (productId: string) => {
 }
 
 export const ProductService = {
-  getAllProductsFromDB,
+  getAllProductsFromDB, 
   getProductByIdFromDB,
 };
