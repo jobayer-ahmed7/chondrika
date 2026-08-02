@@ -9,6 +9,7 @@ import {
   Hind_Siliguri,
 } from "next/font/google";
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 import { GoogleTagManager } from "@next/third-parties/google";
 
 const fontSans = Inter({
@@ -54,6 +55,7 @@ export default function RootLayout({
       >
         <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID!} />
         {children}
+        <Toaster />
       </body>
     </html>
   );

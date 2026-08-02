@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
+import { toast } from "sonner";
 import {
   Card,
   CardHeader,
@@ -45,11 +46,12 @@ export default function RegisterPage() {
     // Mock successful registration
     console.log(data);
     setIsSuccess(true);
+    toast.success("অ্যাকাউন্ট তৈরি সফল হয়েছে!");
   };
 
   const handleGoogleLogin = () => {
     // Mock Google Login trigger
-    alert("গুগল দিয়ে সাইন-ইন করার ফিচারটি শীঘ্রই যুক্ত করা হচ্ছে!");
+    toast.info("গুগল দিয়ে সাইন-ইন করার ফিচারটি শীঘ্রই যুক্ত করা হচ্ছে!");
   };
 
   return (
@@ -72,7 +74,7 @@ export default function RegisterPage() {
                   <Input
                     id="name"
                     type="text"
-                    placeholder="Ex: Sabbir Rahman"
+                    placeholder="EX: Sabbir Rahman"
                     className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20"
                     {...register("name", {
                       required: "নাম অবশ্যই দিতে হবে",
@@ -99,13 +101,13 @@ export default function RegisterPage() {
                   <Input
                     id="phone"
                     type="tel"
-                    placeholder="Ex: 015XXXXXXXX"
+                    placeholder="EX: 015XXXXXXXX"
                     className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20"
                     {...register("phone", {
                       required: "মোবাইল নম্বর অবশ্যই দিতে হবে",
                       pattern: {
                         value: /^(01[3-9]\d{8})$/,
-                        message: "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (উদাঃ 015XXXXXXXX)",
+                        message: "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (EX: 015XXXXXXXX)",
                       },
                     })}
                   />
@@ -193,7 +195,7 @@ export default function RegisterPage() {
 
                 {/* Login Page Link */}
                 <p className="text-center text-xs text-muted-foreground mt-4">
-                  ইতিমধ্যে অ্যাকাউন্ট আছে?{" "}
+                   অ্যাকাউন্ট আছে?{" "}
                   <Link
                     href="/login"
                     className="font-medium text-secondary hover:text-secondary-foreground transition-colors hover:underline"
