@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { Eye, EyeOff } from "lucide-react";
 import {
   Card,
   CardHeader,
@@ -14,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { GoogleIcon } from "@/assets/icons";
+import { signIn } from "next-auth/react";
 
 type LoginFormValues = {
   phone: string;
@@ -22,6 +24,7 @@ type LoginFormValues = {
 
 export default function LoginPage() {
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [loginError, setLoginError] = useState("");
 
   const {
@@ -51,8 +54,7 @@ export default function LoginPage() {
   };
 
   const handleGoogleLogin = () => {
-    // Mock Google Login trigger
-    toast.info("গুগল দিয়ে সাইন-ইন করার ফিচারটি শীঘ্রই যুক্ত করা হচ্ছে!");
+   signIn("google", { callbackUrl: "/admin" });
   };
 
   return (
@@ -107,19 +109,28 @@ export default function LoginPage() {
                     পাসওয়ার্ড
                   </Label>
                 </div>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="আপনার পাসওয়ার্ড লিখুন"
-                  className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20"
-                  {...register("password", {
-                    required: "পাসওয়ার্ড অবশ্যই দিতে হবে",
-                    minLength: {
-                      value: 6,
-                      message: "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে",
-                    },
-                  })}
-                />
+                <div className="relative">
+  <Input
+    id="password"
+    type={showPassword ? "text" : "password"}
+    placeholder="আপনার পাসওয়ার্ড লিখুন"
+    className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20 pr-10"
+    {...register("password", {
+      required: "পাসওয়ার্ড অবশ্যই দিতে হবে",
+      minLength: {
+        value: 6,
+        message: "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে",
+      },
+    })}
+  />
+  <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+    className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
+  >
+    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+  </button>
+</div>
                 {errors.password && (
                   <p className="text-xs font-medium text-destructive mt-0.5">
                     {errors.password.message}

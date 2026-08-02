@@ -43,6 +43,9 @@ const Footer = () => {
         </a>
       </div>
     </footer>
+  <div className="flex justify-center items-center text-sm ">
+      <a className="text-secondary mb-3" target="_blank" rel="noopener noreferrer" href="https://www.jobayerahmed.com/">Developed by Jobayer Ahmed</a>
+    </div>
     </div>
   );
 }

@@ -11,10 +11,27 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "../ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useState } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import { signOut } from "next-auth/react";
 
-const Navbar = () => {
+type UserProps = {
+  user?: {
+    name?: string | null;
+    email?: string | null;
+    image?: string | null;
+  } | null;
+};
+
+const Navbar = ({ session }: { session: UserProps | null }) => {
   const NavLinks = [
     {
       label: "হোম",
@@ -102,16 +119,48 @@ const Navbar = () => {
         {/* Actions */}
         <div className="flex items-center gap-4 text-primary-foreground/60">
           {/* user */}
-          <User size={18}/>
-          <Avatar className="w-5 h-5">
-            <AvatarImage src="https://github.com/shadcn.png" alt="@shadcn" />
-            <AvatarFallback>You</AvatarFallback>
-          </Avatar>
+
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              {session?.user ? (
+                <Avatar className="w-5 h-5">
+                  <AvatarImage
+                    src="https://github.com/shadcn.png"
+                    alt="@shadcn"
+                  />
+                  <AvatarFallback>You</AvatarFallback>
+                </Avatar>
+              ) : (
+                <User size={18} />
+              )}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuGroup>
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+
+                {session?.user ? (
+                  <DropdownMenuGroup>
+                  <DropdownMenuItem>
+                    <Link href="/customer">My Orders</Link>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => signOut()}>
+                    Logout
+                  </DropdownMenuItem>
+                   </DropdownMenuGroup>
+                ) : (
+                  <DropdownMenuItem>
+                    <Link href="/login">লগইন করুন </Link>
+                  </DropdownMenuItem>
+                )}
+              </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           {/* Search icon */}
-          <Search  size={18} />
+          <Search size={18} />
 
           {/*cart */}
-          <ShoppingCart  size={18} />
+          <ShoppingCart size={18} />
           {/* <button className="cursor-pointer rounded bg-secondary px-4.5 py-2 text-xs font-semibold text-primary transition-opacity hover:opacity-90">
             লগইন করুন
           </button> */}

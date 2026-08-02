@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { Eye, EyeOff } from "lucide-react";
 import {
   Card,
   CardHeader,
@@ -24,6 +25,8 @@ type RegisterFormValues = {
 
 export default function RegisterPage() {
   const [isSuccess, setIsSuccess] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const {
     register,
@@ -123,19 +126,28 @@ export default function RegisterPage() {
                   <Label htmlFor="password" className="text-sm font-medium text-primary">
                     পাসওয়ার্ড
                   </Label>
-                  <Input
-                    id="password"
-                    type="password"
-                    placeholder="অন্তত ৬টি ক্যারেক্টার"
-                    className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20"
-                    {...register("password", {
-                      required: "পাসওয়ার্ড অবশ্যই দিতে হবে",
-                      minLength: {
-                        value: 6,
-                        message: "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে",
-                      },
-                    })}
-                  />
+                  <div className="relative">
+                    <Input
+                      id="password"
+                      type={showPassword ? "text" : "password"}
+                      placeholder="অন্তত ৬টি ক্যারেক্টার"
+                      className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20 pr-10"
+                      {...register("password", {
+                        required: "পাসওয়ার্ড অবশ্যই দিতে হবে",
+                        minLength: {
+                          value: 6,
+                          message: "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে",
+                        },
+                      })}
+                    />
+  <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+    className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
+  >
+    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+  </button>
+                  </div>
                   {errors.password && (
                     <p className="text-xs font-medium text-destructive mt-0.5">
                       {errors.password.message}
@@ -148,17 +160,26 @@ export default function RegisterPage() {
                   <Label htmlFor="confirmPassword" className="text-sm font-medium text-primary">
                     পাসওয়ার্ড নিশ্চিত করুন
                   </Label>
-                  <Input
-                    id="confirmPassword"
-                    type="password"
-                    placeholder="পাসওয়ার্ডটি আবার লিখুন"
-                    className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20"
-                    {...register("confirmPassword", {
-                      required: "পাসওয়ার্ড নিশ্চিত করুন",
-                      validate: (value) =>
-                        value === passwordValue || "পাসওয়ার্ড দুটি মেলেনি",
-                    })}
-                  />
+                  <div className="relative">
+                    <Input
+                      id="confirmPassword"
+                      type={showConfirmPassword ? "text" : "password"}
+                      placeholder="পাসওয়ার্ডটি আবার লিখুন"
+                      className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20 pr-10"
+                      {...register("confirmPassword", {
+                        required: "পাসওয়ার্ড নিশ্চিত করুন",
+                        validate: (value) =>
+                          value === passwordValue || "পাসওয়ার্ড দুটি মেলেনি",
+                      })}
+                    />
+  <button
+    type="button"
+    onClick={() => setShowPassword(!showPassword)}
+    className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
+  >
+    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+  </button>
+                  </div>
                   {errors.confirmPassword && (
                     <p className="text-xs font-medium text-destructive mt-0.5">
                       {errors.confirmPassword.message}
