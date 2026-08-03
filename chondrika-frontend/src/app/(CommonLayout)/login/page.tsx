@@ -18,7 +18,7 @@ import { GoogleIcon } from "@/assets/icons";
 import { signIn } from "next-auth/react";
 
 type LoginFormValues = {
-  phone: string;
+  email: string;
   password: string;
 };
 
@@ -34,7 +34,7 @@ export default function LoginPage() {
   } = useForm<LoginFormValues>({
     mode: "onChange",
     defaultValues: {
-      phone: "",
+      email: "",
       password: "",
     },
   });
@@ -48,8 +48,6 @@ export default function LoginPage() {
       console.log(data);
       setIsLoading(false);
       toast.success("লগইন সফল হয়েছে!");
-      // On failure you'd do: setLoginError("ফোন নম্বর অথবা পাসওয়ার্ড সঠিক নয়");
-      // toast.error("লগইন ব্যর্থ হয়েছে");
     }, 800);
   };
 
@@ -77,27 +75,27 @@ export default function LoginPage() {
                 </div>
               )}
 
-              {/* Phone Field */}
+              {/* Email Field */}
               <div className="space-y-1">
-                <Label htmlFor="phone" className="text-sm font-medium text-primary">
-                  মোবাইল নম্বর
+                <Label htmlFor="email" className="text-sm font-medium text-primary">
+                  ই-মেইল
                 </Label>
                 <Input
-                  id="phone"
-                  type="tel"
-                  placeholder="EX: 015XXXXXXXX"
+                  id="email"
+                  type="email"
+                  placeholder="EX: example@gmail.com"
                   className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20"
-                  {...register("phone", {
-                    required: "মোবাইল নম্বর অবশ্যই দিতে হবে",
+                  {...register("email", {
+                    required: "ই-মেইল অবশ্যই দিতে হবে",
                     pattern: {
-                      value: /^(01[3-9]\d{8})$/,
-                      message: "সঠিক ১১ ডিজিটের মোবাইল নম্বর দিন (EX: 015XXXXXXXX)",
+                      value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+                      message: "সঠিক ই-মেইল দিন",
                     },
                   })}
                 />
-                {errors.phone && (
+                {errors.email && (
                   <p className="text-xs font-medium text-destructive mt-0.5">
-                    {errors.phone.message}
+                    {errors.email.message}
                   </p>
                 )}
               </div>
