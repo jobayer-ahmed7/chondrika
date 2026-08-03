@@ -7,4 +7,4 @@ OrderRouter.get("/", OrderController.getAllOrders)
 
 OrderRouter.post("/", OrderController.createOrder)
 
-export const OrderRoutes = OrderRouter 
+export const OrderRoutes = OrderRouter
