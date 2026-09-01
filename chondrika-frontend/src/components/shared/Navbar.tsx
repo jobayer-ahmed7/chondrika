@@ -41,14 +41,6 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
       label: "কালেকশন",
       href: "/products",
     },
-    {
-      label: "কম্বো দেখুন",
-      href: "/combos",
-    },
-    {
-      label: "যোগাযোগ",
-      href: "/contact",
-    },
   ];
 
   const pathname = usePathname();

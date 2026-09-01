@@ -10,7 +10,7 @@ const AdminDashboardPage = async () => {
   return (
     <div>
         <h1>Admin Dashboard</h1>
-        {session.user?.name}
+        {session?.user?.name}
     </div>
   )
 }

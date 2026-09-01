@@ -56,6 +56,7 @@ export default function RegisterPage() {
   const [isVerifyingOtp, setIsVerifyingOtp] = useState(false);
   const [otp, setOtp] = useState("");
   const [otpError, setOtpError] = useState("");
+  const [resendTimer, setResendTimer] = useState(0);
 
   const pendingData = useRef<RegisterFormValues | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);

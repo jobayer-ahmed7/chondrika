@@ -1,25 +1,78 @@
 "use client";
 
-import { Clock1Icon, Clock4Icon } from "lucide-react";
+import { useState } from "react";
+import {
+  Clock,
+  PhoneCall,
+  Check,
+  Copy,
+  ArrowUpRight,
+  ShieldCheck,
+  Truck,
+  HeartHandshake,
+} from "lucide-react";
+import {
+  FB_PAGE_Link,
+  INSTAGRAM_Link,
+  WHATSAPP_Link,
+} from "@/constants/links";
 
-// ─────────────────────────────────────────────
-//  চন্দ্রিকা — Contact Section
-//  Replace the href values and phone number
-//  before going live.
-// ─────────────────────────────────────────────
+interface ContactChannel {
+  id: string;
+  name: string;
+  handle: string;
+  badge: string;
+  desc: string;
+  ctaText: string;
+  href: string;
+  iconBg: string;
+  isExternal: boolean;
+  icon: React.ReactNode;
+}
 
-const channels = [
+const contactChannels: ContactChannel[] = [
+  {
+    id: "whatsapp",
+    name: "হোয়াটসঅ্যাপ (WhatsApp)",
+    handle: "+880 1571-082103",
+    badge: "সবচেয়ে দ্রুত",
+    desc: "কম্বোর ছবি, রঙ বা যেকোনো তথ্যের জন্য সরাসরি চ্যাট করুন।",
+    ctaText: "হোয়াটসঅ্যাপে চ্যাট",
+    href: WHATSAPP_Link,
+    iconBg: "rgba(37,211,102,0.12)",
+    isExternal: true,
+    icon: (
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="h-6 w-6"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" fill="#25D366" />
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
+          fill="#fff"
+        />
+      </svg>
+    ),
+  },
   {
     id: "messenger",
-    name: "Facebook Messenger",
+    name: "ফেসবুক মেসেঞ্জার",
     handle: "@ChondrikaOfficial",
-    desc: "অর্ডার দিন, রঙ বাছুন, দাম জানুন — সরাসরি Messenger-এ।",
-    cta: "মেসেজ করুন",
-    href: "https://m.me/ChondrikaOfficial",
-    bottomBar: "#0084FF",
-    iconBg: "rgba(0,132,255,0.15)",
+    badge: "২৪/৭ সক্রিয়",
+    desc: "অর্ডার কনফার্মেশন ও ডেলিভারি আপডেটের জন্য মেসেজ দিন।",
+    ctaText: "মেসেজ পাঠান",
+    href: FB_PAGE_Link,
+    iconBg: "rgba(0,132,255,0.12)",
+    isExternal: true,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="h-6 w-6"
+        aria-hidden="true"
+      >
         <path
           d="M12 2C6.477 2 2 6.145 2 11.259c0 2.824 1.27 5.348 3.29 7.103V22l3.007-1.653c.803.222 1.654.341 2.703.341 5.523 0 10-4.145 10-9.259S17.523 2 12 2z"
           fill="#0084FF"
@@ -33,17 +86,30 @@ const channels = [
   },
   {
     id: "instagram",
-    name: "Instagram DM",
+    name: "ইনস্টাগ্রাম DM",
     handle: "@ChondrikaOfficial",
-    desc: "ছবি দেখুন, রঙ পছন্দ করুন, সরাসরি DM-এ অর্ডার করুন।",
-    cta: "DM করুন",
-    href: "https://instagram.com/ChondrikaOfficial",
-    bottomBar: "linear-gradient(90deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)",
-    iconBg: "rgba(220,39,67,0.15)",
+    badge: "নতুন কালেকশন",
+    desc: "শাড়ির রিলস, গ্রাহক রিভিউ ও ফটো দেখতে ফলো করুন।",
+    ctaText: "ইনস্টাগ্রামে ভিজিট",
+    href: INSTAGRAM_Link,
+    iconBg: "rgba(225,48,108,0.12)",
+    isExternal: true,
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6" aria-hidden="true">
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className="h-6 w-6"
+        aria-hidden="true"
+      >
         <defs>
-          <linearGradient id="ig" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+          <linearGradient
+            id="ig-grad-clean"
+            x1="2"
+            y1="22"
+            x2="22"
+            y2="2"
+            gradientUnits="userSpaceOnUse"
+          >
             <stop stopColor="#F09433" />
             <stop offset="0.25" stopColor="#E6683C" />
             <stop offset="0.5" stopColor="#DC2743" />
@@ -51,163 +117,170 @@ const channels = [
             <stop offset="1" stopColor="#BC1888" />
           </linearGradient>
         </defs>
-        <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig)" />
-        <circle cx="12" cy="12" r="4.5" stroke="#fff" strokeWidth="1.5" fill="none" />
+        <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#ig-grad-clean)" />
+        <circle
+          cx="12"
+          cy="12"
+          r="4.5"
+          stroke="#fff"
+          strokeWidth="1.5"
+          fill="none"
+        />
         <circle cx="17" cy="7" r="1" fill="#fff" />
       </svg>
     ),
   },
   {
-    id: "whatsapp",
-    name: "WhatsApp",
-    handle: "+880 1X-XXXX-XXXX",   // ← replace with real number
-    desc: "দ্রুত অর্ডার বা জরুরি প্রশ্নের জন্য WhatsApp-এ নক করুন।",
-    cta: "চ্যাট করুন",
-    href: "https://wa.me/8801XXXXXXXXX", // ← replace with real number
-    bottomBar: "#25D366",
-    iconBg: "rgba(37,211,102,0.15)",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6" aria-hidden="true">
-        <circle cx="12" cy="12" r="10" fill="#25D366" />
-        <path
-          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"
-          fill="#fff"
-        />
-      </svg>
-    ),
-  },
-  {
-    id: "tiktok",
-    name: "TikTok",
-    handle: "@ChondrikaOfficial",
-    desc: "আমাদের রিলস দেখুন, কমেন্ট করুন বা DM-এ অর্ডার করুন।",
-    cta: "ফলো করুন",
-    href: "https://tiktok.com/@ChondrikaOfficial",
-    bottomBar: "#EE1D52",
-    iconBg: "rgba(238,29,82,0.15)",
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" className="w-6 h-6" aria-hidden="true">
-        <path
-          d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.95a8.16 8.16 0 0 0 4.77 1.52V7.01a4.85 4.85 0 0 1-1-.32z"
-          fill="#EE1D52"
-        />
-        <path
-          d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.95a8.16 8.16 0 0 0 4.77 1.52V7.01a4.85 4.85 0 0 1-1-.32z"
-          fill="#69C9D0"
-          opacity="0.4"
-        />
-      </svg>
-    ),
+    id: "phone",
+    name: "হটলাইন সাপোর্ট",
+    handle: "+880 1571-082103",
+    badge: "সকাল ৯টা - রাত ১১টা",
+    desc: "জরুরি প্রয়োজনে সরাসরি কল করে পরামর্শ নিন।",
+    ctaText: "সরাসরি কল দিন",
+    href: "tel:+8801571082103",
+    iconBg: "rgba(201,165,90,0.15)",
+    isExternal: false,
+    icon: <PhoneCall className="h-6 w-6 text-secondary" />,
   },
 ];
 
-// ── Arrow icon ───────────────────────────────
-function ArrowRight() {
+export default function ContactSection() {
+  const [copied, setCopied] = useState(false);
+  const phoneNumber = "+8801571082103";
+
+  const handleCopyPhone = () => {
+    navigator.clipboard.writeText(phoneNumber);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C9A55A" strokeWidth="2" aria-hidden="true">
-      <path d="M5 12h14M12 5l7 7-7 7" />
-    </svg>
-  );
-}
+    <section className="py-12 sm:py-16">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Eyebrow and Heading */}
+        <div className="mb-8 sm:mb-12">
+          <div className="flex items-center gap-2.5 mb-2.5">
+            <div className="h-px w-7 bg-secondary" />
+            <span className="font-sans text-[10px] tracking-[0.3em] text-secondary uppercase">
+              যোগাযোগ ও সহায়তা
+            </span>
+          </div>
 
-// ── Clock icon ───────────────────────────────
-function ClockIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C9A55A" strokeWidth="1.5" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 6v6l4 2" />
-    </svg>
-  );
-}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
+                আমাদের সাথে <span className="text-secondary">কথা বলুন</span>
+              </h2>
+              <p className="font-sans text-xs sm:text-sm text-muted-foreground mt-2 max-w-xl leading-relaxed">
+                শাড়ির কম্বো পছন্দ, ফেব্রিক যাচাই বা ডেলিভারি তথ্য — আপনার পছন্দের প্ল্যাটফর্মে মেসেজ দিন।
+              </p>
+            </div>
 
-// ── Channel Card ─────────────────────────────
-const ChannelCard = ({ channel }) => {
-  return (
-    <a
-      href={channel.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="group relative flex flex-col gap-3 rounded-2xl p-5 overflow-hidden
-                 border border-white/10 bg-white/5
-                 hover:bg-white/10 hover:border-[#C9A55A]/40
-                 transition-all duration-200 hover:-translate-y-1 no-underline"
-    >
-      {/* Bottom bar accent on hover */}
-      <div
-        className="absolute bottom-0 left-0 right-0 h-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
-        style={{ background: channel.bottomBar }}
-      />
+            {/* Live Response Pill */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1.5 text-xs text-foreground self-start md:self-auto">
+              <Clock className="h-3.5 w-3.5 text-secondary" />
+              <span>গড় রেসপন্স টাইম: <strong className="text-secondary font-semibold">৫–১৫ মিনিট</strong></span>
+            </div>
+          </div>
+        </div>
 
-      {/* Icon */}
-      <div
-        className="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0"
-        style={{ background: channel.iconBg }}
-      >
-        {channel.icon}
+        {/* Channel Cards Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8">
+          {contactChannels.map((channel) => (
+            <a
+              key={channel.id}
+              href={channel.href}
+              target={channel.isExternal ? "_blank" : undefined}
+              rel={channel.isExternal ? "noopener noreferrer" : undefined}
+              className="group relative flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/60 hover:shadow-lg hover:shadow-primary/5"
+            >
+              {/* Top Row: Icon + Badge */}
+              <div>
+                <div className="flex items-center gap-2 justify-between mb-4">
+                  <div
+                    className="flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-108"
+                    style={{ background: channel.iconBg }}
+                  >
+                    {channel.icon}
+                  </div>
+                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-medium text-foreground/80 border border-border ">
+                    {channel.badge}
+                  </span>
+                </div>
+
+                <h3 className="font-sans text-base font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
+                  {channel.name}
+                </h3>
+                <p className="font-mono text-xs text-muted-foreground mb-2 tracking-wide">
+                  {channel.handle}
+                </p>
+                <p className="font-sans text-xs text-muted-foreground leading-relaxed line-clamp-2 mb-4">
+                  {channel.desc}
+                </p>
+              </div>
+
+              {/* Bottom Action Trigger */}
+              <div className="flex items-center justify-between pt-3 border-t border-border/60 mt-auto">
+                <span className="text-xs font-medium text-secondary group-hover:underline">
+                  {channel.ctaText}
+                </span>
+                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-muted text-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-secondary group-hover:text-secondary-foreground">
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        {/* Bottom Utility Strip & Assurances */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4 rounded-2xl border border-border/80 bg-card p-4 sm:p-5">
+          {/* Quick Hotline action */}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs font-medium text-muted-foreground">
+              সরাসরি কল করতে চান?
+            </span>
+            <a
+              href="tel:+8801571082103"
+              className="font-mono text-xs font-semibold text-foreground hover:text-primary"
+            >
+              +880 1571-082103
+            </a>
+            <button
+              type="button"
+              onClick={handleCopyPhone}
+              className="inline-flex items-center gap-1 rounded-lg border border-border bg-muted/60 px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted transition cursor-pointer"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3 w-3 text-emerald-600" />
+                  <span className="text-emerald-600">কপি হয়েছে!</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3 w-3 text-muted-foreground" />
+                  <span>নম্বর কপি</span>
+                </>
+              )}
+            </button>
+          </div>
+
+          {/* Key Assurances */}
+          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-muted-foreground border-t md:border-t-0 border-border/60 pt-3 md:pt-0 w-full md:w-auto">
+            <div className="flex items-center gap-1.5">
+              <Truck className="h-3.5 w-3.5 text-secondary" />
+              <span>সারাদেশে হোম ডেলিভারি</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <ShieldCheck className="h-3.5 w-3.5 text-secondary" />
+              <span>ক্যাশ অন ডেলিভারি</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <HeartHandshake className="h-3.5 w-3.5 text-secondary" />
+              <span>সহজ এক্সচেঞ্জ</span>
+            </div>
+          </div>
+        </div>
       </div>
-
-      {/* Body */}
-      <div className="flex-1">
-        <p className="text-sm font-semibold text-white mb-0.5">{channel.name}</p>
-        <p className="text-[11px] text-white/40 mb-2">{channel.handle}</p>
-        <p className="text-xs text-white/60 leading-relaxed hidden sm:block">{channel.desc}</p>
-      </div>
-
-      {/* CTA row */}
-      <div className="flex items-center justify-between border-t border-white/[0.08] pt-3 mt-1">
-        <span className="text-[11px] text-[#C9A55A] tracking-wide">{channel.cta}</span>
-        <ArrowRight />
-      </div>
-    </a>
-  );
-}
-
-// ── Contact Section ──────────────────────────
-const ContactSection = () => {
-  return (
-    <div className="bg-primary/90">
-      <section className=" px-6 py-14 sm:px-8 sm:py-16 container mx-auto">
-
-      {/* Eyebrow */}
-      <div className="flex items-center gap-2.5 mb-3">
-        <div className="w-7 h-px bg-[#C9A55A]" />
-        <span className="text-[11px] tracking-[3px] uppercase text-[#C9A55A]">
-          যোগাযোগ করুন
-        </span>
-      </div>
-
-      {/* Heading */}
-      <h2 className="text-3xl sm:text-4xl font-semibold text-white leading-snug mb-3">
-        আমাদের সাথে{" "}
-        <span className="text-[#C9A55A]">কথা বলুন</span>
-      </h2>
-
-      {/* Subtitle */}
-      <p className="text-sm text-white/55 leading-relaxed max-w-lg mb-10">
-        অর্ডার, রঙ বা কম্বো নিয়ে যেকোনো প্রশ্ন — আপনার পছন্দের প্ল্যাটফর্মে মেসেজ করুন।
-        আমরা দ্রুত সাড়া দিই।
-      </p>
-
-      {/* Channel Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10">
-        {channels.map((ch) => (
-          <ChannelCard key={ch.id} channel={ch} />
-        ))}
-      </div>
-
-      {/* Response time strip */}
-      <div className="flex items-center gap-3 bg-[#C9A55A]/[0.08] justify-center border border-[#C9A55A]/20 rounded-xl px-5 py-4">
-        <Clock4Icon className="text-white/60"/>
-        <p className="text-xs text-white/60 leading-relaxed">
-          সাধারণত{" "}
-          <strong className="text-[#C9A55A] font-semibold">১–২ ঘণ্টার মধ্যে</strong>{" "}
-          সাড়া দেওয়া হয় 
-        </p>
-      </div>
-
     </section>
-    </div>
   );
 }
-
-export default ContactSection;
