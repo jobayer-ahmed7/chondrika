@@ -4,9 +4,9 @@ import { notFound } from "next/navigation";
 import { fetchAllProducts, fetchProductById } from "@/services/product.service";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductCard from "@/components/products/ProductCard";
+import ProductDetailActions from "@/components/products/ProductDetailActions";
 import { formatPriceBDT, getCategoryLabel, toBengaliNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { WHATSAPP_Link, FB_PAGE_Link } from "@/constants/links";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -18,12 +18,10 @@ import {
 import {
   CheckCircle2,
   HeartHandshake,
-  MessageCircle,
   PackageCheck,
   ShieldCheck,
   Sparkles,
   Truck,
-  ExternalLink,
   ArrowLeft,
 } from "lucide-react";
 
@@ -68,14 +66,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const relatedProducts = allProducts
     .filter((p) => p._id !== product._id && p.category === product.category)
     .slice(0, 4);
-
-  const orderMessage = encodeURIComponent(
-    `হ্যালো! আমি চন্দ্রীকা থেকে "${product.name}" (মূল্য: ${formatPriceBDT(
-      product.price
-    )}) কম্বোটি অর্ডার করতে চাই। স্টক বা ডেলিভারি প্রক্রিয়া সম্পর্কে বিস্তারিত জানাবেন দয়া করে।`
-  );
-
-  const whatsappUrl = `${WHATSAPP_Link}?text=${orderMessage}`;
 
   return (
     <main className="min-h-screen  pb-20">
@@ -205,34 +195,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </div>
             )}
 
-            {/* Action Buttons */}
-            <div className="space-y-3.5 pt-2">
-              <h3 className="font-sans text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                সহজে অর্ডার সম্পন্ন করুন
-              </h3>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2.5 rounded-2xl bg-emerald-600 px-5 py-4 text-sm font-semibold text-white shadow-md transition-all hover:bg-emerald-700 hover:shadow-lg"
-                >
-                  <MessageCircle className="h-5 w-5" />
-                  <span>হোয়াটসঅ্যাপে অর্ডার করুন</span>
-                </a>
-
-                <a
-                  href={FB_PAGE_Link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-2.5 rounded-2xl bg-primary px-5 py-4 text-sm font-semibold text-primary-foreground shadow-md transition-all hover:bg-primary/90 hover:shadow-lg"
-                >
-                  <ExternalLink className="h-5 w-5 text-secondary" />
-                  <span>ফেসবুকে মেসেজ দিন</span>
-                </a>
-              </div>
-            </div>
+            {/* Add to Cart & Ordering Actions */}
+            <ProductDetailActions product={product} />
 
             {/* Guarantees / Badges */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-border/60">

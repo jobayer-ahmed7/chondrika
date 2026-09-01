@@ -6,8 +6,9 @@ import { useState } from "react";
 import { IProduct } from "@/types/product";
 import { formatPriceBDT, getCategoryLabel } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { Eye, MessageCircle, Package, Sparkles } from "lucide-react";
+import { Eye, MessageCircle, Package, ShoppingCart, Sparkles } from "lucide-react";
 import { WHATSAPP_Link } from "@/constants/links";
+import { useCartStore } from "@/store/useCartStore";
 
 interface ProductCardProps {
   product: IProduct;
@@ -16,6 +17,7 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const [imageError, setImageError] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const addItem = useCartStore((state) => state.addItem);
 
   const displayImage =
     !imageError && (product.mainImage || (product.images && product.images[0]))
@@ -30,6 +32,12 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   const whatsappUrl = `${WHATSAPP_Link}?text=${orderMessage}`;
   const productDetailUrl = `/products/${product._id}`;
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addItem(product, 1);
+  };
 
   return (
     <div
@@ -128,9 +136,9 @@ export default function ProductCard({ product }: ProductCardProps) {
               ))}
               {product.comboIncludes.length > 2 && (
                 <Link href={productDetailUrl}>
-                <span className="rounded-md bg-secondary/15 px-1.5 py-0.5 text-[10px] font-medium text-foreground">
-                  +{product.comboIncludes.length - 2}
-                </span>
+                  <span className="rounded-md bg-secondary/15 px-1.5 py-0.5 text-[10px] font-medium text-foreground">
+                    +{product.comboIncludes.length - 2}
+                  </span>
                 </Link>
               )}
             </div>
@@ -165,12 +173,15 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
 
           <div className="flex items-center gap-1 sm:gap-1.5 w-full xs:w-auto">
-            <Link
-              href={productDetailUrl}
-              className="flex-1 xs:flex-none inline-flex items-center justify-center h-6.5 sm:h-8 px-2 sm:px-2.5 rounded-lg border border-border/80 bg-background text-foreground hover:bg-muted font-sans text-[10px] sm:text-xs transition-colors"
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className="flex-1 xs:flex-none inline-flex items-center justify-center gap-1 h-6.5 sm:h-8 px-2 sm:px-2.5 rounded-lg border border-border/80 bg-background text-foreground hover:bg-muted font-sans text-[10px] sm:text-xs font-medium transition-colors cursor-pointer"
+              title="কার্টে যোগ করুন"
             >
-              বিস্তারিত
-            </Link>
+              <ShoppingCart className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-secondary" />
+              <span>কার্ট</span>
+            </button>
             <a
               href={whatsappUrl}
               target="_blank"

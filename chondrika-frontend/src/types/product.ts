@@ -26,3 +26,9 @@ export interface ProductApiResponse {
   data: IProduct;
   message?: string;
 }
+
+export interface CartItem {
+  product: IProduct;
+  quantity: number;
+}
+

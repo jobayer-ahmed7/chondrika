@@ -19,9 +19,12 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 import { signOut } from "next-auth/react";
+import { useCartStore } from "@/store/useCartStore";
+import { toBengaliNumber } from "@/lib/utils";
+import CartSheet from "../cart/CartSheet";
 
 type UserProps = {
   user?: {
@@ -46,6 +49,19 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
   const pathname = usePathname();
 
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+
+  const openCart = useCartStore((state) => state.openCart);
+  const items = useCartStore((state) => state.items);
+
+  const isHydrated = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
+  const totalItems = isHydrated
+    ? items.reduce((sum, item) => sum + item.quantity, 0)
+    : 0;
 
   return (
     <nav className="bg-primary sticky top-0 z-50 py-3.5 px-3">
@@ -151,13 +167,25 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
           {/* Search icon */}
           <Search size={18} />
 
-          {/*cart */}
-          <ShoppingCart size={18} />
-          {/* <button className="cursor-pointer rounded bg-secondary px-4.5 py-2 text-xs font-semibold text-primary transition-opacity hover:opacity-90">
-            লগইন করুন
-          </button> */}
+          {/* Cart Icon Button */}
+          <button
+            type="button"
+            onClick={openCart}
+            className="relative p-1 text-primary-foreground/70 hover:text-secondary transition-colors cursor-pointer"
+            aria-label="শপিং কার্ট খুলুন"
+          >
+            <ShoppingCart size={20} />
+            {totalItems > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-secondary text-[#2A0D5C] font-sans text-[10px] font-bold shadow-xs animate-in zoom-in">
+                {toBengaliNumber(totalItems)}
+              </span>
+            )}
+          </button>
         </div>
       </div>
+
+      {/* Global Cart Slide-Over Drawer */}
+      <CartSheet />
     </nav>
   );
 };

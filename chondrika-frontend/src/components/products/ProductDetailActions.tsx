@@ -1,0 +1,131 @@
+"use client";
+
+import { useState } from "react";
+import { IProduct } from "@/types/product";
+import { useCartStore } from "@/store/useCartStore";
+import { formatPriceBDT, toBengaliNumber } from "@/lib/utils";
+import { Minus, Plus, ShoppingCart } from "lucide-react";
+import { WHATSAPP_Link} from "@/constants/links";
+import { WhatsappIcon } from "@/assets/icons";
+
+interface ProductDetailActionsProps {
+  product: IProduct;
+}
+
+export default function ProductDetailActions({
+  product,
+}: ProductDetailActionsProps) {
+  const [quantity, setQuantity] = useState(1);
+  const addItem = useCartStore((state) => state.addItem);
+  const openCart = useCartStore((state) => state.openCart);
+
+  const maxStock = product.stock > 0 ? product.stock : 99;
+  const isOutOfStock = !product.isAvailable || product.stock <= 0;
+
+  const handleDecrease = () => {
+    if (quantity > 1) setQuantity((prev) => prev - 1);
+  };
+
+  const handleIncrease = () => {
+    if (quantity < maxStock) setQuantity((prev) => prev + 1);
+  };
+
+  const handleAddToCart = () => {
+    if (isOutOfStock) return;
+    addItem(product, quantity);
+  };
+
+  const handleBuyNow = () => {
+    if (isOutOfStock) return;
+    addItem(product, quantity);
+    openCart();
+  };
+
+  const orderMessage = encodeURIComponent(
+    `হ্যালো! আমি চন্দ্রীকা থেকে "${product.name}" (${toBengaliNumber(
+      quantity
+    )} টি, মোট মূল্য: ${formatPriceBDT(
+      product.price * quantity
+    )}) কম্বোটি অর্ডার করতে চাই। স্টক ও ডেলিভারি প্রক্রিয়া সম্পর্কে জানাবেন দয়া করে।`
+  );
+
+  const whatsappUrl = `${WHATSAPP_Link}?text=${orderMessage}`;
+
+  return (
+    <div className="space-y-4 pt-2">
+      {/* Quantity Selector & Add to Cart row */}
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        {/* Quantity Stepper */}
+        <div className="flex items-center justify-between sm:justify-start border border-border/80 rounded-xl bg-card p-1">
+          <span className="text-xs text-muted-foreground px-3 sm:hidden">
+            পরিমাণ:
+          </span>
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={handleDecrease}
+              disabled={quantity <= 1 || isOutOfStock}
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground hover:bg-muted disabled:opacity-40 transition-colors cursor-pointer"
+              aria-label="পরিমাণ কমান"
+            >
+              <Minus className="h-4 w-4" />
+            </button>
+            <span className="w-10 text-center font-sans text-sm font-bold text-foreground select-none">
+              {toBengaliNumber(quantity)}
+            </span>
+            <button
+              type="button"
+              onClick={handleIncrease}
+              disabled={quantity >= maxStock || isOutOfStock}
+              className="flex h-9 w-9 items-center justify-center rounded-lg text-foreground hover:bg-muted disabled:opacity-40 transition-colors cursor-pointer"
+              aria-label="পরিমাণ বাড়ান"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          </div>
+        </div>
+
+        {/* Add to Cart Button */}
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          disabled={isOutOfStock}
+          className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-primary bg-primary/5 hover:bg-primary/10 px-5 py-3 font-sans text-sm font-semibold text-primary transition-all disabled:opacity-40 cursor-pointer shadow-xs"
+        >
+          <ShoppingCart className="h-4 w-4 text-secondary" />
+          <span>কার্টে যোগ করুন</span>
+        </button>
+
+        {/* Buy Now / Quick Drawer Button */}
+        <button
+          type="button"
+          onClick={handleBuyNow}
+          disabled={isOutOfStock}
+          className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 font-sans text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-all disabled:opacity-40 cursor-pointer shadow-md"
+        >
+          <span>এখনই কিনুন</span>
+        </button>
+      </div>
+
+      {/* Direct WhatsApp & Messenger ordering */}
+      <div className="pt-2 space-y-2">
+        <h4 className="font-sans text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+          অথবা সরাসরি মেসেজ দিয়ে অর্ডার করুন
+        </h4>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
+          >
+            <WhatsappIcon size={20}/>
+            <span>হোয়াটসঅ্যাপে অর্ডার করুন</span>
+          </a>
+
+          
+        </div>
+      </div>
+    </div>
+  );
+}

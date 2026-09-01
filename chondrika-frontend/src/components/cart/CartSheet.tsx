@@ -1,0 +1,270 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useCartStore } from "@/store/useCartStore";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+} from "@/components/ui/sheet";
+import {
+  formatPriceBDT,
+  getCategoryLabel,
+  toBengaliNumber,
+} from "@/lib/utils";
+import { Badge } from "@/components/ui/badge";
+import {
+  Minus,
+  Plus,
+  Trash2,
+  ShoppingBag,
+  ArrowRight,
+  MessageCircle,
+  Package,
+  Sparkles,
+} from "lucide-react";
+import { WHATSAPP_Link } from "@/constants/links";
+
+export default function CartSheet() {
+  const {
+    items,
+    isOpen,
+    closeCart,
+    updateQuantity,
+    removeItem,
+    clearCart,
+  } = useCartStore();
+
+  const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = items.reduce(
+    (sum, item) => sum + item.product.price * item.quantity,
+    0
+  );
+
+  // Format WhatsApp order message with entire cart breakdown
+  const orderBreakdownText = items
+    .map(
+      (item, idx) =>
+        `${idx + 1}. ${item.product.name} (${toBengaliNumber(
+          item.quantity
+        )} টি) - ${formatPriceBDT(item.product.price * item.quantity)}`
+    )
+    .join("\n");
+
+  const orderMessage = encodeURIComponent(
+    `নমস্কার/হ্যালো! আমি চন্দ্রীকা থেকে নিচের শাড়ি কম্বোগুলো অর্ডার করতে চাই:\n\n${orderBreakdownText}\n\nসর্বমোট মূল্য: ${formatPriceBDT(
+      subtotal
+    )}\n\nডেলিভারি ঠিকানা ও প্রক্রিয়া সম্পর্কে বিস্তারিত জানাবেন দয়া করে।`
+  );
+
+  const whatsappCheckoutUrl = `${WHATSAPP_Link}?text=${orderMessage}`;
+
+  return (
+    <Sheet open={isOpen} onOpenChange={(open) => !open && closeCart()}>
+      <SheetContent
+        side="right"
+        className="flex w-full sm:max-w-md flex-col p-0 bg-background border-l border-border"
+      >
+        {/* Header */}
+        <SheetHeader className="p-5 border-b border-border/80 text-left">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <ShoppingBag className="h-5 w-5 text-secondary" />
+              <SheetTitle className="font-sans text-lg font-bold text-foreground">
+                আপনার শপিং কার্ট
+              </SheetTitle>
+            </div>
+            {totalItems > 0 && (
+              <Badge
+                variant="secondary"
+                className="bg-primary/10 text-primary border border-primary/20 text-xs px-2.5 py-0.5"
+              >
+                {toBengaliNumber(totalItems)} টি আইটেম
+              </Badge>
+            )}
+          </div>
+        </SheetHeader>
+
+        {/* Cart Body */}
+        {items.length > 0 ? (
+          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+            {items.map((item) => {
+              const imageSrc =
+                item.product.mainImage ||
+                (item.product.images && item.product.images[0]);
+
+              return (
+                <div
+                  key={item.product._id}
+                  className="flex gap-3.5 rounded-2xl border border-border/70 bg-card p-3.5 shadow-xs transition hover:border-border"
+                >
+                  {/* Thumbnail Image */}
+                  <Link
+                    href={`/products/${item.product._id}`}
+                    onClick={closeCart}
+                    className="relative h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-muted/40 border border-border/60"
+                  >
+                    {imageSrc ? (
+                      <Image
+                        src={imageSrc}
+                        alt={item.product.name}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                        <Package className="h-6 w-6" />
+                      </div>
+                    )}
+                  </Link>
+
+                  {/* Info & Stepper */}
+                  <div className="flex flex-1 flex-col justify-between overflow-hidden">
+                    <div>
+                      <div className="flex items-start justify-between gap-2">
+                        <Link
+                          href={`/products/${item.product._id}`}
+                          onClick={closeCart}
+                          className="font-sans text-xs sm:text-sm font-semibold text-foreground line-clamp-1 hover:text-primary transition-colors"
+                        >
+                          {item.product.name}
+                        </Link>
+                        <button
+                          type="button"
+                          onClick={() => removeItem(item.product._id)}
+                          className="text-muted-foreground hover:text-destructive transition-colors p-0.5 cursor-pointer"
+                          aria-label="মুছে ফেলুন"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </button>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 mt-0.5">
+                        <span className="text-[10px] text-secondary font-medium">
+                          {getCategoryLabel(item.product.category)}
+                        </span>
+                        {item.product.colorName && (
+                          <span className="text-[10px] text-muted-foreground">
+                            · {item.product.colorName}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Price & Quantity Controls */}
+                    <div className="flex items-center justify-between pt-2 mt-1 border-t border-border/40">
+                      <span className="font-sans text-xs sm:text-sm font-bold text-foreground">
+                        {formatPriceBDT(item.product.price * item.quantity)}
+                      </span>
+
+                      {/* Stepper */}
+                      <div className="flex items-center rounded-lg border border-border/80 bg-background">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateQuantity(item.product._id, item.quantity - 1)
+                          }
+                          className="flex h-7 w-7 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                          aria-label="কমান"
+                        >
+                          <Minus className="h-3 w-3" />
+                        </button>
+                        <span className="px-2 font-sans text-xs font-semibold text-foreground select-none">
+                          {toBengaliNumber(item.quantity)}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            updateQuantity(item.product._id, item.quantity + 1)
+                          }
+                          className="flex h-7 w-7 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                          aria-label="বাড়ান"
+                        >
+                          <Plus className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+
+            {/* Clear all action */}
+            <div className="text-right pt-1">
+              <button
+                type="button"
+                onClick={clearCart}
+                className="text-[11px] text-muted-foreground hover:text-destructive transition underline cursor-pointer"
+              >
+                কার্ট খালি করুন
+              </button>
+            </div>
+          </div>
+        ) : (
+          /* Empty Cart State */
+          <div className="flex flex-1 flex-col items-center justify-center p-8 text-center">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary/10 text-secondary mb-4">
+              <ShoppingBag className="h-8 w-8" />
+            </div>
+            <h3 className="font-sans text-base font-semibold text-foreground mb-1">
+              আপনার কার্ট খালি আছে
+            </h3>
+            <p className="text-xs text-muted-foreground max-w-xs mb-6">
+              পছন্দের শাড়ি কম্বোটি কার্টে যোগ করুন এবং সহজে অর্ডার সম্পন্ন করুন।
+            </p>
+            <Link
+              href="/products"
+              onClick={closeCart}
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 shadow-sm"
+            >
+              <span>কম্বো কালেকশন দেখুন</span>
+              <ArrowRight className="h-3.5 w-3.5 text-secondary" />
+            </Link>
+          </div>
+        )}
+
+        {/* Footer Summary & Checkout CTA */}
+        {items.length > 0 && (
+          <div className="border-t border-border/80 bg-card p-4 sm:p-5 space-y-3 mt-auto">
+            {/* Subtotal */}
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-muted-foreground">মোট মূল্য (Subtotal):</span>
+              <span className="font-sans text-lg font-bold text-foreground">
+                {formatPriceBDT(subtotal)}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground bg-muted/30 p-2 rounded-lg">
+              <Sparkles className="h-3.5 w-3.5 text-secondary shrink-0" />
+              <span>হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি প্রযোজ্য।</span>
+            </div>
+
+            {/* WhatsApp Checkout Button */}
+            <a
+              href={whatsappCheckoutUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 py-3.5 text-xs sm:text-sm font-semibold text-white shadow-md transition hover:bg-emerald-700"
+            >
+              <MessageCircle className="h-4 w-4" />
+              <span>হোয়াটসঅ্যাপে অর্ডার কনফার্ম করুন</span>
+            </a>
+
+            {/* Link to Full Cart Page */}
+            <Link
+              href="/cart"
+              onClick={closeCart}
+              className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-background py-2.5 text-xs font-medium text-foreground transition hover:bg-muted"
+            >
+              <span>সম্পূর্ণ কার্ট পেজ দেখুন</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        )}
+      </SheetContent>
+    </Sheet>
+  );
+}
