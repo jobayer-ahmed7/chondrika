@@ -6,7 +6,10 @@ dotenv.config({ path: path.join(process.cwd(), '.env') });
 export default {
     port: process.env.PORT || 5000,
     mongodbUrl: process.env.MONGODB_URL,
-    nodeEnv: process.env.NODE_ENV || 'development',
+    nodeEnv: process.env.NODE_ENV,
+
+    // frontend url
+    frontendUrl: process.env.FRONTEND_URL,
 
     // jwt secret key
     jwt_access_secret: process.env.JWT_ACCESS_SECRET,

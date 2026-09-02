@@ -83,8 +83,6 @@ const register = async (payload: IUser) => {
     authProvider: 'local',
   });
 
-  console.log({ otp, otpExpiry, normalizedEmail });
-
   await sendOtpEmail(normalizedEmail, otp);
 
   return { message: 'আপনার ইমেইলে OTP কোড পাঠানো হয়েছে। দয়া করে চেক করুন।' };

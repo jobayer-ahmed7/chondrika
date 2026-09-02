@@ -31,10 +31,14 @@ type UserProps = {
     name?: string | null;
     email?: string | null;
     image?: string | null;
+    role?: string;
   } | null;
 };
 
 const Navbar = ({ session }: { session: UserProps | null }) => {
+
+  // console.log({session})
+
   const NavLinks = [
     {
       label: "হোম",
@@ -137,39 +141,53 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
               {session?.user ? (
                 <Avatar className="w-5 h-5">
                   <AvatarImage
-                    src="https://github.com/shadcn.png"
-                    alt="@shadcn"
+                    src={session.user.image || "https://github.com/shadcn.png"}
+                    alt={session?.user?.name as string}
                   />
                   <AvatarFallback>You</AvatarFallback>
                 </Avatar>
               ) : (
-                <User size={18} />
+                <User size={23} />
               )}
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuGroup>
                 <DropdownMenuLabel>My Account</DropdownMenuLabel>
 
-                {session?.user ? (
-                  <DropdownMenuGroup>
-                  <DropdownMenuItem>
-                    <Link href="/customer">My Orders</Link>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem onClick={() => signOut()}>
-                    Logout
-                  </DropdownMenuItem>
-                   </DropdownMenuGroup>
+                {session?.user?.role === "admin" ? (
+                  <>
+                    <DropdownMenuItem asChild>
+                      <Link href="/admin">Dashboard</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => signOut()}>
+                      Logout
+                    </DropdownMenuItem>
+                  </>
+                ) : session?.user ? (
+                  <>
+                    <DropdownMenuItem asChild>
+                      <Link href="/customer">My Orders</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={() => signOut()}>
+                      Logout
+                    </DropdownMenuItem>
+                  </>
                 ) : (
-                  <DropdownMenuItem>
-                    <Link href="/login">লগইন করুন </Link>
-                  </DropdownMenuItem>
+                  <>
+                    <DropdownMenuItem asChild>
+                      <Link href="/login">লগইন করুন</Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link href="/register">রেজিস্টার করুন</Link>
+                    </DropdownMenuItem>
+                  </>
                 )}
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
 
           {/* Search icon */}
-          <Search size={18} />
+          {/* <Search size={18} /> */}
 
           {/* Cart Icon Button */}
           <button
@@ -178,7 +196,7 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
             className="relative p-1 text-primary-foreground/70 hover:text-secondary transition-colors cursor-pointer"
             aria-label="শপিং কার্ট খুলুন"
           >
-            <ShoppingCart size={20} />
+            <ShoppingCart size={23} />
             {totalItems > 0 && (
               <span className="absolute -top-1.5 -right-1.5 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-secondary text-[#2A0D5C] font-sans text-[10px] font-bold shadow-xs animate-in zoom-in">
                 {toBengaliNumber(totalItems)}

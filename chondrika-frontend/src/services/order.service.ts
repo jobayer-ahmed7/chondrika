@@ -1,7 +1,7 @@
 import { ICreateOrderPayload, IOrderResponse, IMyOrdersResponse } from "@/types/order";
 
 const BASE_API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api/v1";
+  process.env.NEXT_PUBLIC_API_URL;
 
 // 1. Order Creation: Supports BOTH non-logged-in guests and logged-in customers
 export async function createGuestOrder(

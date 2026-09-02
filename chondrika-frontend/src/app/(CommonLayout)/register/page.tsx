@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { Eye, EyeOff, Loader2 } from "lucide-react";
+import { Eye, EyeOff, Loader2, Info } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -468,6 +468,14 @@ export default function RegisterPage() {
                         "যাচাই সম্পন্ন করুন"
                       )}
                     </Button>
+
+                    {/* Spam / Junk folder tip */}
+                    <div className="flex items-start gap-2.5 p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-left">
+                      <Info className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+                      <p className="text-[11px] text-muted-foreground leading-relaxed">
+                        ইনবক্সে ই-মেইল দেখতে না পেলে অনুগ্রহ করে আপনার ই-মেইলের <strong className="text-foreground font-semibold">Spam (স্প্যাম)</strong> অথবা <strong className="text-foreground font-semibold">Junk</strong> ফোল্ডার চেক করুন।
+                      </p>
+                    </div>
 
                     <div className="flex items-center justify-between text-xs mt-4">
                       <button
