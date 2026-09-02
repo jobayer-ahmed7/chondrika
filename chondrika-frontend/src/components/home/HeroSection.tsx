@@ -28,7 +28,7 @@ export default function HeroSection() {
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "-20%"]);
 
   const whatsappUrl = `${WHATSAPP_Link}?text=${encodeURIComponent(
-    "নমস্কার/হ্যালো! আমি চন্দ্রীকা শাড়ির কম্বো কালেকশন সম্পর্কে জানতে চাই।"
+    "হ্যালো! আমি চন্দ্রিকা শাড়ির কম্বো কালেকশন সম্পর্কে জানতে চাই।"
   )}`;
 
   return (

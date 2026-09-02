@@ -3,29 +3,22 @@ import { authController } from './auth.controller';
 
 const authRouter = Router();
 
-// register a user
-authRouter.post(
-  '/register',
-  authController.register,
-);
+// Register a user (Step 1: Save unverified user & send OTP)
+authRouter.post('/register', authController.register);
 
-// verify otp
+// Verify OTP (Step 2: Confirm OTP & activate user)
+authRouter.post('/verify-otp', authController.verifyOtp);
 
-authRouter.post(
-  '/verify-otp',
-  authController.verifyOtp,
-);
+// Resend OTP
+authRouter.post('/resend-otp', authController.resendOtp);
 
-// login a user
-authRouter.post( 
-  '/login',
-  authController.login,
-);
+// Login with email & password
+authRouter.post('/login', authController.login);
 
-// refresh token
-authRouter.post(
-  '/refreshToken',
-  authController.refreshToken,
-);
+// Google OAuth Login & Database synchronization
+authRouter.post('/google-login', authController.googleLogin);
+
+// Refresh Token
+authRouter.post('/refreshToken', authController.refreshToken);
 
 export default authRouter;

@@ -54,7 +54,7 @@ export default function CartSheet() {
     .join("\n");
 
   const orderMessage = encodeURIComponent(
-    `নমস্কার/হ্যালো! আমি চন্দ্রীকা থেকে নিচের শাড়ি কম্বোগুলো অর্ডার করতে চাই:\n\n${orderBreakdownText}\n\nসর্বমোট মূল্য: ${formatPriceBDT(
+    `হ্যালো! আমি চন্দ্রিকা থেকে নিচের শাড়ি কম্বোগুলো অর্ডার করতে চাই:\n\n${orderBreakdownText}\n\nসর্বমোট মূল্য: ${formatPriceBDT(
       subtotal
     )}\n\nডেলিভারি ঠিকানা ও প্রক্রিয়া সম্পর্কে বিস্তারিত জানাবেন দয়া করে।`
   );

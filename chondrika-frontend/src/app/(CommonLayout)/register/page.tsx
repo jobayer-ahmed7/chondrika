@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
@@ -16,6 +17,8 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { GoogleIcon } from "@/assets/icons";
+import { signIn } from "next-auth/react";
+import { registerUser, verifyOtp, resendOtp } from "@/services/auth.service";
 
 type RegisterFormValues = {
   name: string;
@@ -48,6 +51,8 @@ const slideVariants = {
 };
 
 export default function RegisterPage() {
+  const router = useRouter();
+
   const [step, setStep] = useState<Step>("register");
   const [direction, setDirection] = useState(1); // 1 = forward, -1 = back
   const [showPassword, setShowPassword] = useState(false);
@@ -98,11 +103,20 @@ export default function RegisterPage() {
     }, 1000);
   };
 
+  // Step 1: Send registration data & initiate OTP
   const sendOtp = async (data: RegisterFormValues) => {
     setIsSendingOtp(true);
     try {
-      // Mock OTP send — replace with real POST /api/auth/send-otp
-      await new Promise((resolve) => setTimeout(resolve, 900));
+      const response = await registerUser({
+        name: data.name.trim(),
+        email: data.email.toLowerCase().trim(),
+        password: data.password,
+      });
+
+      if (!response.success) {
+        toast.error(response.message || "রেজিস্ট্রেশন করতে সমস্যা হয়েছে");
+        return;
+      }
 
       pendingData.current = data;
       setDirection(1);
@@ -110,14 +124,13 @@ export default function RegisterPage() {
       setOtp("");
       setOtpError("");
       startResendTimer();
-      toast.success("আপনার ইমেইলে OTP পাঠানো হয়েছে");
+      toast.success(response.message || "আপনার ইমেইলে OTP পাঠানো হয়েছে");
     } catch {
-      toast.error("OTP পাঠাতে সমস্যা হয়েছে, আবার চেষ্টা করুন");
+      toast.error("সার্ভারে সমস্যা হয়েছে, আবার চেষ্টা করুন");
     } finally {
       setIsSendingOtp(false);
     }
   };
-
 
   const handleBackToRegister = () => {
     setDirection(-1);
@@ -127,30 +140,75 @@ export default function RegisterPage() {
     if (timerRef.current) clearInterval(timerRef.current);
   };
 
+  // Step 2: Verify 6-digit OTP and complete registration
   const handleVerifyOtp = async () => {
     if (otp.length !== 6) {
-      setOtpError("৬ সংখ্যার OTP দিন");
+      setOtpError("৬ সংখ্যার OTP কোড লিখুন");
       return;
     }
+
+    if (!pendingData.current?.email) {
+      toast.error("রেজিস্ট্রেশন তথ্য পাওয়া যায়নি");
+      return;
+    }
+
     setIsVerifyingOtp(true);
     setOtpError("");
     try {
-      // Mock verify — replace with real POST /api/auth/verify-otp
-      await new Promise((resolve) => setTimeout(resolve, 900));
-      console.log("Registering with:", pendingData.current, "OTP:", otp);
+      const response = await verifyOtp({
+        email: pendingData.current.email.toLowerCase().trim(),
+        otp: otp.trim(),
+      });
 
-      toast.success("অ্যাকাউন্ট তৈরি সফল হয়েছে!");
+      if (!response.success) {
+        setOtpError(response.message || "ভুল OTP কোড বা মেয়াদ শেষ হয়ে গেছে");
+        toast.error(response.message || "ভেরিফিকেশন ব্যর্থ হয়েছে");
+        return;
+      }
+
+      toast.success("অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!");
       if (timerRef.current) clearInterval(timerRef.current);
-      // redirect or reset flow here, e.g. router.push("/login")
+
+      // Automatically sign in the user
+      const loginRes = await signIn("credentials", {
+        email: pendingData.current.email.toLowerCase().trim(),
+        password: pendingData.current.password,
+        redirect: false,
+      });
+
+      if (!loginRes?.error) {
+        router.push("/");
+        router.refresh();
+      } else {
+        router.push("/login");
+      }
     } catch {
-      setOtpError("ভুল OTP অথবা মেয়াদ শেষ হয়ে গেছে");
+      setOtpError("ভেরিফিকেশন প্রক্রিয়ায় সমস্যা হয়েছে");
+      toast.error("সার্ভার সমস্যা");
     } finally {
       setIsVerifyingOtp(false);
     }
   };
 
+  // Resend OTP
+  const handleResendOtp = async () => {
+    if (!pendingData.current?.email || resendTimer > 0) return;
+
+    try {
+      const response = await resendOtp(pendingData.current.email.toLowerCase().trim());
+      if (response.success) {
+        toast.success(response.message || "নতুন OTP পাঠানো হয়েছে");
+        startResendTimer();
+      } else {
+        toast.error(response.message || "ওটিপি পাঠাতে সমস্যা হয়েছে");
+      }
+    } catch {
+      toast.error("সার্ভার ত্রুটি");
+    }
+  };
+
   const handleGoogleLogin = () => {
-    toast.info("গুগল দিয়ে সাইন-ইন করার ফিচারটি শীঘ্রই যুক্ত করা হচ্ছে!");
+    signIn("google", { callbackUrl: "/admin" });
   };
 
   return (
@@ -174,24 +232,28 @@ export default function RegisterPage() {
                     <CardTitle className="font-serif text-3xl font-bold tracking-tight text-primary">
                       নতুন অ্যাকাউন্ট খুলুন
                     </CardTitle>
+                    <p className="text-xs text-muted-foreground">
+                      চন্দ্রিকা পরিবারের সদস্য হতে নিচের তথ্যগুলো পূরণ করুন
+                    </p>
                   </CardHeader>
 
                   <form onSubmit={handleSubmit(sendOtp)} className="space-y-4">
                     {/* Name Field */}
                     <div className="space-y-1">
                       <Label htmlFor="name" className="text-sm font-medium text-primary">
-                        আপনার নাম
+                        পূর্ণ নাম
                       </Label>
                       <Input
                         id="name"
                         type="text"
-                        placeholder="EX: Sabbir Rahman"
+                        placeholder="আপনার পুরো নাম লিখুন"
                         className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20"
                         {...register("name", {
                           required: "নাম অবশ্যই দিতে হবে",
-                          minLength: { value: 3, message: "নাম অন্তত ৩ অক্ষরের হতে হবে" },
-                          validate: (value) =>
-                            value.trim().length > 0 || "নাম অবশ্যই দিতে হবে",
+                          minLength: {
+                            value: 3,
+                            message: "নাম অন্তত ৩ অক্ষরের হতে হবে",
+                          },
                         })}
                       />
                       {errors.name && (
@@ -209,13 +271,13 @@ export default function RegisterPage() {
                       <Input
                         id="email"
                         type="email"
-                        placeholder="EX: example@gmail.com"
+                        placeholder="example@gmail.com"
                         className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20"
                         {...register("email", {
-                          required: "ইমেইল অবশ্যই দিতে হবে",
+                          required: "ই-মেইল অবশ্যই দিতে হবে",
                           pattern: {
                             value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
-                            message: "সঠিক ইমেইল ঠিকানা দিন",
+                            message: "সঠিক ই-মেইল দিন",
                           },
                         })}
                       />
@@ -235,17 +297,20 @@ export default function RegisterPage() {
                         <Input
                           id="password"
                           type={showPassword ? "text" : "password"}
-                          placeholder="অন্তত ৬টি ক্যারেক্টার"
+                          placeholder="অন্তত ৬ অক্ষরের পাসওয়ার্ড দিন"
                           className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20 pr-10"
                           {...register("password", {
                             required: "পাসওয়ার্ড অবশ্যই দিতে হবে",
-                            minLength: { value: 6, message: "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে" },
+                            minLength: {
+                              value: 6,
+                              message: "পাসওয়ার্ড অন্তত ৬ অক্ষরের হতে হবে",
+                            },
                           })}
                         />
                         <button
                           type="button"
                           onClick={() => setShowPassword(!showPassword)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
                         >
                           {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
@@ -266,18 +331,18 @@ export default function RegisterPage() {
                         <Input
                           id="confirmPassword"
                           type={showConfirmPassword ? "text" : "password"}
-                          placeholder="পাসওয়ার্ডটি আবার লিখুন"
+                          placeholder="একই পাসওয়ার্ড পুনরায় লিখুন"
                           className="h-10 text-primary border-border focus-visible:border-primary focus-visible:ring-primary/20 pr-10"
                           {...register("confirmPassword", {
                             required: "পাসওয়ার্ড নিশ্চিত করুন",
                             validate: (value) =>
-                              value === passwordValue || "পাসওয়ার্ড দুটি মেলেনি",
+                              value === passwordValue || "পাসওয়ার্ড দুটি মিলছে না",
                           })}
                         />
                         <button
                           type="button"
                           onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
                         >
                           {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                         </button>
@@ -293,7 +358,7 @@ export default function RegisterPage() {
                     <Button
                       type="submit"
                       disabled={isSendingOtp}
-                      className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-medium rounded-lg text-sm mt-2 shadow transition-colors"
+                      className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-medium rounded-lg text-sm mt-2 shadow transition-colors disabled:opacity-70 cursor-pointer"
                     >
                       {isSendingOtp ? (
                         <>
@@ -301,7 +366,7 @@ export default function RegisterPage() {
                           OTP পাঠানো হচ্ছে...
                         </>
                       ) : (
-                        "OTP পাঠান"
+                        "ওটিপি পাঠান"
                       )}
                     </Button>
 
@@ -318,7 +383,7 @@ export default function RegisterPage() {
                       type="button"
                       variant="outline"
                       onClick={handleGoogleLogin}
-                      className="w-full h-11 border border-border bg-transparent hover:bg-muted text-primary hover:text-primary font-medium rounded-lg text-sm flex items-center justify-center gap-2 transition-colors"
+                      className="w-full h-11 border border-border bg-transparent hover:bg-muted text-primary hover:text-primary font-medium rounded-lg text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
                     >
                       <GoogleIcon />
                       গুগল অ্যাকাউন্ট দিয়ে সাইন-আপ
@@ -326,7 +391,7 @@ export default function RegisterPage() {
 
                     {/* Login Page Link */}
                     <p className="text-center text-xs text-muted-foreground mt-4">
-                      অ্যাকাউন্ট আছে?{" "}
+                      ইতিমধ্যে অ্যাকাউন্ট আছে?{" "}
                       <Link
                         href="/login"
                         className="font-medium text-secondary hover:text-secondary-foreground transition-colors hover:underline"
@@ -349,21 +414,21 @@ export default function RegisterPage() {
                   transition={{ type: "spring", stiffness: 320, damping: 32 }}
                   className="w-full"
                 >
-                  <CardHeader className="space-y-1.5 text-center mb-8 p-0">
-                    <CardTitle className="font-serif text-3xl font-bold tracking-tight text-primary">
-                      OTP যাচাই করুন
+                  <CardHeader className="space-y-1.5 text-center mb-6 p-0">
+                    <CardTitle className="font-serif text-2xl font-bold tracking-tight text-primary">
+                      ই-মেইল যাচাই করুন
                     </CardTitle>
-                    <p className="text-sm text-muted-foreground pt-1">
+                    <p className="text-xs text-muted-foreground">
                       <span className="font-medium text-primary">
                         {pendingData.current?.email}
                       </span>{" "}
-                      এ একটি ৬ সংখ্যার কোড পাঠানো হয়েছে
+                      ঠিকানায় পাঠানো ৬ সংখ্যার OTP কোডটি লিখুন
                     </p>
                   </CardHeader>
 
                   <div className="space-y-6">
+                    {/* OTP Input Field */}
                     <div className="flex flex-col items-center gap-2">
-                      sfdg
                       <InputOTP
                         maxLength={6}
                         value={otp}
@@ -392,7 +457,7 @@ export default function RegisterPage() {
                       type="button"
                       onClick={handleVerifyOtp}
                       disabled={isVerifyingOtp || otp.length !== 6}
-                      className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-medium rounded-lg text-sm shadow transition-colors"
+                      className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-medium rounded-lg text-sm shadow transition-colors cursor-pointer"
                     >
                       {isVerifyingOtp ? (
                         <>
@@ -400,7 +465,7 @@ export default function RegisterPage() {
                           যাচাই করা হচ্ছে...
                         </>
                       ) : (
-                        "যাচাই করুন"
+                        "যাচাই সম্পন্ন করুন"
                       )}
                     </Button>
 
@@ -408,12 +473,21 @@ export default function RegisterPage() {
                       <button
                         type="button"
                         onClick={handleBackToRegister}
-                        className="font-medium text-muted-foreground hover:text-primary transition-colors"
+                        className="font-medium text-muted-foreground hover:text-primary transition-colors cursor-pointer"
                       >
                         ← তথ্য পরিবর্তন করুন
                       </button>
 
-           
+                      <button
+                        type="button"
+                        onClick={handleResendOtp}
+                        disabled={resendTimer > 0}
+                        className="font-medium text-secondary hover:underline disabled:opacity-50 disabled:no-underline cursor-pointer"
+                      >
+                        {resendTimer > 0
+                          ? `পুনরায় পাঠান (${resendTimer}s)`
+                          : "পুনরায় কোড পাঠান"}
+                      </button>
                     </div>
                   </div>
                 </motion.div>

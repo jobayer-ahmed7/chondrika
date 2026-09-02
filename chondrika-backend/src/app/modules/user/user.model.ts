@@ -23,8 +23,19 @@ export const userSchema = new Schema<IUser, UserModel>(
     password: {
       type: String,
       trim: true,
-      required: true,
+      required(this: IUser) {
+        return this.authProvider === 'local' || !this.authProvider;
+      },
       select: 0,
+    },
+    authProvider: {
+      type: String,
+      enum: ['local', 'google'],
+      default: 'local',
+    },
+    avatar: {
+      type: String,
+      default: '',
     },
     role: {
       type: String,
@@ -45,11 +56,13 @@ userSchema.pre('save', async function () {
   // eslint-disable-next-line @typescript-eslint/no-this-alias
   const user = this;
 
-  // hashing password and save into DB
-  user.password = await bcrypt.hash(
-    user.password,
-    Number(config.bcrypt_salt_rounds),
-  );
+  // hashing password only if modified and present
+  if (user.isModified('password') && user.password) {
+    user.password = await bcrypt.hash(
+      user.password,
+      Number(config.bcrypt_salt_rounds),
+    );
+  }
 });
 
 // set '' after saving password

@@ -45,7 +45,7 @@ export async function generateMetadata({
     title: `${product.name} | Chondrika`,
     description:
       product.description ||
-      `চন্দ্রীকার ঐতিহ্যবাহী প্রিমিয়াম ${product.name} শাড়ি কম্বো কালেকশন।`,
+      `চন্দ্রিকার ঐতিহ্যবাহী প্রিমিয়াম ${product.name} শাড়ি কম্বো কালেকশন।`,
     openGraph: {
       title: `${product.name} - ${formatPriceBDT(product.price)}`,
       description: product.description,

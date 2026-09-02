@@ -50,7 +50,7 @@ export default function ProductDetailActions({
   };
 
   const orderMessage = encodeURIComponent(
-    `হ্যালো! আমি চন্দ্রীকা থেকে "${product.name}" (${toBengaliNumber(
+    `হ্যালো! আমি চন্দ্রিকা থেকে "${product.name}" (${toBengaliNumber(
       quantity
     )} টি, মোট মূল্য: ${formatPriceBDT(
       product.price * quantity

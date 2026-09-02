@@ -15,7 +15,7 @@ import { Sparkles } from "lucide-react";
 export const metadata: Metadata = {
   title: "সকল কম্বো কালেকশন | Chondrika",
   description:
-    "চন্দ্রীকার ঐতিহ্যবাহী কাতান ও হাফ সিল্ক শাড়ির এক্সক্লুসিভ কম্বো কালেকশন। পছন্দ করুন আপনার সেরা শাড়ি কম্বো।",
+    "চন্দ্রিকার ঐতিহ্যবাহী কাতান ও হাফ সিল্ক শাড়ির এক্সক্লুসিভ কম্বো কালেকশন। পছন্দ করুন আপনার সেরা শাড়ি কম্বো।",
 };
 
 export const revalidate = 60; // ISR revalidation every 60 seconds
@@ -57,7 +57,7 @@ export default async function AllProductsPage() {
           </h1>
 
           <p className="font-sans text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            ঐতিহ্যবাহী বুনন আর আধুনিক রুচির অনন্য সমন্বয়ে প্রস্তুত চন্দ্রীকার বিশেষ কাতান ও হাফ সিল্ক শাড়ি কম্বো। প্রতিটি কম্বোতে থাকছে ম্যাচিং ব্লাউজ পিস ও আকর্ষণীয় উপহার।
+            ঐতিহ্যবাহী বুনন আর আধুনিক রুচির অনন্য সমন্বয়ে প্রস্তুত চন্দ্রিকার বিশেষ কাতান ও হাফ সিল্ক শাড়ি কম্বো। প্রতিটি কম্বোতে থাকছে ম্যাচিং ব্লাউজ পিস ও আকর্ষণীয় উপহার।
           </p>
         </div>
       </section>
