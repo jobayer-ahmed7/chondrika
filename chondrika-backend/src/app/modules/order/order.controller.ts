@@ -91,9 +91,80 @@ const createOrder = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
+const updateOrderStatus = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const { deliveryStatus, paymentStatus } = req.body;
+
+    if (!deliveryStatus) {
+      res.status(400).json({
+        success: false,
+        message: 'ডেলিভারি স্ট্যাটাস প্রদান করা আবশ্যক',
+      });
+      return;
+    }
+
+    const updatedOrder = await OrderService.updateOrderStatusIntoDB(
+      id as string,
+      deliveryStatus,
+      paymentStatus,
+    );
+
+    if (!updatedOrder) {
+      res.status(404).json({
+        success: false,
+        message: 'অর্ডারটি পাওয়া যায়নি',
+      });
+      return;
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'অর্ডারের স্ট্যাটাস সফলভাবে আপডেট করা হয়েছে',
+      data: updatedOrder,
+    });
+  } catch (error: unknown) {
+    const err = error as { message?: string };
+    res.status(500).json({
+      success: false,
+      message: err.message || 'অর্ডার স্ট্যাটাস আপডেট করতে সমস্যা হয়েছে',
+    });
+  }
+};
+
+const deleteOrder = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { id } = req.params;
+    const deletedOrder = await OrderService.deleteOrderFromDB(id as string);
+
+    if (!deletedOrder) {
+      res.status(404).json({
+        success: false,
+        message: 'অর্ডারটি পাওয়া যায়নি',
+      });
+      return;
+    }
+
+    res.status(200).json({
+      success: true,
+      message: 'অর্ডারটি সফলভাবে মুছে ফেলা হয়েছে',
+      data: deletedOrder,
+    });
+  } catch (error: unknown) {
+    const err = error as { message?: string };
+    res.status(500).json({
+      success: false,
+      message: err.message || 'অর্ডার মুছে ফেলতে সমস্যা হয়েছে',
+    });
+  }
+};
+
 export const OrderController = {
   getAllOrders,
   getOrderByOrderId,
   getMyOrders,
   createOrder,
+  updateOrderStatus,
+  deleteOrder,
 };
+

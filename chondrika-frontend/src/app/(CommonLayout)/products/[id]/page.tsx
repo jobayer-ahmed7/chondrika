@@ -47,7 +47,11 @@ export async function generateMetadata({
       product.description ||
       `চন্দ্রিকার ঐতিহ্যবাহী প্রিমিয়াম ${product.name} শাড়ি কম্বো কালেকশন।`,
     openGraph: {
-      title: `${product.name} - ${formatPriceBDT(product.price)}`,
+      title: `${product.name} - ${formatPriceBDT(
+        product.discountPrice && product.discountPrice > 0
+          ? product.discountPrice
+          : product.price
+      )}`,
       description: product.description,
       images: product.mainImage ? [product.mainImage] : [],
     },
@@ -152,14 +156,40 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </h1>
 
               {/* Price Banner */}
-              <div className="flex items-baseline gap-3 rounded-2xl bg-secondary/10 border border-secondary/20 p-4">
-                <span className="font-sans text-3xl sm:text-4xl font-extrabold text-foreground">
-                  {formatPriceBDT(product.price)}
-                </span>
-                <span className="text-xs text-muted-foreground">
-                  (ভ্যাট অন্তর্ভুক্ত / ক্যাশ অন ডেলিভারি প্রযোজ্য)
-                </span>
-              </div>
+              {(() => {
+                const hasDiscount = Boolean(
+                  product.discountPrice &&
+                    product.discountPrice > 0 &&
+                    product.discountPrice < product.price
+                );
+                const effectivePrice = hasDiscount
+                  ? product.discountPrice!
+                  : product.price;
+                const discountAmount = hasDiscount
+                  ? product.price - product.discountPrice!
+                  : 0;
+
+                return (
+                  <div className="flex flex-wrap items-baseline gap-3 rounded-2xl bg-secondary/10 border border-secondary/20 p-4">
+                    <span className="font-sans text-3xl sm:text-4xl font-extrabold text-foreground">
+                      {formatPriceBDT(effectivePrice)}
+                    </span>
+                    {hasDiscount && (
+                      <span className="font-sans text-lg sm:text-xl text-muted-foreground line-through">
+                        {formatPriceBDT(product.price)}
+                      </span>
+                    )}
+                    {hasDiscount && (
+                      <Badge className="bg-amber-600 text-white font-bold text-xs px-2.5 py-0.5 border-0 shadow-xs">
+                        ৳{discountAmount} ছাড়
+                      </Badge>
+                    )}
+                    <span className="text-xs text-muted-foreground ml-auto">
+                      (ভ্যাট অন্তর্ভুক্ত / ক্যাশ অন ডেলিভারি প্রযোজ্য)
+                    </span>
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Combo Included Items Box */}

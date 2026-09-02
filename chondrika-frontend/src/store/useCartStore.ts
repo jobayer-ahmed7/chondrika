@@ -101,10 +101,15 @@ export const useCartStore = create<CartState>()(
       },
 
       getSubtotal: () => {
-        return get().items.reduce(
-          (total, item) => total + item.product.price * item.quantity,
-          0
-        );
+        return get().items.reduce((total, item) => {
+          const effectivePrice =
+            item.product.discountPrice &&
+            item.product.discountPrice > 0 &&
+            item.product.discountPrice < item.product.price
+              ? item.product.discountPrice
+              : item.product.price;
+          return total + effectivePrice * item.quantity;
+        }, 0);
       },
     }),
     {

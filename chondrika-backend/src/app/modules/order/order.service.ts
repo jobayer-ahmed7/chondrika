@@ -65,9 +65,47 @@ const getMyOrdersFromDB = async (userId: string) => {
   return orders;
 };
 
+const updateOrderStatusIntoDB = async (
+  identifier: string,
+  deliveryStatus: string,
+  paymentStatus?: string,
+) => {
+  const updatePayload: Record<string, string> = { deliveryStatus };
+  if (paymentStatus) {
+    updatePayload.paymentStatus = paymentStatus;
+  }
+
+  // Support both human-readable orderId (e.g. CHN-...) and MongoDB _id
+  if (identifier.startsWith('CHN-')) {
+    const order = await Order.findOneAndUpdate({ orderId: identifier }, updatePayload, {
+      new: true,
+      runValidators: true,
+    }).populate('items.product');
+    return order;
+  }
+
+  const order = await Order.findByIdAndUpdate(identifier, updatePayload, {
+    new: true,
+    runValidators: true,
+  }).populate('items.product');
+  return order;
+};
+
+const deleteOrderFromDB = async (identifier: string) => {
+  if (identifier.startsWith('CHN-')) {
+    const order = await Order.findOneAndDelete({ orderId: identifier });
+    return order;
+  }
+
+  const order = await Order.findByIdAndDelete(identifier);
+  return order;
+};
+
 export const OrderService = {
   getAllOrdersFromDB,
   getOrderByOrderIdFromDB,
   getMyOrdersFromDB,
   createOrderIntoDB,
+  updateOrderStatusIntoDB,
+  deleteOrderFromDB,
 };

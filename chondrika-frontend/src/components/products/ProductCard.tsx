@@ -25,6 +25,14 @@ export default function ProductCard({ product }: ProductCardProps) {
       ? product.mainImage || product.images[0]
       : null;
 
+  const hasDiscount = Boolean(
+    product.discountPrice &&
+      product.discountPrice > 0 &&
+      product.discountPrice < product.price
+  );
+  const effectivePrice = hasDiscount ? product.discountPrice! : product.price;
+  const discountAmount = hasDiscount ? product.price - product.discountPrice! : 0;
+
   const productDetailUrl = `/products/${product._id}`;
 
   const handleAddToCart = (e: React.MouseEvent) => {
@@ -87,6 +95,14 @@ export default function ProductCard({ product }: ProductCardProps) {
           >
             {getCategoryLabel(product.category)}
           </Badge>
+          {hasDiscount && (
+            <Badge
+              variant="destructive"
+              className="bg-amber-600 text-white border-0 px-1.5 py-0.2 sm:px-2 sm:py-0.5 text-[9px] sm:text-[10px] font-bold shadow-xs"
+            >
+              ৳{discountAmount} ছাড়
+            </Badge>
+          )}
           {product.colorName && (
             <Badge
               variant="outline"
@@ -174,11 +190,18 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="mt-auto pt-2 sm:pt-3 border-t border-border/50 flex flex-col xs:flex-row items-start xs:items-center justify-between gap-1.5 sm:gap-2">
           <div>
             <span className="text-[9px] sm:text-[10px] text-muted-foreground block">
-              মূল্য
+              {hasDiscount ? "অফার মূল্য" : "মূল্য"}
             </span>
-            <span className="font-sans text-xs sm:text-lg font-bold text-foreground">
-              {formatPriceBDT(product.price)}
-            </span>
+            <div className="flex items-baseline gap-1.5 flex-wrap">
+              <span className="font-sans text-xs sm:text-lg font-bold text-foreground">
+                {formatPriceBDT(effectivePrice)}
+              </span>
+              {hasDiscount && (
+                <span className="text-[10px] sm:text-xs text-muted-foreground line-through font-sans">
+                  {formatPriceBDT(product.price)}
+                </span>
+              )}
+            </div>
           </div>
 
           <div className="flex items-center gap-1 sm:gap-1.5 w-full xs:w-auto">

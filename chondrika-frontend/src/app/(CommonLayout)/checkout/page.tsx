@@ -145,13 +145,20 @@ function CheckoutContent() {
   // Delivery Charge: 70 BDT for Dhaka, 130 BDT for outside Dhaka
   const deliveryCharge = isDhakaDistrict ? 70 : 130;
 
+  const getEffectivePrice = (product: IProduct) =>
+    product.discountPrice &&
+    product.discountPrice > 0 &&
+    product.discountPrice < product.price
+      ? product.discountPrice
+      : product.price;
+
   const totalItems = activeItems.reduce(
     (sum, item) => sum + item.quantity,
     0
   );
 
   const subtotal = activeItems.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
+    (sum, item) => sum + getEffectivePrice(item.product) * item.quantity,
     0
   );
 
@@ -228,7 +235,7 @@ function CheckoutContent() {
         items: activeItems.map((item) => ({
           product: item.product._id,
           quantity: item.quantity,
-          price: item.product.price,
+          price: getEffectivePrice(item.product),
           name: item.product.name,
           image:
             item.product.mainImage ||
@@ -802,8 +809,17 @@ function CheckoutContent() {
                         </div>
                       </div>
 
-                      <div className="text-xs font-bold text-foreground shrink-0">
-                        {formatPriceBDT(item.product.price * item.quantity)}
+                      <div className="text-right shrink-0">
+                        <div className="text-xs font-bold text-foreground">
+                          {formatPriceBDT(getEffectivePrice(item.product) * item.quantity)}
+                        </div>
+                        {item.product.discountPrice &&
+                          item.product.discountPrice > 0 &&
+                          item.product.discountPrice < item.product.price && (
+                            <div className="text-[10px] text-muted-foreground line-through">
+                              {formatPriceBDT(item.product.price * item.quantity)}
+                            </div>
+                          )}
                       </div>
                     </div>
                   );

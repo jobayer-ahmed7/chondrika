@@ -19,6 +19,10 @@ OrderRouter.get('/', OrderController.getAllOrders);
 // Single order details by human-readable orderId
 OrderRouter.get('/:orderId', OrderController.getOrderByOrderId);
 
+// Admin-protected order status update & deletion
+OrderRouter.patch('/:id/status', auth('admin'), OrderController.updateOrderStatus);
+OrderRouter.delete('/:id', auth('admin'), OrderController.deleteOrder);
+
 // Order Placement: Supports BOTH non-logged-in guests and logged-in customers
 OrderRouter.post(
   '/',

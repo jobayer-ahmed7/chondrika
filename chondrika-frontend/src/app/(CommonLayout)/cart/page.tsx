@@ -222,51 +222,70 @@ export default function CartPage() {
 
                       {/* Bottom row: Unit price, Stepper, Total item price */}
                       <div className="flex items-center justify-between pt-3 mt-3 border-t border-border/60">
-                        <div className="text-xs text-muted-foreground">
-                          একক মূল্য:{" "}
-                          <strong className="text-foreground">
-                            {formatPriceBDT(item.product.price)}
-                          </strong>
-                        </div>
+                        {(() => {
+                          const hasDiscount = Boolean(
+                            item.product.discountPrice &&
+                              item.product.discountPrice > 0 &&
+                              item.product.discountPrice < item.product.price
+                          );
+                          const effectivePrice = hasDiscount
+                            ? item.product.discountPrice!
+                            : item.product.price;
+                          return (
+                            <>
+                              <div className="text-xs text-muted-foreground flex items-baseline gap-1.5">
+                                <span>একক মূল্য:</span>
+                                <strong className="text-foreground font-sans">
+                                  {formatPriceBDT(effectivePrice)}
+                                </strong>
+                                {hasDiscount && (
+                                  <span className="line-through text-[11px] text-muted-foreground font-sans">
+                                    {formatPriceBDT(item.product.price)}
+                                  </span>
+                                )}
+                              </div>
 
-                        <div className="flex items-center gap-4">
-                          {/* Stepper */}
-                          <div className="flex items-center rounded-lg border border-border/80 bg-background">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                updateQuantity(
-                                  item.product._id,
-                                  item.quantity - 1,
-                                )
-                              }
-                              className="flex h-8 w-8 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                              aria-label="কমান"
-                            >
-                              <Minus className="h-3.5 w-3.5" />
-                            </button>
-                            <span className="w-8 text-center font-sans text-xs font-bold text-foreground select-none">
-                              {toBengaliNumber(item.quantity)}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                updateQuantity(
-                                  item.product._id,
-                                  item.quantity + 1,
-                                )
-                              }
-                              className="flex h-8 w-8 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                              aria-label="বাড়ান"
-                            >
-                              <Plus className="h-3.5 w-3.5" />
-                            </button>
-                          </div>
+                              <div className="flex items-center gap-4">
+                                {/* Stepper */}
+                                <div className="flex items-center rounded-lg border border-border/80 bg-background">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      updateQuantity(
+                                        item.product._id,
+                                        item.quantity - 1,
+                                      )
+                                    }
+                                    className="flex h-8 w-8 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                                    aria-label="কমান"
+                                  >
+                                    <Minus className="h-3.5 w-3.5" />
+                                  </button>
+                                  <span className="w-8 text-center font-sans text-xs font-bold text-foreground select-none">
+                                    {toBengaliNumber(item.quantity)}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      updateQuantity(
+                                        item.product._id,
+                                        item.quantity + 1,
+                                      )
+                                    }
+                                    className="flex h-8 w-8 items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                                    aria-label="বাড়ান"
+                                  >
+                                    <Plus className="h-3.5 w-3.5" />
+                                  </button>
+                                </div>
 
-                          <span className="font-sans text-sm sm:text-base font-bold text-foreground">
-                            {formatPriceBDT(item.product.price * item.quantity)}
-                          </span>
-                        </div>
+                                <span className="font-sans text-sm sm:text-base font-bold text-foreground">
+                                  {formatPriceBDT(effectivePrice * item.quantity)}
+                                </span>
+                              </div>
+                            </>
+                          );
+                        })()}
                       </div>
                     </div>
                   </div>

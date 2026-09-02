@@ -3,6 +3,7 @@ export interface IProduct {
   name: string;
   category: "katan-silk" | "half-silk" | string;
   price: number;
+  discountPrice?: number;
   description: string;
   comboIncludes: string[];
   colorName: string;

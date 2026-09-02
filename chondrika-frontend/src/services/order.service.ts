@@ -91,3 +91,90 @@ export async function fetchMyOrders(
     };
   }
 }
+
+// 4. Admin route: Fetch all orders across the platform
+export async function fetchAllAdminOrders(
+  token?: string
+): Promise<IMyOrdersResponse> {
+  try {
+    const headers: Record<string, string> = {};
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    const res = await fetch(`${BASE_API_URL}/orders`, {
+      headers,
+      cache: "no-store",
+    });
+
+    const data: IMyOrdersResponse = await res.json();
+    return data;
+  } catch (error) {
+    console.error("Fetch all admin orders error:", error);
+    return {
+      success: false,
+      message: "অর্ডার লোড করতে সমস্যা হয়েছে",
+      data: [],
+    };
+  }
+}
+
+// 5. Admin route: Update order shipping / delivery status
+export async function updateOrderStatus(
+  orderId: string,
+  deliveryStatus: string,
+  paymentStatus?: string,
+  token?: string
+): Promise<IOrderResponse> {
+  try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    const res = await fetch(`${BASE_API_URL}/orders/${orderId}/status`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ deliveryStatus, paymentStatus }),
+    });
+
+    const data = await res.json();
+    return data;
+  } catch (error) {
+    console.error("Update order status error:", error);
+    return {
+      success: false,
+      message: "অর্ডারের স্ট্যাটাস আপডেট করা সম্ভব হয়নি",
+    };
+  }
+}
+
+// 6. Admin route: Delete order
+export async function deleteOrder(
+  orderId: string,
+  token?: string
+): Promise<{ success: boolean; message?: string }> {
+  try {
+    const headers: Record<string, string> = {};
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    const res = await fetch(`${BASE_API_URL}/orders/${orderId}`, {
+      method: "DELETE",
+      headers,
+    });
+
+    const data = await res.json();
+    return data;
+  } catch (error) {
+    console.error("Delete order error:", error);
+    return {
+      success: false,
+      message: "অর্ডার ডিলিট করতে সমস্যা হয়েছে",
+    };
+  }
+}
+

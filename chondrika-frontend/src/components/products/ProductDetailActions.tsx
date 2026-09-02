@@ -49,11 +49,18 @@ export default function ProductDetailActions({
     router.push(`/checkout?productId=${product._id}&quantity=${quantity}`);
   };
 
+  const effectivePrice =
+    product.discountPrice &&
+    product.discountPrice > 0 &&
+    product.discountPrice < product.price
+      ? product.discountPrice
+      : product.price;
+
   const orderMessage = encodeURIComponent(
     `হ্যালো! আমি চন্দ্রিকা থেকে "${product.name}" (${toBengaliNumber(
       quantity
     )} টি, মোট মূল্য: ${formatPriceBDT(
-      product.price * quantity
+      effectivePrice * quantity
     )}) কম্বোটি অর্ডার করতে চাই। স্টক ও ডেলিভারি প্রক্রিয়া সম্পর্কে জানাবেন দয়া করে।`
   );
 

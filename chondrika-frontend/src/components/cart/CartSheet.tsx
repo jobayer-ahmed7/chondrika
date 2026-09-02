@@ -156,9 +156,28 @@ export default function CartSheet() {
 
                     {/* Price & Quantity Controls */}
                     <div className="flex items-center justify-between pt-2 mt-1 border-t border-border/40">
-                      <span className="font-sans text-xs sm:text-sm font-bold text-foreground">
-                        {formatPriceBDT(item.product.price * item.quantity)}
-                      </span>
+                      {(() => {
+                        const hasDiscount = Boolean(
+                          item.product.discountPrice &&
+                            item.product.discountPrice > 0 &&
+                            item.product.discountPrice < item.product.price
+                        );
+                        const effectivePrice = hasDiscount
+                          ? item.product.discountPrice!
+                          : item.product.price;
+                        return (
+                          <div className="flex items-baseline gap-1.5">
+                            <span className="font-sans text-xs sm:text-sm font-bold text-foreground">
+                              {formatPriceBDT(effectivePrice * item.quantity)}
+                            </span>
+                            {hasDiscount && (
+                              <span className="font-sans text-[10px] text-muted-foreground line-through">
+                                {formatPriceBDT(item.product.price * item.quantity)}
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })()}
 
                       {/* Stepper */}
                       <div className="flex items-center rounded-lg border border-border/80 bg-background">
