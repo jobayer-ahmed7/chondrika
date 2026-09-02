@@ -3,11 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { IProduct } from "@/types/product";
 import { formatPriceBDT, getCategoryLabel } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
-import { Eye, MessageCircle, Package, ShoppingCart, Sparkles } from "lucide-react";
-import { WHATSAPP_Link } from "@/constants/links";
+import { Eye, Package, ShoppingCart, Sparkles, Zap } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 
 interface ProductCardProps {
@@ -15,6 +15,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const router = useRouter();
   const [imageError, setImageError] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const addItem = useCartStore((state) => state.addItem);
@@ -24,19 +25,27 @@ export default function ProductCard({ product }: ProductCardProps) {
       ? product.mainImage || product.images[0]
       : null;
 
-  const orderMessage = encodeURIComponent(
-    `নমস্কার/হ্যালো! আমি চন্দ্রীকা থেকে "${product.name}" (মূল্য: ${formatPriceBDT(
-      product.price
-    )}) কম্বোটি অর্ডার করতে চাই।`
-  );
-
-  const whatsappUrl = `${WHATSAPP_Link}?text=${orderMessage}`;
   const productDetailUrl = `/products/${product._id}`;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     addItem(product, 1);
+  };
+
+  const handleDirectOrder = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!product.isAvailable || product.stock <= 0) return;
+    try {
+      sessionStorage.setItem(
+        "chondrika_direct_item",
+        JSON.stringify({ product, quantity: 1 })
+      );
+    } catch (err) {
+      console.warn("Could not set direct checkout item in session", err);
+    }
+    router.push(`/checkout?productId=${product._id}&quantity=1`);
   };
 
   return (
@@ -182,15 +191,16 @@ export default function ProductCard({ product }: ProductCardProps) {
               <ShoppingCart className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-secondary" />
               <span>কার্ট</span>
             </button>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 xs:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 h-6.5 sm:h-8 px-2 sm:px-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 font-sans text-[10px] sm:text-xs font-medium transition-colors shadow-xs"
+            <button
+              type="button"
+              onClick={handleDirectOrder}
+              disabled={!product.isAvailable || product.stock <= 0}
+              className="flex-1 xs:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 h-6.5 sm:h-8 px-2.5 sm:px-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40 font-sans text-[10px] sm:text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+              title="সরাসরি চেকআউটে অর্ডার করুন"
             >
-              <MessageCircle className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-secondary" />
-              অর্ডার
-            </a>
+              <Zap className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-secondary" />
+              <span>অর্ডার</span>
+            </button>
           </div>
         </div>
       </div>

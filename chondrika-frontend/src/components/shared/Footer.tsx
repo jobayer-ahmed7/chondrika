@@ -2,7 +2,7 @@ import { FacebookIcon, InstagramIcon, TiktokIcon, WhatsappIcon } from "@/assets/
 import Image from "next/image";
 
 const Footer = () => {
-  const links = ["কালেকশন", "অর্ডার করুন", "যোগাযোগ", "রিটার্ন পলিসি"];
+  // const links = ["কালেকশন"];
 
   return (
     <div className="bg-primary ">
@@ -17,13 +17,13 @@ const Footer = () => {
         />
         <p className="font-sans text-lg font-semibold text-secondary">চন্দ্রিকা</p>     
       </div>
-      <div className="flex flex-wrap gap-5.5">
+      {/* <div className="flex flex-wrap gap-5.5">
         {links.map((l) => (
           <button key={l} className="cursor-pointer border-none bg-none font-sans text-[11px] text-primary-foreground/45 transition-colors hover:text-secondary">
             {l}
           </button>
         ))}
-      </div>
+      </div> */}
       <div className="flex gap-3.5">
         {/* Facebook */}
         <a href="https://www.facebook.com/ChondrikaOfficial" target="_blank" rel="noopener noreferrer">
@@ -44,7 +44,7 @@ const Footer = () => {
       </div>
     </footer>
   <div className="flex justify-center items-center text-sm ">
-      <a className="text-secondary mb-3" target="_blank" rel="noopener noreferrer" href="https://www.jobayerahmed.com/">Developed by Jobayer Ahmed</a>
+      <a className="text-secondary mb-3" target="_blank" rel="noopener noreferrer" href="https://www.jobayerahmed.com/">This Website is Developed by Jobayer Ahmed</a>
     </div>
     </div>
   );

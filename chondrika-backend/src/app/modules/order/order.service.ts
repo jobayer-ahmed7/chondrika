@@ -1,18 +1,65 @@
 import { IOrder } from './order.interface';
 import Order from './order.model';
 
-const getAllOrdersFromDB = async () => {
-  const orders = await Order.find();
-  return orders;
-}; 
+const generateOrderId = (): string => {
+  const datePart = Date.now().toString().slice(-6);
+  const randomPart = Math.floor(10 + Math.random() * 90);
+  return `CHN-${datePart}${randomPart}`;
+};
 
-const createOrderIntoDB = async (orderData: IOrder) => {
-  const newOrder =  Order.create(orderData);
+const getAllOrdersFromDB = async () => {
+  const orders = await Order.find().sort({ createdAt: -1 });
+  return orders;
+};
+
+const getOrderByOrderIdFromDB = async (orderId: string) => {
+  const order = await Order.findOne({ orderId }).populate('items.product');
+  return order;
+};
+
+const createOrderIntoDB = async (orderData: Partial<IOrder>) => {
+  // 1. Generate human-readable unique orderId if not provided
+  if (!orderData.orderId) {
+    orderData.orderId = generateOrderId();
+  }
+
+  // 2. Compute delivery charge based on district if not explicitly provided
+  const isDhaka =
+    orderData.customer?.zila?.toLowerCase().includes('dhaka') ||
+    orderData.customer?.zila?.includes('ঢাকা');
+  const defaultDeliveryCharge = isDhaka ? 70 : 130;
+  const deliveryCharge =
+    typeof orderData.deliveryCharge === 'number'
+      ? orderData.deliveryCharge
+      : defaultDeliveryCharge;
+
+  // 3. Calculate subtotal if missing
+  const subtotal =
+    typeof orderData.subtotal === 'number'
+      ? orderData.subtotal
+      : (orderData.items || []).reduce(
+          (sum, item) => sum + (item.price || 0) * (item.quantity || 1),
+          0
+        );
+
+  const total = subtotal + deliveryCharge;
+
+  const finalOrderData = {
+    ...orderData,
+    deliveryCharge,
+    subtotal,
+    total,
+    paymentMethod: orderData.paymentMethod || 'COD',
+    paymentStatus: orderData.paymentStatus || 'pending',
+    deliveryStatus: orderData.deliveryStatus || 'pending',
+  };
+
+  const newOrder = await Order.create(finalOrderData);
   return newOrder;
-}
+};
 
 export const OrderService = {
   getAllOrdersFromDB,
-  createOrderIntoDB
+  getOrderByOrderIdFromDB,
+  createOrderIntoDB,
 };
- 

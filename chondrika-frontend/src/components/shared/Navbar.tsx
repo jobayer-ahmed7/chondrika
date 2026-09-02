@@ -44,6 +44,10 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
       label: "কালেকশন",
       href: "/products",
     },
+    {
+      label: "কার্ট",
+      href: "/cart",
+    },
   ];
 
   const pathname = usePathname();

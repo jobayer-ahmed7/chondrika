@@ -1,6 +1,7 @@
+import { Request, Response } from 'express';
 import { ProductService } from './product.service';
 
-const getAllProducts = async (req, res) => {
+const getAllProducts = async (_req: Request, res: Response): Promise<void> => {
   try {
     const products = await ProductService.getAllProductsFromDB();
     res.status(200).json({ success: true, data: products });
@@ -12,14 +13,15 @@ const getAllProducts = async (req, res) => {
   }
 };
 
-const getProductById = async (req, res) => {
+const getProductById = async (req: Request, res: Response): Promise<void> => {
   const { productId } = req.params;
   try {
-    const product = await ProductService.getProductByIdFromDB(productId);
+    const product = await ProductService.getProductByIdFromDB(productId as string);
     if (!product) {
-      return res
+      res
         .status(404)
         .json({ success: false, message: 'Product not found' });
+      return;
     }
     res.status(200).json({ success: true, data: product });
   } catch (error) {

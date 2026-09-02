@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { IProduct } from "@/types/product";
 import { useCartStore } from "@/store/useCartStore";
 import { formatPriceBDT, toBengaliNumber } from "@/lib/utils";
@@ -15,9 +16,9 @@ interface ProductDetailActionsProps {
 export default function ProductDetailActions({
   product,
 }: ProductDetailActionsProps) {
+  const router = useRouter();
   const [quantity, setQuantity] = useState(1);
   const addItem = useCartStore((state) => state.addItem);
-  const openCart = useCartStore((state) => state.openCart);
 
   const maxStock = product.stock > 0 ? product.stock : 99;
   const isOutOfStock = !product.isAvailable || product.stock <= 0;
@@ -37,8 +38,15 @@ export default function ProductDetailActions({
 
   const handleBuyNow = () => {
     if (isOutOfStock) return;
-    addItem(product, quantity);
-    openCart();
+    try {
+      sessionStorage.setItem(
+        "chondrika_direct_item",
+        JSON.stringify({ product, quantity })
+      );
+    } catch (err) {
+      console.warn("Could not set direct item in session", err);
+    }
+    router.push(`/checkout?productId=${product._id}&quantity=${quantity}`);
   };
 
   const orderMessage = encodeURIComponent(

@@ -1,28 +1,33 @@
 import { ObjectId } from 'mongoose';
 import { DeliveryStatus, PaymentMethods, PaymentStatuses } from './order.constant';
 
+export interface IOrderItem {
+  product: ObjectId | string;
+  quantity: number;
+  price: number;
+  name?: string;
+  image?: string;
+}
+
+export interface ICustomer {
+  name: string;
+  phone: string;
+  zila: string;
+  thana: string;
+  address: string;
+}
+
 export interface IOrder {
   _id?: ObjectId;
-  orderId: string; // e.g. CHN-001
-  customer: {
-    name: string;
-    phone: string;
-    address: string;
-    district: string;
-  };
-  items: [
-    {
-      product: ObjectId;
-      quantity: number;
-      price: number;
-    },
-  ];
+  orderId?: string; // e.g. CHN-123456
+  customer: ICustomer;
+  items: IOrderItem[];
   subtotal: number;
   deliveryCharge: number;
   total: number;
   paymentMethod: (typeof PaymentMethods)[number];
   paymentStatus: (typeof PaymentStatuses)[number];
   deliveryStatus: (typeof DeliveryStatus)[number];
-  createdAt: Date;
-  updatedAt: Date;
+  createdAt?: Date;
+  updatedAt?: Date;
 }

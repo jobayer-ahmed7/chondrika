@@ -332,15 +332,25 @@ export default function CartPage() {
                   </span>
                 </div>
 
+                {/* Direct Checkout Button */}
+                <Link
+                  href="/checkout"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-primary py-4 text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/95 hover:shadow-lg"
+                >
+                  <ShoppingBag className="h-4 w-4 text-secondary" />
+                  <span>অর্ডার সম্পন্ন করতে এগিয়ে যান</span>
+                  <ArrowRight className="h-4 w-4 text-secondary" />
+                </Link>
+
                 {/* WhatsApp Checkout */}
                 <a
                   href={whatsappCheckoutUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-600 py-4 text-sm font-semibold text-white shadow-md transition hover:bg-emerald-700 hover:shadow-lg"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-600/30 bg-emerald-600/10 py-3 text-xs sm:text-sm font-semibold text-emerald-700 transition hover:bg-emerald-600/20"
                 >
-                  <WhatsappIcon size={25}/>
-                  <span>হোয়াটসঅ্যাপে অর্ডার কনফার্ম করুন</span>
+                  <WhatsappIcon size={20}/>
+                  <span>অথবা হোয়াটসঅ্যাপে অর্ডার করুন</span>
                 </a>
               </div>
 
