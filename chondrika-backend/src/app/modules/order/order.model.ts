@@ -5,6 +5,7 @@ import { DeliveryStatus, PaymentMethods, PaymentStatuses } from './order.constan
 const OrderSchema = new Schema<IOrder>({
   _id: { type: Schema.Types.ObjectId, auto: true },
   orderId: { type: String, required: true, unique: true },
+  user: { type: Schema.Types.ObjectId, ref: 'User', default: null },
   customer: {
     name: { type: String, required: true, trim: true },
     phone: { type: String, required: true, trim: true },
@@ -31,6 +32,7 @@ const OrderSchema = new Schema<IOrder>({
   updatedAt: { type: Date, default: Date.now },
 });
 
+OrderSchema.index({ user: 1, createdAt: -1 });
 OrderSchema.index({ 'customer.phone': 1, createdAt: -1 });
 
 const Order = model<IOrder>('Order', OrderSchema);

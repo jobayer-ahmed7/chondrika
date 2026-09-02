@@ -20,6 +20,7 @@ export interface ICustomer {
 export interface IOrder {
   _id?: ObjectId;
   orderId?: string; // e.g. CHN-123456
+  user?: ObjectId | string | null;
   customer: ICustomer;
   items: IOrderItem[];
   subtotal: number;

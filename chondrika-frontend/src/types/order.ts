@@ -15,6 +15,7 @@ export interface IOrderItemPayload {
 }
 
 export interface ICreateOrderPayload {
+  user?: string;
   customer: ICustomerInfo;
   items: IOrderItemPayload[];
   subtotal: number;
@@ -24,26 +25,38 @@ export interface ICreateOrderPayload {
   website?: string; // Honeypot field
 }
 
+export interface IOrderItemDetail {
+  product: string | { _id: string; name: string; mainImage?: string; price?: number };
+  quantity: number;
+  price: number;
+  name?: string;
+  image?: string;
+}
+
+export interface IOrderData {
+  _id: string;
+  orderId: string;
+  user?: string;
+  customer: ICustomerInfo;
+  items: IOrderItemDetail[];
+  subtotal: number;
+  deliveryCharge: number;
+  total: number;
+  paymentMethod: string;
+  paymentStatus: string;
+  deliveryStatus: 'pending' | 'shipped' | 'delivered' | 'cancelled' | string;
+  createdAt: string;
+  updatedAt?: string;
+}
+
 export interface IOrderResponse {
   success: boolean;
   message: string;
-  data?: {
-    _id: string;
-    orderId: string;
-    customer: ICustomerInfo;
-    items: Array<{
-      product: string | { _id: string; name: string; mainImage?: string };
-      quantity: number;
-      price: number;
-      name?: string;
-      image?: string;
-    }>;
-    subtotal: number;
-    deliveryCharge: number;
-    total: number;
-    paymentMethod: string;
-    paymentStatus: string;
-    deliveryStatus: string;
-    createdAt: string;
-  };
+  data?: IOrderData;
+}
+
+export interface IMyOrdersResponse {
+  success: boolean;
+  message?: string;
+  data?: IOrderData[];
 }

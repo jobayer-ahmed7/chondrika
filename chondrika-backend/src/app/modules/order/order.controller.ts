@@ -41,9 +41,41 @@ const getOrderByOrderId = async (req: Request, res: Response): Promise<void> => 
   }
 };
 
+// Customer-specific private route: fetch all orders belonging to authenticated customer
+const getMyOrders = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const userId = req.user?.id;
+    if (!userId) {
+      res.status(401).json({
+        success: false,
+        message: 'অননুমোদিত অ্যাক্সেস! অনুগ্রহ করে লগইন করুন।',
+      });
+      return;
+    }
+
+    const orders = await OrderService.getMyOrdersFromDB(userId);
+    res.status(200).json({
+      success: true,
+      data: orders,
+    });
+  } catch (error: unknown) {
+    const err = error as { message?: string };
+    res.status(500).json({
+      success: false,
+      message: err.message || 'অর্ডার হিস্ট্রি লোড করতে সমস্যা হয়েছে',
+    });
+  }
+};
+
 const createOrder = async (req: Request, res: Response): Promise<void> => {
   try {
     const orderData = req.body;
+
+    // If user is authenticated, link their account to the order
+    if (req.user?.id && !orderData.user) {
+      orderData.user = req.user.id;
+    }
+
     const newOrder = await OrderService.createOrderIntoDB(orderData);
     res.status(201).json({
       success: true,
@@ -62,5 +94,6 @@ const createOrder = async (req: Request, res: Response): Promise<void> => {
 export const OrderController = {
   getAllOrders,
   getOrderByOrderId,
+  getMyOrders,
   createOrder,
 };

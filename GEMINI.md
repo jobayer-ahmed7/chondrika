@@ -1,6 +1,6 @@
 # Chondrika – Project Specification & AI Architecture Guide
 
-Chondrika is a specialized e-commerce web platform dedicated to traditional Bengali heritage sarees (e.g., Jamdani, Rajshahi Silk, Katan, Muslin) and artisanal combo packages. The codebase is organized as a unified monorepo containing a modern Next.js frontend and a modular Node.js/Express backend.
+Chondrika is a specialized e-commerce web platform dedicated to traditional Bengali heritage sarees (e.g., Half Silk, Katan) and artisanal combo packages. The codebase is organized as a unified monorepo containing a modern Next.js frontend and a modular Node.js/Express backend.
 
 ---
 
@@ -30,7 +30,7 @@ chondrika/
 │   │   ├── server.ts          # Server entry point & MongoDB database connection
 │   │   └── app/
 │   │       ├── config/        # Environment variable parsing and defaults
-│   │       ├── middlewares/   # Rate limiters (IP, Phone) & Anti-bot honeypot
+│   │       ├── middlewares/   # Auth, Rate limiters (IP, Phone) & Anti-bot honeypot
 │   │       ├── modules/       # Domain modules (auth, order, product, user)
 │   │       │   └── [module]/  # interface, model, constant, service, controller, route, validation
 │   │       └── routes/        # Centralized route aggregator (/api/v1)
@@ -99,7 +99,12 @@ GMAIL_APP_PASSWORD=your_gmail_app_password
 
 ## 4. Core Workflows & Business Logic
 
-### A. Dual Checkout Architecture
+### A. Dual Checkout Architecture (Logged-In & Guest Friendly)
+> [!IMPORTANT]
+> **Universal Order Accessibility**: Customers can place orders at any time **regardless of whether they are logged in or not**. There is never a forced login wall to purchase.
+> - **Guest Checkout (Not Logged In)**: Orders are submitted with `user: null` and stored with customer contact details. Post-order confirmation loads immediately.
+> - **Authenticated Checkout (Logged In)**: If a customer is logged in, their account ID (`user: session.user.id`) is automatically attached to the order document so it immediately appears in their `/customer/orders` dashboard.
+
 The platform supports two co-existing checkout pathways:
 1. **Cart Checkout (`/checkout`)**:
    - Access: Through the Cart page (`/cart`) or the slide-over Cart drawer (`CartSheet.tsx`).
@@ -122,6 +127,16 @@ All order creation (`POST /api/v1/orders`) passes through 3 layers of defense:
 - **Google OAuth Sync**: NextAuth authenticates via Google. In the `signIn` callback, it synchronizes with backend `POST /api/v1/auth/google-login`, creating the user in MongoDB on first-time login and embedding their backend ID and role into the JWT session.
 - **Email/Password Login**: Handled via NextAuth's `CredentialsProvider` calling `POST /api/v1/auth/login`. Ensures account is verified (`isVerified === true`) before issuing session tokens.
 - **2-Step OTP Registration**: Step 1 collects credentials and creates an unverified record with a 6-digit OTP (10 min expiry). Step 2 verifies the code and marks `isVerified: true`. Includes a 60-second resend timer and console OTP logging fallback for offline development.
+
+### D. Customer Dashboard & Private Route (`/customer/orders`)
+- **Access Control**: Strictly for the `customer` role via server-side session validation in `src/app/(DashboardLayout)/customer/layout.tsx`.
+  - Unauthenticated visitors are redirected to `/login?callbackUrl=/customer/orders`.
+  - Admins attempting to visit customer pages are redirected to `/admin`.
+- **Order History & Delivery Tracking**:
+  - Fetches customer-specific orders from `GET /api/v1/orders/my-orders`.
+  - 4-Stage Shipping Progress: `অর্ডার গৃহীত` $\to$ `প্রসেসিং` $\to$ `শিপড (কুরিয়ারে)` $\to$ `ডেলিভারি সম্পন্ন` (or `বাতিল`).
+  - Itemized saree breakdown with images, quantities, delivery address, and COD totals.
+  - 1-click WhatsApp support button pre-filled with the order's specific Order ID.
 
 ---
 
@@ -171,8 +186,8 @@ npm run format      # Format codebase with Prettier
 <!-- Describe the target payment gateways (e.g., SSLCommerz, bKash Checkout, Nagad, Shurjopay), webhook verification endpoints, and transaction logging -->
 
 
-### B. Customer Dashboard Features
-<!-- Describe customer-facing dashboard features: order history tracking, live parcel status, address book management, and profile update -->
+### B. Advanced Customer Profile Management
+<!-- Describe future customer profile settings: Saved address book management, password reset flow, and wishlist integration -->
 
 
 ### C. Production Deployment & Infrastructure

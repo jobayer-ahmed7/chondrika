@@ -34,6 +34,7 @@ import {
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useSession } from "next-auth/react";
 
 interface CheckoutItem {
   product: IProduct;
@@ -55,6 +56,7 @@ function CheckoutContent() {
   );
 
   const { items: cartItems, clearCart } = useCartStore();
+  const { data: session } = useSession();
 
   // Lazy initialize direct item from session storage if available
   const [directItem, setDirectItem] = useState<CheckoutItem | null>(() => {
@@ -215,6 +217,7 @@ function CheckoutContent() {
       const effectiveThana = thana === "other" ? customThana : thana;
 
       const orderPayload = {
+        user: session?.user?.id || undefined,
         customer: {
           name: name.trim(),
           phone: phone.trim(),
@@ -239,7 +242,7 @@ function CheckoutContent() {
         website: websiteHoneypot, // Honeypot field sent to backend
       };
 
-      const response = await createGuestOrder(orderPayload);
+      const response = await createGuestOrder(orderPayload, session?.accessToken);
 
       if (!response.success || !response.data) {
         setErrorMessage(
@@ -756,9 +759,16 @@ function CheckoutContent() {
               {/* Items List */}
               <div className="max-h-72 overflow-y-auto space-y-3 pr-1">
                 {activeItems.map((item) => {
-                  const imageSrc =
+                  const rawImageSrc =
                     item.product.mainImage ||
                     (item.product.images && item.product.images[0]);
+
+                  const isPlaceholderDomain = Boolean(
+                    rawImageSrc &&
+                      (rawImageSrc.includes("example.com") ||
+                        rawImageSrc.includes("via.placeholder.com"))
+                  );
+                  const imageSrc = !isPlaceholderDomain ? rawImageSrc : null;
 
                   return (
                     <div
@@ -775,7 +785,7 @@ function CheckoutContent() {
                             className="object-cover"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center text-muted-foreground text-xs">
+                          <div className="flex h-full w-full items-center justify-center text-muted-foreground text-xs font-serif bg-primary/5 text-primary/70">
                             শাড়ি
                           </div>
                         )}

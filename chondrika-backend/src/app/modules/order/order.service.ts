@@ -58,8 +58,16 @@ const createOrderIntoDB = async (orderData: Partial<IOrder>) => {
   return newOrder;
 };
 
+const getMyOrdersFromDB = async (userId: string) => {
+  const orders = await Order.find({ user: userId })
+    .sort({ createdAt: -1 })
+    .populate('items.product');
+  return orders;
+};
+
 export const OrderService = {
   getAllOrdersFromDB,
   getOrderByOrderIdFromDB,
+  getMyOrdersFromDB,
   createOrderIntoDB,
 };
