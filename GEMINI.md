@@ -176,6 +176,17 @@ npm run format      # Format codebase with Prettier
   - Prices formatted in BDT (৳) using `formatPriceBDT()` utility.
   - Numerals formatted in Bengali using `toBengaliNumber()` utility.
 
+
+---
+
+
+## 7. UI Language
+
+- **UI Language**:
+   - Customer side ui will be in bangla
+   - All admin page ui will be in english
+
+
 ---
 
 ## 7. Sections Under Development / To Be Defined

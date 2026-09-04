@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createProduct } from "@/services/product.service";
@@ -11,7 +10,6 @@ import {
   PackagePlus,
   Sparkles,
   CheckCircle2,
-  ImageIcon,
   Loader2,
   Tag,
 } from "lucide-react";
@@ -22,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
+import { ImageUploadDropzone } from "@/components/ui/ImageUploadDropzone";
 
 const comboSuggestions = [
   "ম্যাচিং ব্লাউজ পিস",
@@ -54,10 +53,9 @@ export default function AddProductPage() {
   ]);
   const [newComboItem, setNewComboItem] = useState("");
 
-  // Images
+// Images
   const [mainImage, setMainImage] = useState("");
   const [extraImages, setExtraImages] = useState<string[]>([]);
-  const [newExtraImage, setNewExtraImage] = useState("");
 
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -78,19 +76,6 @@ export default function AddProductPage() {
     if (!comboIncludes.includes(item)) {
       setComboIncludes((prev) => [...prev, item]);
     }
-  };
-
-  // Add Extra Image
-  const handleAddExtraImage = () => {
-    const trimmed = newExtraImage.trim();
-    if (trimmed && !extraImages.includes(trimmed)) {
-      setExtraImages((prev) => [...prev, trimmed]);
-      setNewExtraImage("");
-    }
-  };
-
-  const handleRemoveExtraImage = (index: number) => {
-    setExtraImages((prev) => prev.filter((_, i) => i !== index));
   };
 
   // Pricing calculations
@@ -438,41 +423,13 @@ export default function AddProductPage() {
                 প্রধান ছবি (Main Thumbnail)
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 pt-4">
-              <div>
-                <label className="block text-xs font-semibold text-foreground mb-1.5">
-                  ছবির URL <span className="text-destructive">*</span>
-                </label>
-                <Input
-                  type="url"
-                  placeholder="https://images.unsplash.com/..."
-                  value={mainImage}
-                  onChange={(e) => setMainImage(e.target.value)}
-                  required
-                  className="h-9.5 text-xs"
-                />
-              </div>
-
-              {/* Main Image Live Preview */}
-              <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl border border-border bg-muted/40 flex items-center justify-center">
-                {mainImage ? (
-                  <Image
-                    src={mainImage}
-                    alt="Main Preview"
-                    fill
-                    sizes="(max-width: 768px) 100vw, 350px"
-                    className="object-cover"
-                    onError={(e) => {
-                      (e.target as HTMLElement).style.display = "none";
-                    }}
-                  />
-                ) : (
-                  <div className="flex flex-col items-center justify-center p-4 text-center text-muted-foreground">
-                    <ImageIcon className="h-8 w-8 mb-2 stroke-[1.5]" />
-                    <span className="text-xs">ছবির URL দিলে এখানে প্রিভিউ দেখাবে</span>
-                  </div>
-                )}
-              </div>
+            <CardContent className="pt-4">
+              <ImageUploadDropzone
+                mode="single"
+                value={mainImage}
+                onChange={setMainImage}
+                label="শাড়ির মূল ছবি"
+              />
             </CardContent>
           </Card>
 
@@ -483,51 +440,14 @@ export default function AddProductPage() {
                 অতিরিক্ত ছবিসমূহ (Gallery Images)
               </CardTitle>
             </CardHeader>
-            <CardContent className="space-y-3 pt-4">
-              <div className="flex items-center gap-2">
-                <Input
-                  type="url"
-                  placeholder="ছবির URL দিন..."
-                  value={newExtraImage}
-                  onChange={(e) => setNewExtraImage(e.target.value)}
-                  className="h-9 text-xs flex-1"
-                />
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={handleAddExtraImage}
-                  className="h-9 text-xs cursor-pointer"
-                >
-                  যোগ
-                </Button>
-              </div>
-
-              {/* Gallery Grid */}
-              {extraImages.length > 0 && (
-                <div className="grid grid-cols-3 gap-2 pt-2">
-                  {extraImages.map((img, idx) => (
-                    <div
-                      key={idx}
-                      className="group relative aspect-square rounded-lg overflow-hidden border border-border bg-muted"
-                    >
-                      <Image
-                        src={img}
-                        alt={`Extra ${idx + 1}`}
-                        fill
-                        sizes="90px"
-                        className="object-cover"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => handleRemoveExtraImage(idx)}
-                        className="absolute top-1 right-1 h-5 w-5 rounded-full bg-black/70 text-white flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              )}
+            <CardContent className="pt-4">
+              <ImageUploadDropzone
+                mode="multiple"
+                values={extraImages}
+                onChange={setExtraImages}
+                label="গ্যালারি ছবি (সর্বোচ্চ ১০টি)"
+                maxFiles={10}
+              />
             </CardContent>
           </Card>
 
