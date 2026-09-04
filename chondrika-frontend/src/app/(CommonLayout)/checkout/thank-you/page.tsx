@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -16,6 +16,8 @@ import { WHATSAPP_Link } from "@/constants/links";
 import { WhatsappIcon } from "@/assets/icons";
 import { formatPriceBDT, toBengaliNumber } from "@/lib/utils";
 import { fetchOrderById } from "@/services/order.service";
+import { trackPurchase } from "@/lib/pixel";
+import { IOrderData } from "@/types/order";
 
 interface OrderProduct {
   _id?: string;
@@ -64,6 +66,15 @@ function ThankYouContent() {
     }
     return null;
   });
+
+  const hasTrackedOrderRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (order && order.orderId && hasTrackedOrderRef.current !== order.orderId) {
+      hasTrackedOrderRef.current = order.orderId;
+      trackPurchase(order as unknown as IOrderData);
+    }
+  }, [order]);
 
   useEffect(() => {
     if (orderId && (!order || order.orderId !== orderId)) {

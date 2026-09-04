@@ -10,8 +10,9 @@ import {
 } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
-// import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import AuthProvider from "@/providers/AuthProvider";
+import MetaPixel from "@/components/shared/MetaPixel";
 
 const fontSans = Inter({
   subsets: ["latin"],
@@ -54,7 +55,10 @@ export default function RootLayout({
       <body
         className={`${fontSans.variable} ${fontSerif.variable} ${fontLora.variable} ${fontMono.variable} ${fontBengali.variable} antialiased bg-background`}
       >
-        {/* <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID!} /> */}
+        {process.env.NEXT_PUBLIC_GTM_ID && (
+          <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
+        )}
+        <MetaPixel />
         <AuthProvider>
           {children}
         </AuthProvider>

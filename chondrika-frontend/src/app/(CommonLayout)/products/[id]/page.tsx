@@ -5,6 +5,7 @@ import { fetchAllProducts, fetchProductById } from "@/services/product.service";
 import ProductGallery from "@/components/products/ProductGallery";
 import ProductCard from "@/components/products/ProductCard";
 import ProductDetailActions from "@/components/products/ProductDetailActions";
+import ProductViewTracker from "@/components/products/ProductViewTracker";
 import { formatPriceBDT, getCategoryLabel, toBengaliNumber } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -72,7 +73,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     .slice(0, 4);
 
   return (
-    <main className="min-h-screen  pb-20">
+    <main className="min-h-screen pb-20">
+      <ProductViewTracker product={product} />
       {/* Breadcrumb navigation */}
       <div className="border-b border-border/60 bg-muted/20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-3.5">

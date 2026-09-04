@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import { OrderService } from './order.service';
+import { CapiService } from './capi.service';
 
 const getAllOrders = async (_req: Request, res: Response): Promise<void> => {
   try {
@@ -77,6 +78,23 @@ const createOrder = async (req: Request, res: Response): Promise<void> => {
     }
 
     const newOrder = await OrderService.createOrderIntoDB(orderData);
+
+    // Asynchronously dispatch Meta Conversions API (CAPI) event with deduplication event_id
+    const clientIp =
+      (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
+      req.ip;
+    const clientUserAgent = req.headers['user-agent'];
+    const userEmail = req.user?.email || undefined;
+
+    CapiService.sendMetaPurchaseEvent(
+      newOrder,
+      clientIp,
+      clientUserAgent,
+      userEmail,
+    ).catch((err) => {
+      console.error('CAPI Dispatch Error:', err);
+    });
+
     res.status(201).json({
       success: true,
       message: 'আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে!',

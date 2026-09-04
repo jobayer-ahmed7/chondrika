@@ -9,6 +9,7 @@ import { formatPriceBDT, getCategoryLabel } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Eye, Package, ShoppingCart, Sparkles, Zap } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
+import { trackAddToCart, trackInitiateCheckout } from "@/lib/pixel";
 
 interface ProductCardProps {
   product: IProduct;
@@ -39,6 +40,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     e.preventDefault();
     e.stopPropagation();
     addItem(product, 1);
+    trackAddToCart(product, 1);
   };
 
   const handleDirectOrder = (e: React.MouseEvent) => {
@@ -53,6 +55,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     } catch (err) {
       console.warn("Could not set direct checkout item in session", err);
     }
+    trackInitiateCheckout([{ product, quantity: 1 }], effectivePrice);
     router.push(`/checkout?productId=${product._id}&quantity=1`);
   };
 

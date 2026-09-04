@@ -28,6 +28,8 @@ const OrderSchema = new Schema<IOrder>({
   paymentMethod: { type: String, enum: PaymentMethods, default: 'COD' },
   paymentStatus: { type: String, enum: PaymentStatuses, default: 'pending' },
   deliveryStatus: { type: String, enum: DeliveryStatus, default: 'pending' },
+  fbp: { type: String },
+  fbc: { type: String },
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now },
 });

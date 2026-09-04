@@ -23,6 +23,8 @@ export interface ICreateOrderPayload {
   total: number;
   paymentMethod: 'COD';
   website?: string; // Honeypot field
+  fbp?: string; // Meta Facebook Browser Cookie
+  fbc?: string; // Meta Facebook Click ID
 }
 
 export interface IOrderItemDetail {

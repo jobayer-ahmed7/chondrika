@@ -29,6 +29,8 @@ export interface IOrder {
   paymentMethod: (typeof PaymentMethods)[number];
   paymentStatus: (typeof PaymentStatuses)[number];
   deliveryStatus: (typeof DeliveryStatus)[number];
+  fbp?: string;
+  fbc?: string;
   createdAt?: Date;
   updatedAt?: Date;
 }

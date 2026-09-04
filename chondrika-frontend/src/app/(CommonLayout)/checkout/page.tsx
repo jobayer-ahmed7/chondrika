@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState, useSyncExternalStore } from "react";
+import { Suspense, useEffect, useState, useMemo, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -9,6 +9,11 @@ import { BD_DISTRICTS } from "@/constants/bd-geo";
 import { createGuestOrder } from "@/services/order.service";
 import { fetchProductById } from "@/services/product.service";
 import { IProduct } from "@/types/product";
+import {
+  trackInitiateCheckout,
+  getFbpCookie,
+  getFbcCookie,
+} from "@/lib/pixel";
 import {
   formatPriceBDT,
   getCategoryLabel,
@@ -106,13 +111,15 @@ function CheckoutContent() {
   }, [directProductId, directItem, directQuantityParam]);
 
   // Active items for this specific checkout session
-  const activeItems: CheckoutItem[] = isDirectCheckout
-    ? directItem
-      ? [directItem]
-      : []
-    : isHydrated
-    ? cartItems
-    : [];
+  const activeItems: CheckoutItem[] = useMemo(() => {
+    return isDirectCheckout
+      ? directItem
+        ? [directItem]
+        : []
+      : isHydrated
+      ? cartItems
+      : [];
+  }, [isDirectCheckout, directItem, isHydrated, cartItems]);
 
   // 5 Input Fields State
   const [name, setName] = useState("");
@@ -163,6 +170,13 @@ function CheckoutContent() {
   );
 
   const grandTotal = subtotal + deliveryCharge;
+
+  // Track InitiateCheckout event on checkout page load
+  useEffect(() => {
+    if (activeItems.length > 0) {
+      trackInitiateCheckout(activeItems, subtotal);
+    }
+  }, [activeItems, subtotal]);
 
   // Validate fields according to user rules
   const validateForm = () => {
@@ -247,6 +261,8 @@ function CheckoutContent() {
         total: grandTotal,
         paymentMethod: "COD" as const,
         website: websiteHoneypot, // Honeypot field sent to backend
+        fbp: getFbpCookie(),
+        fbc: getFbcCookie(),
       };
 
       const response = await createGuestOrder(orderPayload, session?.accessToken);

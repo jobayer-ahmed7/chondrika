@@ -31,4 +31,9 @@ export default {
     cloudinary_api_key: process.env.CLOUDINARY_API_KEY,
     cloudinary_api_secret: process.env.CLOUDINARY_API_SECRET,
     cloudinary_url: process.env.CLOUDINARY_URL,
-}
+
+    // meta conversions api (capi)
+    meta_pixel_id: process.env.META_PIXEL_ID,
+    meta_capi_access_token: process.env.META_CAPI_ACCESS_TOKEN,
+    meta_test_event_code: process.env.META_TEST_EVENT_CODE,
+};

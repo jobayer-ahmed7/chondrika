@@ -8,6 +8,7 @@ import { formatPriceBDT, toBengaliNumber } from "@/lib/utils";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { WHATSAPP_Link} from "@/constants/links";
 import { WhatsappIcon } from "@/assets/icons";
+import { trackAddToCart, trackInitiateCheckout } from "@/lib/pixel";
 
 interface ProductDetailActionsProps {
   product: IProduct;
@@ -34,6 +35,7 @@ export default function ProductDetailActions({
   const handleAddToCart = () => {
     if (isOutOfStock) return;
     addItem(product, quantity);
+    trackAddToCart(product, quantity);
   };
 
   const handleBuyNow = () => {
@@ -46,6 +48,7 @@ export default function ProductDetailActions({
     } catch (err) {
       console.warn("Could not set direct item in session", err);
     }
+    trackInitiateCheckout([{ product, quantity }], effectivePrice * quantity);
     router.push(`/checkout?productId=${product._id}&quantity=${quantity}`);
   };
 
