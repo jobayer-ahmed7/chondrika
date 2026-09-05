@@ -52,7 +52,19 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
       label: "কার্ট",
       href: "/cart",
     },
+
   ];
+
+  const MobileNavLinks = [
+    {
+      label: "লগইন",
+      href: "/login",
+    },
+    {
+      label: "রেজিস্টার",
+      href: "/register",
+    }
+  ]
 
   const pathname = usePathname();
 
@@ -98,6 +110,24 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
                         href={link.href}
                         onClick={() => setMobileNavOpen(false)}
                         className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+                          isActive
+                            ? "bg-primary text-secondary"
+                            : "text-foreground hover:bg-accent hover:text-accent-foreground"
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
+                    );
+                  })}
+                  {MobileNavLinks.map((link) => {
+                    const isActive = pathname === link.href;
+
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        onClick={() => setMobileNavOpen(false)}
+                        className={`rounded-md px-3 py-2 text-sm font-medium transition-colors md:hidden${
                           isActive
                             ? "bg-primary text-secondary"
                             : "text-foreground hover:bg-accent hover:text-accent-foreground"
@@ -175,10 +205,10 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
                 ) : (
                   <>
                     <DropdownMenuItem asChild>
-                      <Link href="/login">লগইন করুন</Link>
+                      <Link href="/login">লগইন</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/register">রেজিস্টার করুন</Link>
+                      <Link href="/register">রেজিস্টার</Link>
                     </DropdownMenuItem>
                   </>
                 )}
