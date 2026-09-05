@@ -3,8 +3,10 @@ import Navbar from "@/components/shared/Navbar";
 import Footer from "@/components/shared/Footer";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
-import { ArrowLeft, Home, Package, Sparkles } from "lucide-react";
+import { Home, Package, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WhatsappIcon } from "@/assets/icons";
+import { WHATSAPP_Link } from "@/constants/links";
 
 export default async function NotFound() {
   const session = await getServerSession(authOptions);
@@ -65,16 +67,29 @@ export default async function NotFound() {
             </Button>
           </div>
 
-          {/* Quick Support Link */}
-          <div className="mt-12 pt-6 border-t border-border/60 text-xs text-muted-foreground">
-            <span>সাহায্য প্রয়োজন? </span>
-            <Link
-              href="/#contact"
-              className="font-medium text-secondary hover:underline inline-flex items-center gap-1"
+          {/* Quick WhatsApp Support */}
+          <div className="mt-12 border-t border-border/60 pt-6">
+            <a
+              href={WHATSAPP_Link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group mx-auto flex max-w-sm items-center gap-3 rounded-2xl border border-[#25D366]/25 bg-[#25D366]/10 px-4 py-3 text-left transition-colors hover:border-[#25D366]/50 hover:bg-[#25D366]/15"
             >
-              আমাদের সাথে যোগাযোগ করুন
-              <ArrowLeft className="h-3 w-3 rotate-180" />
-            </Link>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#25D366] text-white shadow-sm">
+                <WhatsappIcon size={23} />
+              </span>
+              <span className="min-w-0">
+                <span className="block text-xs text-muted-foreground">
+                  সাহায্য প্রয়োজন?
+                </span>
+                <span className="block truncate text-sm font-semibold text-foreground group-hover:text-[#128C7E]">
+                  হোয়াটসঅ্যাপে আমাদের মেসেজ করুন
+                </span>
+              </span>
+              <span className="ml-auto text-lg text-[#25D366] transition-transform group-hover:translate-x-0.5">
+                ↗
+              </span>
+            </a>
           </div>
         </div>
       </main>

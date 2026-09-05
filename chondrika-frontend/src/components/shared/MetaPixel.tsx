@@ -1,14 +1,19 @@
 "use client";
 
-import { useEffect, Suspense } from "react";
+import { useEffect, Suspense, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import Script from "next/script";
 
 function MetaPixelPageView() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const isFirstMount = useRef(true);
 
   useEffect(() => {
+    if (isFirstMount.current) {
+      isFirstMount.current = false;
+      return;
+    }
     if (typeof window !== "undefined" && window.fbq) {
       window.fbq("track", "PageView");
     }
@@ -40,8 +45,11 @@ export default function MetaPixel() {
             t.src=v;s=b.getElementsByTagName(e)[0];
             s.parentNode.insertBefore(t,s)}(window, document,'script',
             'https://connect.facebook.net/en_US/fbevents.js');
-            fbq('init', '${pixelId}');
-            fbq('track', 'PageView');
+            if(!window.__fbq_initialized){
+              fbq('init', '${pixelId}');
+              fbq('track', 'PageView');
+              window.__fbq_initialized = true;
+            }
           `,
         }}
       />

@@ -52,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="bn" data-scroll-behavior="smooth">
       <body
         className={`${fontSans.variable} ${fontSerif.variable} ${fontLora.variable} ${fontMono.variable} ${fontBengali.variable} antialiased bg-background`}
       >
