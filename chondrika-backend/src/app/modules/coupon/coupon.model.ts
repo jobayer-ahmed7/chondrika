@@ -52,7 +52,6 @@ const CouponSchema = new Schema<ICoupon>(
   }
 );
 
-CouponSchema.index({ code: 1 });
 CouponSchema.index({ isActive: 1 });
 
 const Coupon = model<ICoupon>('Coupon', CouponSchema);
