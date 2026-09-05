@@ -8,6 +8,7 @@ import { useCartStore } from "@/store/useCartStore";
 import { BD_DISTRICTS } from "@/constants/bd-geo";
 import { createGuestOrder } from "@/services/order.service";
 import { fetchProductById } from "@/services/product.service";
+import { validateCoupon } from "@/services/coupon.service";
 import { IProduct } from "@/types/product";
 import {
   trackInitiateCheckout,
@@ -36,6 +37,9 @@ import {
   AlertCircle,
   Loader2,
   Zap,
+  TicketPercent,
+  Tag,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
@@ -145,6 +149,15 @@ function CheckoutContent() {
     address?: string;
   }>({});
 
+  // Coupon State
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState<{
+    code: string;
+    discountAmount: number;
+    discountType?: string;
+  } | null>(null);
+  const [isValidatingCoupon, setIsValidatingCoupon] = useState(false);
+
   const selectedDistrictObj =
     BD_DISTRICTS.find((d) => d.id === zila) || BD_DISTRICTS[0];
   const isLowDeliveryDistrict =
@@ -172,7 +185,48 @@ function CheckoutContent() {
     0
   );
 
-  const grandTotal = subtotal + deliveryCharge;
+  const discountAmount = appliedCoupon ? appliedCoupon.discountAmount : 0;
+  const grandTotal = Math.max(0, subtotal - discountAmount) + deliveryCharge;
+
+  const handleApplyCoupon = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    if (!couponInput.trim()) {
+      toast.error("অনুগ্রহ করে একটি কুপন কোড লিখুন");
+      return;
+    }
+
+    setIsValidatingCoupon(true);
+
+    try {
+      const res = await validateCoupon(couponInput.trim().toUpperCase(), subtotal);
+      if (!res.success || !res.data) {
+        toast.error(res.message || "অবৈধ কুপন কোড");
+        return;
+      }
+
+      setAppliedCoupon({
+        code: res.data.code,
+        discountAmount: res.data.discountAmount,
+        discountType: res.data.discountType,
+      });
+
+      toast.success(
+        `কুপন "${res.data.code}" সফলভাবে প্রয়োগ করা হয়েছে! ${formatPriceBDT(
+          res.data.discountAmount
+        )} ছাড় পেয়েছেন।`
+      );
+    } catch {
+      toast.error("কুপন যাচাই করতে সমস্যা হয়েছে");
+    } finally {
+      setIsValidatingCoupon(false);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponInput("");
+    toast.info("কুপনটি মুছে ফেলা হয়েছে");
+  };
 
   // Track InitiateCheckout event on checkout page load
   useEffect(() => {
@@ -260,6 +314,8 @@ function CheckoutContent() {
             "",
         })),
         subtotal,
+        discountAmount: discountAmount || 0,
+        couponCode: appliedCoupon ? appliedCoupon.code : undefined,
         deliveryCharge,
         total: grandTotal,
         paymentMethod: "COD" as const,
@@ -836,6 +892,69 @@ function CheckoutContent() {
                 })}
               </div>
 
+              {/* Coupon Redemption Section */}
+              <div className="border-t border-border/80 pt-3.5 space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                    <TicketPercent className="h-4 w-4 text-secondary" />
+                    <span>কুপন কোড (Promo Code)</span>
+                  </span>
+                  {appliedCoupon && (
+                    <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                      কুপন সক্রিয়
+                    </span>
+                  )}
+                </div>
+
+                {!appliedCoupon ? (
+                  <form
+                    onSubmit={handleApplyCoupon}
+                    className="flex items-center gap-2"
+                  >
+                    <div className="relative flex-1">
+                      <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+                      <input
+                        type="text"
+                        placeholder="কুপন কোড লিখুন..."
+                        value={couponInput}
+                        onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                        className="w-full rounded-xl border border-border/80 bg-background pl-8 pr-3 py-2 text-xs uppercase tracking-wider text-foreground placeholder:normal-case placeholder:tracking-normal focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/20 font-mono"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={isValidatingCoupon || !couponInput.trim()}
+                      className="shrink-0 rounded-xl bg-secondary/15 px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-secondary/25 transition disabled:opacity-50 cursor-pointer flex items-center gap-1"
+                    >
+                      {isValidatingCoupon ? (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <span>প্রয়োগ করুন</span>
+                      )}
+                    </button>
+                  </form>
+                ) : (
+                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono font-bold text-xs text-emerald-700 bg-emerald-500/20 px-2 py-0.5 rounded-md">
+                        {appliedCoupon.code}
+                      </span>
+                      <span className="text-xs text-emerald-700 font-medium">
+                        (-{formatPriceBDT(discountAmount)})
+                      </span>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleRemoveCoupon}
+                      className="text-muted-foreground hover:text-destructive p-1 rounded-md transition cursor-pointer"
+                      title="কুপন মুছে ফেলুন"
+                    >
+                      <X className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
               {/* Financial Calculation */}
               <div className="space-y-2 border-t border-border/80 pt-3 text-xs sm:text-sm">
                 <div className="flex items-center justify-between text-muted-foreground">
@@ -844,6 +963,16 @@ function CheckoutContent() {
                     {formatPriceBDT(subtotal)}
                   </span>
                 </div>
+
+                {discountAmount > 0 && (
+                  <div className="flex items-center justify-between text-emerald-600 font-medium">
+                    <span className="flex items-center gap-1">
+                      <Tag className="h-3.5 w-3.5" />
+                      <span>কুপন ছাড় (Coupon Discount):</span>
+                    </span>
+                    <span>-{formatPriceBDT(discountAmount)}</span>
+                  </div>
+                )}
 
                 <div className="flex items-center justify-between text-muted-foreground">
                   <span>

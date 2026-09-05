@@ -3,6 +3,7 @@ import { ProductRoutes } from '../modules/product/product.route';
 import { OrderRoutes } from '../modules/order/order.route';
 import authRouter from '../modules/auth/auth.route';
 import { UploadRoutes } from '../modules/upload/upload.route';
+import { CouponRoutes } from '../modules/coupon/coupon.route';
 
 const router = Router();
 
@@ -18,6 +19,10 @@ const moduleRoutes = [
   {
     path: '/orders',
     route: OrderRoutes,
+  },
+  {
+    path: '/coupons',
+    route: CouponRoutes,
   },
   {
     path: '/upload',

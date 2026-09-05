@@ -518,9 +518,17 @@ export default function AdminOrdersView({ initialOrders }: AdminOrdersViewProps)
             {/* Price Breakdown */}
             <div className="p-4 rounded-2xl bg-muted/20 border border-border text-xs space-y-2">
               <div className="flex justify-between text-muted-foreground">
-                <span>পণ্যের মোট মূল্য:</span>
+                <span>পণ্যের মোট মূল্য (Subtotal):</span>
                 <span>{formatPriceBDT(selectedOrder.subtotal)}</span>
               </div>
+              {Boolean(selectedOrder.discountAmount && selectedOrder.discountAmount > 0) && (
+                <div className="flex justify-between text-emerald-600 font-medium">
+                  <span>
+                    কুপন ছাড় {selectedOrder.couponCode ? `(${selectedOrder.couponCode})` : ""}:
+                  </span>
+                  <span>-{formatPriceBDT(selectedOrder.discountAmount || 0)}</span>
+                </div>
+              )}
               <div className="flex justify-between text-muted-foreground">
                 <span>ডেলিভারি চার্জ:</span>
                 <span>{formatPriceBDT(selectedOrder.deliveryCharge)}</span>

@@ -19,6 +19,8 @@ export interface ICreateOrderPayload {
   customer: ICustomerInfo;
   items: IOrderItemPayload[];
   subtotal: number;
+  discountAmount?: number;
+  couponCode?: string;
   deliveryCharge: number;
   total: number;
   paymentMethod: 'COD';
@@ -42,6 +44,8 @@ export interface IOrderData {
   customer: ICustomerInfo;
   items: IOrderItemDetail[];
   subtotal: number;
+  discountAmount?: number;
+  couponCode?: string;
   deliveryCharge: number;
   total: number;
   paymentMethod: string;

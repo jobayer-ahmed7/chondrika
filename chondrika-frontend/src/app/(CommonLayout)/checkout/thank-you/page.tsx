@@ -42,6 +42,8 @@ interface OrderData {
     image?: string;
   }>;
   subtotal?: number;
+  discountAmount?: number;
+  couponCode?: string;
   deliveryCharge?: number;
   total?: number;
   createdAt?: string;
@@ -283,6 +285,15 @@ function ThankYouContent() {
                   <div className="flex justify-between text-muted-foreground">
                     <span>সাবটোটাল:</span>
                     <span>{formatPriceBDT(order.subtotal)}</span>
+                  </div>
+                )}
+
+                {Boolean(order.discountAmount && order.discountAmount > 0) && (
+                  <div className="flex justify-between text-emerald-600 font-medium">
+                    <span>
+                      কুপন ছাড় {order.couponCode ? `(${order.couponCode})` : ""}:
+                    </span>
+                    <span>-{formatPriceBDT(order.discountAmount || 0)}</span>
                   </div>
                 )}
 

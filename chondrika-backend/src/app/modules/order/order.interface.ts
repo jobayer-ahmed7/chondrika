@@ -1,8 +1,8 @@
-import { ObjectId } from 'mongoose';
+import { Types } from 'mongoose';
 import { DeliveryStatus, PaymentMethods, PaymentStatuses } from './order.constant';
 
 export interface IOrderItem {
-  product: ObjectId | string;
+  product: Types.ObjectId | string;
   quantity: number;
   price: number;
   name?: string;
@@ -18,12 +18,14 @@ export interface ICustomer {
 }
 
 export interface IOrder {
-  _id?: ObjectId;
+  _id?: Types.ObjectId;
   orderId?: string; // e.g. CHN-123456
-  user?: ObjectId | string | null;
+  user?: Types.ObjectId | string | null;
   customer: ICustomer;
   items: IOrderItem[];
   subtotal: number;
+  discountAmount?: number;
+  couponCode?: string | null;
   deliveryCharge: number;
   total: number;
   paymentMethod: (typeof PaymentMethods)[number];

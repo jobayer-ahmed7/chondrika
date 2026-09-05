@@ -406,6 +406,14 @@ export default function CustomerOrdersView({
                         <span>পণ্যের মোট মূল্য:</span>
                         <span>{formatPriceBDT(order.subtotal)}</span>
                       </div>
+                      {Boolean(order.discountAmount && order.discountAmount > 0) && (
+                        <div className="flex justify-between text-emerald-600 font-medium">
+                          <span>
+                            কুপন ছাড় {order.couponCode ? `(${order.couponCode})` : ""}:
+                          </span>
+                          <span>-{formatPriceBDT(order.discountAmount || 0)}</span>
+                        </div>
+                      )}
                       <div className="flex justify-between text-muted-foreground">
                         <span>ডেলিভারি চার্জ:</span>
                         <span>{formatPriceBDT(order.deliveryCharge)}</span>

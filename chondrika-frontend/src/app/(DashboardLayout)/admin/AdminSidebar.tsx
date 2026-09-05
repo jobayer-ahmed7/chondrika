@@ -9,6 +9,7 @@ import {
   PlusCircle,
   ExternalLink,
   ShieldCheck,
+  TicketPercent,
 } from "lucide-react";
 import {
   Sidebar,
@@ -52,6 +53,11 @@ const navItems: NavItem[] = [
     title: "নতুন প্রোডাক্ট যোগ",
     href: "/admin/add-product",
     icon: PlusCircle,
+  },
+  {
+    title: "Coupons",
+    href: "/admin/coupons",
+    icon: TicketPercent,
   },
 ];
 

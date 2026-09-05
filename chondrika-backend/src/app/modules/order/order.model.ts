@@ -23,6 +23,8 @@ const OrderSchema = new Schema<IOrder>({
     },
   ],
   subtotal: { type: Number, required: true, min: 0 },
+  discountAmount: { type: Number, default: 0, min: 0 },
+  couponCode: { type: String, default: null, trim: true },
   deliveryCharge: { type: Number, required: true, min: 0 },
   total: { type: Number, required: true, min: 0 },
   paymentMethod: { type: String, enum: PaymentMethods, default: 'COD' },

@@ -1,5 +1,6 @@
 import { IOrder } from './order.interface';
 import Order from './order.model';
+import { CouponService } from '../coupon/coupon.service';
 
 const generateOrderId = (): string => {
   const datePart = Date.now().toString().slice(-6);
@@ -45,12 +46,39 @@ const createOrderIntoDB = async (orderData: Partial<IOrder>) => {
           0
         );
 
-  const total = subtotal + deliveryCharge;
+  // 4. Validate coupon code if provided
+  let calculatedDiscount = 0;
+  let appliedCouponCode: string | undefined = undefined;
+
+  if (orderData.couponCode) {
+    const couponValidation = await CouponService.validateCouponCode(
+      orderData.couponCode,
+      subtotal
+    );
+
+    if (couponValidation.isValid && typeof couponValidation.discountAmount === 'number') {
+      calculatedDiscount = couponValidation.discountAmount;
+      appliedCouponCode = couponValidation.coupon?.code || orderData.couponCode.trim().toUpperCase();
+      // Increment coupon usage
+      await CouponService.incrementCouponUsage(appliedCouponCode);
+    }
+  }
+
+  const discountAmount =
+    calculatedDiscount > 0
+      ? calculatedDiscount
+      : typeof orderData.discountAmount === 'number'
+      ? orderData.discountAmount
+      : 0;
+
+  const total = Math.max(0, subtotal - discountAmount) + deliveryCharge;
 
   const finalOrderData = {
     ...orderData,
     deliveryCharge,
     subtotal,
+    discountAmount,
+    couponCode: appliedCouponCode || null,
     total,
     paymentMethod: orderData.paymentMethod || 'COD',
     paymentStatus: orderData.paymentStatus || 'pending',
