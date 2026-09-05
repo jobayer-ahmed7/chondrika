@@ -27,6 +27,7 @@ import {
 import {
   Search,
   Plus,
+  Pencil,
   Trash2,
   ExternalLink,
   Sparkles,
@@ -38,6 +39,7 @@ import { Badge } from "@/components/ui/badge";
 import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
+import EditProductDialog from "./EditProductDialog";
 
 interface AdminProductsViewProps {
   initialProducts: IProduct[];
@@ -51,6 +53,7 @@ export default function AdminProductsView({
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
   const [productToDelete, setProductToDelete] = useState<IProduct | null>(null);
+  const [productToEdit, setProductToEdit] = useState<IProduct | null>(null);
 
   const filteredProducts = products.filter((p) => {
     const q = searchQuery.toLowerCase();
@@ -297,6 +300,14 @@ export default function AdminProductsView({
                     {/* Actions */}
                     <TableCell className="text-right align-middle py-3">
                       <div className="flex items-center justify-end gap-1">
+                        <button
+                          type="button"
+                          onClick={() => setProductToEdit(product)}
+                          className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer"
+                          title="প্রোডাক্ট এডিট করুন"
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </button>
                         <Link
                           href={`/products/${product._id}`}
                           target="_blank"
@@ -322,6 +333,18 @@ export default function AdminProductsView({
           </TableBody>
         </Table>
       </div>
+
+      {/* Edit Product Dialog */}
+      <EditProductDialog
+        product={productToEdit}
+        open={Boolean(productToEdit)}
+        onOpenChange={(open) => !open && setProductToEdit(null)}
+        onProductUpdated={(updatedProduct) => {
+          setProducts((prev) =>
+            prev.map((p) => (p._id === updatedProduct._id ? updatedProduct : p))
+          );
+        }}
+      />
 
       {/* Delete Confirmation Alert Dialog */}
       <AlertDialog

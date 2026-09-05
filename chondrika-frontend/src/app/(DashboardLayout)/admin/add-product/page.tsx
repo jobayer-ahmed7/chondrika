@@ -23,13 +23,14 @@ import { useSession } from "next-auth/react";
 import { ImageUploadDropzone } from "@/components/ui/ImageUploadDropzone";
 
 const comboSuggestions = [
-  "ম্যাচিং ব্লাউজ পিস",
-  "ভেলভেট চুড়ি",
-  "গলার মালা",
-  "কানের দুল",
+  "কাতান শাড়ি",
+  "ইন্ডিয়ান ভেলভেট চুড়ি (২ মুঠা)",
+  "গোলাপ গাজরা",
+  "মেহেদী",
+  "গলা ও কানের সেট (ছবিতে দেওয়া)",
   "টিপ",
-  "খোঁপার কাঁটা",
-  "হাতের আংটি",
+  "হাফ সিল্ক শাড়ি",
+  "ম্যাচিং ব্লাউজ পিস (শাড়ির সাথে লাগানো)",
 ];
 
 export default function AddProductPage() {
