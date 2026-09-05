@@ -109,7 +109,7 @@ const updateOrderStatusIntoDB = async (
   // Support both human-readable orderId (e.g. CHN-...) and MongoDB _id
   if (identifier.startsWith('CHN-')) {
     const order = await Order.findOneAndUpdate({ orderId: identifier }, updatePayload, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     }).populate('items.product');
     return order;
