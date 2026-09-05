@@ -28,7 +28,7 @@ interface OrderProduct {
 interface OrderData {
   orderId?: string;
   customer?: {
-    name?: string;
+    name?: string; 
     phone?: string;
     zila?: string;
     thana?: string;
@@ -143,7 +143,7 @@ function ThankYouContent() {
               </div>
               <h3 className="font-semibold text-foreground">প্যাকেজিং ও ডিসপ্যাচ</h3>
               <p className="text-muted-foreground text-xs leading-relaxed">
-                নিখুঁত কোয়ালিটি চেকের পর আপনার ঐতিহ্যবাহী শাড়িটি যত্নের সাথে ডেলিভারি পার্টনারের কাছে হস্তান্তর করা হবে।
+                নিখুঁত কোয়ালিটি চেকের পর আপনার পণ্যটি যত্নের সাথে ডেলিভারি পার্টনারের কাছে পাঠানো হবে।
               </p>
             </div>
 
@@ -153,7 +153,7 @@ function ThankYouContent() {
               </div>
               <h3 className="font-semibold text-foreground">ক্যাশ অন ডেলিভারি</h3>
               <p className="text-muted-foreground text-xs leading-relaxed">
-                রাইডার আপনার ঠিকানায় পৌঁছালে শাড়ি দেখে মূল্য পরিশোধ করে পণ্য গ্রহণ করবেন।
+                রাইডার আপনার ঠিকানায় পৌঁছালে সবকিছু দেখে মূল্য পরিশোধ করবেন।
               </p>
             </div>
           </div>

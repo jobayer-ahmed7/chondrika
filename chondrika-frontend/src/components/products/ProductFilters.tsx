@@ -71,7 +71,7 @@ export default function ProductFilters({
           <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="কম্বোর নাম, রং বা বিবরণ দিয়ে খুঁজুন..."
+            placeholder=" বাংলাতে কম্বোর নাম, রং বা বিবরণ দিয়ে খুঁজুন..."
             value={filters.search}
             onChange={(e) => handleSearchChange(e.target.value)}
             className="pl-9 pr-8 h-10 rounded-xl bg-background border-border/80 text-sm focus-visible:ring-secondary"

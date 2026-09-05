@@ -141,7 +141,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                     রং: {product.colorName}
                   </Badge>
                 )}
-                {product.isAvailable && product.stock > 0 ? (
+                {/* {product.isAvailable && product.stock > 0 ? (
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-300">
                     <span className="h-2 w-2 rounded-full bg-emerald-600 animate-pulse" />
                     স্টকে আছে ({toBengaliNumber(product.stock)} টি অবশিষ্ট)
@@ -150,7 +150,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                   <span className="inline-flex items-center rounded-full bg-destructive/15 px-3 py-1 text-xs font-medium text-destructive">
                     স্টক শেষ
                   </span>
-                )}
+                )} */}
               </div>
 
               <h1 className="font-sans text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-foreground leading-snug">
@@ -186,9 +186,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                         ৳{discountAmount} ছাড়
                       </Badge>
                     )}
-                    <span className="text-xs text-muted-foreground ml-auto">
-                      (ভ্যাট অন্তর্ভুক্ত / ক্যাশ অন ডেলিভারি প্রযোজ্য)
-                    </span>
                   </div>
                 );
               })()}

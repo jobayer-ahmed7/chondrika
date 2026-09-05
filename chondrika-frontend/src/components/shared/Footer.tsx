@@ -282,7 +282,7 @@ export default function Footer() {
               </li>
               <li className="flex items-start gap-2.5">
                 <MapPin className="h-4 w-4 text-secondary shrink-0 mt-0.5" />
-                <span>ঢাকা, বাংলাদেশ</span>
+                <span>সিরাজগঞ্জ, বাংলাদেশ</span>
               </li>
             </ul>
 

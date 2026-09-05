@@ -13,7 +13,6 @@ import {
   Package,
   MapPin,
   Phone,
-  MessageCircle,
   ChevronDown,
   ChevronUp,
   Search,

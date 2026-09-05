@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, ShoppingCart, User } from "lucide-react";
+import { Menu, ShoppingCart } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AnimatedBrandLogo from "./AnimatedBrandLogo";
@@ -86,7 +86,7 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
   return (
     <nav className="bg-primary sticky top-0 z-50 py-3.5 px-3">
       <div className=" flex items-center justify-between   container mx-auto">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           {/* mobile navigation bar */}
           <div className="md:hidden">
             <Sheet open={mobileNavOpen} onOpenChange={setMobileNavOpen}>
@@ -169,9 +169,10 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
         <div className="flex items-center gap-4 text-primary-foreground/60">
           {/* user */}
 
-          <DropdownMenu>
+          {
+            session?.user ? <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              {session?.user ? (
+             
                 <Avatar className="w-5 h-5">
                   <AvatarImage
                     src={session.user.image || "https://github.com/shadcn.png"}
@@ -179,9 +180,7 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
                   />
                   <AvatarFallback>You</AvatarFallback>
                 </Avatar>
-              ) : (
-                <User size={23} />
-              )}
+            
             </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuGroup>
@@ -196,31 +195,24 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
                       Logout
                     </DropdownMenuItem>
                   </>
-                ) : session?.user ? (
+                ) :  (
                   <>
                     <DropdownMenuItem asChild>
-                      <Link href="/customer" prefetch={true}>My Orders</Link>
+                      <Link href="/customer" prefetch={true}>আমার অর্ডার </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => signOut()}>
-                      Logout
+                      লগ আউট 
                     </DropdownMenuItem>
                   </>
-                ) : (
-                  <>
-                    <DropdownMenuItem asChild>
-                      <Link href="/login" prefetch={true}>লগইন</Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link href="/register" prefetch={true}>রেজিস্টার</Link>
-                    </DropdownMenuItem>
-                  </>
-                )}
+                ) }
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
+          :
+           <Link href="/login">লগইন</Link>
+          }
 
-          {/* Search icon */}
-          {/* <Search size={18} /> */}
+          
 
           {/* Cart Icon Button */}
           <button

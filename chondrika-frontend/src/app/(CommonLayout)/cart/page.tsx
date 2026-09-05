@@ -292,16 +292,7 @@ export default function CartPage() {
                 );
               })}
 
-              {/* Continue Shopping Link */}
-              {/* <div className="pt-4">
-                <Link
-                  href="/products"
-                  className="inline-flex items-center gap-2 text-xs font-semibold text-secondary hover:underline"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  <span>আরও শাড়ি কম্বো দেখতে ফিরে যান</span>
-                </Link>
-              </div> */}
+
             </div>
 
             {/* Right Column: Order Summary Box */}
@@ -329,7 +320,7 @@ export default function CartPage() {
                   <div className="flex items-center justify-between text-muted-foreground">
                     <span>ডেলিভারি চার্জ:</span>
                     <span className="text-emerald-600 font-medium">
-                      ক্যাশ অন ডেলিভারি (আলোচনা সাপেক্ষে)
+                     ঢাকা ও সিরাজগঞ্জ এর মধ্যে ৮০ টাকা, বাইরে ১৩৫ টাকা
                     </span>
                   </div>
 

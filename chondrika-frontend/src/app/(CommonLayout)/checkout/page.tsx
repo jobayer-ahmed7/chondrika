@@ -35,11 +35,11 @@ import {
   CheckCircle2,
   AlertCircle,
   Loader2,
-  Lock,
   Zap,
 } from "lucide-react";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
+import Loader from "@/components/shared/Loader";
 
 interface CheckoutItem {
   product: IProduct;
@@ -147,10 +147,13 @@ function CheckoutContent() {
 
   const selectedDistrictObj =
     BD_DISTRICTS.find((d) => d.id === zila) || BD_DISTRICTS[0];
-  const isDhakaDistrict = selectedDistrictObj.isDhaka;
+  const isLowDeliveryDistrict =
+    selectedDistrictObj.id === "dhaka" ||
+    selectedDistrictObj.id === "sirajganj" ||
+    Boolean(selectedDistrictObj.isDhaka);
 
-  // Delivery Charge: 70 BDT for Dhaka, 130 BDT for outside Dhaka
-  const deliveryCharge = isDhakaDistrict ? 70 : 130;
+  // Delivery Charge: 80 BDT for Dhaka and Sirajganj, 135 BDT for outside
+  const deliveryCharge = isLowDeliveryDistrict ? 80 : 135;
 
   const getEffectivePrice = (product: IProduct) =>
     product.discountPrice &&
@@ -316,10 +319,7 @@ function CheckoutContent() {
   if (!isHydrated || isLoadingProduct) {
     return (
       <main className="min-h-[60vh] bg-background flex items-center justify-center">
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <Loader2 className="h-4 w-4 animate-spin text-primary" />
-          <span>চেকআউট পেজ লোড হচ্ছে...</span>
-        </div>
+        <Loader text="চেকআউট পেজ লোড হচ্ছে..."/>
       </main>
     );
   }
@@ -386,11 +386,8 @@ function CheckoutContent() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         {/* Header Banner */}
         <div className="mb-6 sm:mb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-2">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 text-[11px] font-semibold">
-              <Lock className="h-3 w-3" />
-              <span>লগইন ছাড়াই দ্রুত ও নিরাপদ অর্ডার (Guest Checkout)</span>
-            </div>
+          <div className="flex flex-wrap items-center gap-2 mb-6">
+
 
             {isDirectCheckout ? (
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/15 text-foreground text-[11px] font-semibold">
@@ -400,7 +397,7 @@ function CheckoutContent() {
             ) : (
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-semibold">
                 <ShoppingBag className="h-3 w-3" />
-                <span>কার্টের সকল পণ্য চেকআউট</span>
+                <span>কার্টের সকল পণ্য অর্ডার করুন</span>
               </div>
             )}
           </div>
@@ -409,7 +406,7 @@ function CheckoutContent() {
             অর্ডার নিশ্চিতকরণ ফর্ম
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-            নিচের ৫টি তথ্য দিয়ে খুব সহজেই ক্যাশ অন ডেলিভারিতে অর্ডার সম্পন্ন করুন
+            নিচের তথ্যগুলো দিয়ে খুব সহজেই ক্যাশ অন ডেলিভারিতে অর্ডার করুন
           </p>
 
           {/* Mode Switch Notice for Direct Mode */}
@@ -474,9 +471,7 @@ function CheckoutContent() {
 
               <div className="border-b border-border/70 pb-4">
                 <h2 className="font-sans text-lg font-bold text-foreground flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs font-bold">
-                    ১
-                  </span>
+
                   <span>ডেলিভারির প্রয়োজনীয় তথ্য</span>
                 </h2>
                 <p className="text-xs text-muted-foreground mt-1">
@@ -498,7 +493,6 @@ function CheckoutContent() {
                     id="name"
                     type="text"
                     required
-                    placeholder="যেমন: মোছাঃ শারমিন আক্তার / তানভীর আহমেদ"
                     value={name}
                     onChange={(e) => {
                       setName(e.target.value);
@@ -529,9 +523,6 @@ function CheckoutContent() {
                       ২. মোবাইল নম্বর (Phone Number){" "}
                       <span className="text-destructive">*</span>
                     </label>
-                    <span className="text-[11px] text-muted-foreground">
-                      অবশ্যই <strong className="text-foreground">01</strong> দিয়ে শুরু ও মোট ১১ ডিজিট
-                    </span>
                   </div>
                   <div className="relative">
                     <input
@@ -539,7 +530,6 @@ function CheckoutContent() {
                       type="tel"
                       required
                       maxLength={11}
-                      placeholder="01XXXXXXXXX"
                       value={phone}
                       onChange={(e) => {
                         // Allow only numbers
@@ -568,7 +558,7 @@ function CheckoutContent() {
                     </p>
                   ) : (
                     <p className="text-[11px] text-muted-foreground mt-1">
-                      ডেলিভারি রাইডার এই নম্বরে কল করে পার্সেল হস্তান্তর করবেন।
+                      রাইডার এই নম্বরে কল করে পার্সেল ডেলিভারি করবেন।
                     </p>
                   )}
                 </div>
@@ -602,6 +592,10 @@ function CheckoutContent() {
                         </option>
                       ))}
                     </select>
+                    <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
+                      <Truck className="h-3 w-3 text-secondary shrink-0" />
+                      <span>ঢাকা ও সিরাজগঞ্জ ৮০৳, অন্যান্য জেলা ১৩৫৳</span>
+                    </p>
                     {errors.zila && (
                       <p className="text-[11px] text-destructive mt-1.5">
                         {errors.zila}
@@ -808,7 +802,7 @@ function CheckoutContent() {
                             className="object-cover"
                           />
                         ) : (
-                          <div className="flex h-full w-full items-center justify-center text-muted-foreground text-xs font-serif bg-primary/5 text-primary/70">
+                          <div className="flex h-full w-full items-center justify-center text-xs font-serif bg-primary/5 text-primary/70">
                             শাড়ি
                           </div>
                         )}
@@ -854,7 +848,12 @@ function CheckoutContent() {
                 <div className="flex items-center justify-between text-muted-foreground">
                   <span>
                     ডেলিভারি চার্জ (
-                    {isDhakaDistrict ? "ঢাকা সিটি" : "ঢাকার বাইরে"}):
+                    {isLowDeliveryDistrict
+                      ? selectedDistrictObj.id === "sirajganj"
+                        ? "সিরাজগঞ্জ"
+                        : "ঢাকা"
+                      : "অন্যান্য জেলা"}
+                    ):
                   </span>
                   <span className="font-semibold text-foreground">
                     {formatPriceBDT(deliveryCharge)}

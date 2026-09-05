@@ -44,7 +44,7 @@ export default async function AllProductsPage() {
         </div>
       </div>
       {/* Hero Header Section */}
-      <section className="relative border-b border-border/70 bg-gradient-to-b from-primary/5 via-secondary/5 to-background pt-12 pb-10">
+      <section className="relative border-b border-border/70 bg-linear-to-b from-primary/5 via-secondary/5 to-background pt-12 pb-10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl">
           {/* Section Tag */}
           <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1 text-xs font-medium text-secondary mb-4">

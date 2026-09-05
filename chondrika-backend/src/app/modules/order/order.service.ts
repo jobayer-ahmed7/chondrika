@@ -24,10 +24,13 @@ const createOrderIntoDB = async (orderData: Partial<IOrder>) => {
   }
 
   // 2. Compute delivery charge based on district if not explicitly provided
-  const isDhaka =
-    orderData.customer?.zila?.toLowerCase().includes('dhaka') ||
-    orderData.customer?.zila?.includes('ঢাকা');
-  const defaultDeliveryCharge = isDhaka ? 70 : 130;
+  const zilaLower = (orderData.customer?.zila || '').toLowerCase();
+  const isLowDeliveryDistrict =
+    zilaLower.includes('dhaka') ||
+    orderData.customer?.zila?.includes('ঢাকা') ||
+    zilaLower.includes('sirajganj') ||
+    orderData.customer?.zila?.includes('সিরাজগঞ্জ');
+  const defaultDeliveryCharge = isLowDeliveryDistrict ? 80 : 135;
   const deliveryCharge =
     typeof orderData.deliveryCharge === 'number'
       ? orderData.deliveryCharge

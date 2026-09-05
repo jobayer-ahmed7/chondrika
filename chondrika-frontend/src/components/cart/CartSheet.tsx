@@ -21,11 +21,11 @@ import {
   Trash2,
   ShoppingBag,
   ArrowRight,
-  MessageCircle,
   Package,
   Sparkles,
 } from "lucide-react";
 import { WHATSAPP_Link } from "@/constants/links";
+import { WhatsappIcon } from "@/assets/icons";
 
 export default function CartSheet() {
   const {
@@ -259,7 +259,7 @@ export default function CartSheet() {
 
             <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground bg-muted/30 p-2 rounded-lg">
               <Sparkles className="h-3.5 w-3.5 text-secondary shrink-0" />
-              <span>হোম ডেলিভারি ও ক্যাশ অন ডেলিভারি প্রযোজ্য।</span>
+              <span>ডেলিভারি চার্জ: ঢাকা ও সিরাজগঞ্জ এর মধ্যে ৮০ টাকা, বাইরে ১৩৫ টাকা</span>
             </div>
 
             {/* Direct Checkout Button */}
@@ -281,7 +281,7 @@ export default function CartSheet() {
               rel="noopener noreferrer"
               className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-600/30 bg-emerald-600/10 py-2.5 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-600/20"
             >
-              <MessageCircle className="h-4 w-4" />
+              <WhatsappIcon size={16}/>
               <span>অথবা হোয়াটসঅ্যাপে অর্ডার করুন</span>
             </a>
 

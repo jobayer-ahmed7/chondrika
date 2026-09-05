@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { IProduct } from "@/types/product";
 import { useCartStore } from "@/store/useCartStore";
 import { formatPriceBDT, toBengaliNumber } from "@/lib/utils";
-import { Minus, Plus, ShoppingCart } from "lucide-react";
+import { MessageCircle, Minus, Plus, ShoppingCart } from "lucide-react";
 import { WHATSAPP_Link} from "@/constants/links";
 import { WhatsappIcon } from "@/assets/icons";
 import { trackAddToCart, trackInitiateCheckout } from "@/lib/pixel";
