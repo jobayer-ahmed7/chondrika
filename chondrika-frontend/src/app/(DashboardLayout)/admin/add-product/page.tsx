@@ -23,14 +23,15 @@ import { useSession } from "next-auth/react";
 import { ImageUploadDropzone } from "@/components/ui/ImageUploadDropzone";
 
 const comboSuggestions = [
-  "কাতান শাড়ি",
-  "ইন্ডিয়ান ভেলভেট চুড়ি (২ মুঠা)",
+  "ম্যাচিং ব্লাউজ পিস",
+  "ভেলভেট চুড়ি",
+  "গলার মালা",
+  "কানের দুল",
+  "টিপ",
+  "খোঁপার কাঁটা",
+  "হাতের আংটি",
   "গোলাপ গাজরা",
   "মেহেদী",
-  "গলা ও কানের সেট (ছবিতে দেওয়া)",
-  "টিপ",
-  "হাফ সিল্ক শাড়ি",
-  "ম্যাচিং ব্লাউজ পিস (শাড়ির সাথে লাগানো)",
 ];
 
 export default function AddProductPage() {
@@ -54,7 +55,7 @@ export default function AddProductPage() {
   ]);
   const [newComboItem, setNewComboItem] = useState("");
 
-// Images
+  // Images
   const [mainImage, setMainImage] = useState("");
   const [extraImages, setExtraImages] = useState<string[]>([]);
 
@@ -94,23 +95,23 @@ export default function AddProductPage() {
     e.preventDefault();
 
     if (!name.trim()) {
-      toast.error("প্রোডাক্টের নাম প্রদান করুন");
+      toast.error("Please enter a product title");
       return;
     }
     if (numPrice <= 0) {
-      toast.error("সঠিক নিয়মিত মূল্য প্রদান করুন");
+      toast.error("Please enter a valid regular price");
       return;
     }
     if (numDiscountPrice && numDiscountPrice >= numPrice) {
-      toast.error("ডিসকাউন্ট মূল্য অবশ্যই নিয়মিত মূল্যের চেয়ে কম হতে হবে");
+      toast.error("Discount price must be less than regular price");
       return;
     }
     if (!mainImage.trim()) {
-      toast.error("প্রধান ছবির URL প্রদান করুন");
+      toast.error("Please provide a main thumbnail image");
       return;
     }
     if (!description.trim()) {
-      toast.error("প্রোডাক্টের বিস্তারিত বিবরণ প্রদান করুন");
+      toast.error("Please provide product details and description");
       return;
     }
 
@@ -124,7 +125,7 @@ export default function AddProductPage() {
       category,
       price: numPrice,
       discountPrice: hasValidDiscount ? numDiscountPrice : undefined,
-      colorName: colorName.trim() || "মাল্টিকালার",
+      colorName: colorName.trim() || "Multicolor",
       stock: Number(stock) >= 0 ? Number(stock) : 0,
       description: description.trim(),
       comboIncludes,
@@ -139,13 +140,13 @@ export default function AddProductPage() {
     try {
       const res = await createProduct(payload, session?.accessToken);
       if (res.success) {
-        toast.success("নতুন প্রোডাক্ট সফলভাবে তৈরি করা হয়েছে!");
+        toast.success("New product created successfully!");
         router.push("/admin/all-product");
       } else {
-        toast.error(res.message || "প্রোডাক্ট তৈরিতে সমস্যা হয়েছে");
+        toast.error(res.message || "Failed to create product");
       }
     } catch {
-      toast.error("সার্ভারে সমস্যা দেখা দিয়েছে");
+      toast.error("Server error while creating product");
     } finally {
       setIsSubmitting(false);
     }
@@ -162,15 +163,15 @@ export default function AddProductPage() {
               className="text-xs text-muted-foreground hover:text-primary transition-colors flex items-center gap-1"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>সকল প্রোডাক্টে ফিরে যান</span>
+              <span>Back to All Products</span>
             </Link>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-primary tracking-tight flex items-center gap-2">
             <PackagePlus className="h-7 w-7 text-secondary" />
-            <span>নতুন প্রোডাক্ট যোগ করুন</span>
+            <span>Add New Product</span>
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">
-            চন্দ্রিকার কালেকশনে নতুন ঐতিহ্যবাহী শাড়ি কম্বো অন্তর্ভুক্ত করুন।
+            Add a new traditional saree combo package into Chondrika catalog.
           </p>
         </div>
       </div>
@@ -182,17 +183,17 @@ export default function AddProductPage() {
           <Card className="rounded-2xl border-border">
             <CardHeader className="pb-4 border-b border-border/60">
               <CardTitle className="text-base font-bold text-foreground">
-                সাধারণ তথ্য (Basic Info)
+                Basic Information
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-4">
               <div>
                 <label className="block text-xs font-semibold text-foreground mb-1.5">
-                  প্রোডাক্টের নাম (বাংলায়) <span className="text-destructive">*</span>
+                  Product Name (Bengali / English) <span className="text-destructive">*</span>
                 </label>
                 <Input
                   type="text"
-                  placeholder="যেমন: অফ-হোয়াইট কাতান সিল্ক শাড়ি কম্বো"
+                  placeholder="e.g. অফ-হোয়াইট কাতান সিল্ক শাড়ি কম্বো"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -203,7 +204,7 @@ export default function AddProductPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-semibold text-foreground mb-1.5">
-                    ক্যাটাগরি <span className="text-destructive">*</span>
+                    Category <span className="text-destructive">*</span>
                   </label>
                   <select
                     value={category}
@@ -212,18 +213,18 @@ export default function AddProductPage() {
                     }
                     className="w-full h-10 rounded-xl border border-border bg-background px-3 text-xs text-foreground cursor-pointer"
                   >
-                    <option value="katan-silk">কাতান সিল্ক (Katan Silk)</option>
-                    <option value="half-silk">হাফ সিল্ক (Half Silk)</option>
+                    <option value="katan-silk">Katan Silk (কাতান সিল্ক)</option>
+                    <option value="half-silk">Half Silk (হাফ সিল্ক)</option>
                   </select>
                 </div>
 
                 <div>
                   <label className="block text-xs font-semibold text-foreground mb-1.5">
-                    রং / শেড (Color Name)
+                    Color / Shade Name
                   </label>
                   <Input
                     type="text"
-                    placeholder="যেমন: মেরুন, অফ-হোয়াইট, রানি গোলাপি"
+                    placeholder="e.g. Maroon, Off-White, Magenta"
                     value={colorName}
                     onChange={(e) => setColorName(e.target.value)}
                     className="h-10 text-xs"
@@ -237,7 +238,7 @@ export default function AddProductPage() {
           <Card className="rounded-2xl border-border">
             <CardHeader className="pb-4 border-b border-border/60">
               <CardTitle className="text-base font-bold text-foreground">
-                মূল্য ও ইনভেন্টরি (Pricing & Stock)
+                Pricing & Inventory
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-4">
@@ -245,12 +246,12 @@ export default function AddProductPage() {
                 {/* Regular Price */}
                 <div>
                   <label className="block text-xs font-semibold text-foreground mb-1.5">
-                    নিয়মিত মূল্য (৳ BDT) <span className="text-destructive">*</span>
+                    Regular Price (৳ BDT) <span className="text-destructive">*</span>
                   </label>
                   <Input
                     type="number"
                     min="0"
-                    placeholder="যেমন: 1450"
+                    placeholder="e.g. 1450"
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     required
@@ -261,12 +262,12 @@ export default function AddProductPage() {
                 {/* Discounted Price */}
                 <div>
                   <label className="block text-xs font-semibold text-foreground mb-1.5">
-                    অফার মূল্য / ডিসকাউন্ট মূল্য (৳ BDT)
+                    Offer / Discount Price (৳ BDT)
                   </label>
                   <Input
                     type="number"
                     min="0"
-                    placeholder="যেমন: 1250 (ঐচ্ছিক)"
+                    placeholder="e.g. 1250 (optional)"
                     value={discountPrice}
                     onChange={(e) => setDiscountPrice(e.target.value)}
                     className="h-10 text-xs"
@@ -276,7 +277,7 @@ export default function AddProductPage() {
                 {/* Stock */}
                 <div>
                   <label className="block text-xs font-semibold text-foreground mb-1.5">
-                    মজুত সংখ্যা (Stock) <span className="text-destructive">*</span>
+                    Stock Quantity <span className="text-destructive">*</span>
                   </label>
                   <Input
                     type="number"
@@ -296,11 +297,11 @@ export default function AddProductPage() {
                   <div className="flex items-center gap-2">
                     <Sparkles className="h-4 w-4 text-amber-600 shrink-0" />
                     <span className="text-amber-800 dark:text-amber-300 font-medium">
-                      গ্রাহকরা পাচ্ছেন <strong>৳{savings}</strong> ছাড় ({discountPercent}% অফার)!
+                      Customers save <strong>৳{savings.toLocaleString("en-US")}</strong> ({discountPercent}% OFF offer)!
                     </span>
                   </div>
                   <Badge className="bg-amber-600 text-white border-0 text-[11px]">
-                    {discountPercent}% ছাড়
+                    {discountPercent}% OFF
                   </Badge>
                 </div>
               )}
@@ -311,9 +312,9 @@ export default function AddProductPage() {
           <Card className="rounded-2xl border-border">
             <CardHeader className="pb-4 border-b border-border/60">
               <CardTitle className="text-base font-bold text-foreground flex items-center justify-between">
-                <span>কম্বো প্যাকেজে যা যা থাকছে (Combo Includes)</span>
+                <span>Combo Package Inclusions</span>
                 <span className="text-xs font-normal text-muted-foreground">
-                  {comboIncludes.length} টি আইটেম যুক্ত
+                  {comboIncludes.length} items added
                 </span>
               </CardTitle>
             </CardHeader>
@@ -322,7 +323,7 @@ export default function AddProductPage() {
               <div className="flex flex-wrap gap-2 min-h-10 p-3 rounded-xl border border-dashed border-border bg-muted/20">
                 {comboIncludes.length === 0 ? (
                   <span className="text-xs text-muted-foreground">
-                    নিচে থেকে আইটেম যুক্ত করুন বা টাইপ করে এন্টার চাপুন
+                    Add combo items below or type and press Enter
                   </span>
                 ) : (
                   comboIncludes.map((item, idx) => (
@@ -350,7 +351,7 @@ export default function AddProductPage() {
                   <Tag className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     type="text"
-                    placeholder="যেমন: ম্যাচিং চুড়ি, মালা, ইত্যাদি..."
+                    placeholder="e.g. Matching Bangles, Necklace..."
                     value={newComboItem}
                     onChange={(e) => setNewComboItem(e.target.value)}
                     onKeyDown={(e) => {
@@ -369,14 +370,14 @@ export default function AddProductPage() {
                   className="h-9.5 text-xs gap-1 cursor-pointer"
                 >
                   <Plus className="h-3.5 w-3.5" />
-                  <span>যুক্ত করুন</span>
+                  <span>Add</span>
                 </Button>
               </div>
 
               {/* Suggestions */}
               <div>
                 <span className="text-[11px] text-muted-foreground block mb-2 font-medium">
-                  দ্রুত যুক্ত করার পরামর্শ:
+                  Quick suggestion tags:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {comboSuggestions.map((sug) => (
@@ -399,14 +400,14 @@ export default function AddProductPage() {
           <Card className="rounded-2xl border-border">
             <CardHeader className="pb-4 border-b border-border/60">
               <CardTitle className="text-base font-bold text-foreground">
-                বিস্তারিত বিবরণ (Description)
+                Product Description
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
               <textarea
                 rows={5}
                 required
-                placeholder="শাড়ির উপাদান, কোয়ালিটি, আঁচল ও বর্ডারের কারুকাজ এবং কম্বো সামগ্রীর বিস্তারিত বিবরণ বাংলায় লিখুন..."
+                placeholder="Write saree material, quality, border work, and combo package description..."
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className="w-full rounded-xl border border-border bg-background p-3 text-xs leading-relaxed text-foreground focus:outline-hidden focus:ring-2 focus:ring-primary/20"
@@ -421,7 +422,7 @@ export default function AddProductPage() {
           <Card className="rounded-2xl border-border">
             <CardHeader className="pb-4 border-b border-border/60">
               <CardTitle className="text-base font-bold text-foreground">
-                প্রধান ছবি (Main Thumbnail)
+                Main Thumbnail
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
@@ -429,7 +430,7 @@ export default function AddProductPage() {
                 mode="single"
                 value={mainImage}
                 onChange={setMainImage}
-                label="শাড়ির মূল ছবি"
+                label="Main Product Image"
               />
             </CardContent>
           </Card>
@@ -438,7 +439,7 @@ export default function AddProductPage() {
           <Card className="rounded-2xl border-border">
             <CardHeader className="pb-4 border-b border-border/60">
               <CardTitle className="text-base font-bold text-foreground">
-                অতিরিক্ত ছবিসমূহ (Gallery Images)
+                Gallery Images
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
@@ -446,7 +447,7 @@ export default function AddProductPage() {
                 mode="multiple"
                 values={extraImages}
                 onChange={setExtraImages}
-                label="গ্যালারি ছবি (সর্বোচ্চ ১০টি)"
+                label="Gallery Images (Max 10)"
                 maxFiles={10}
               />
             </CardContent>
@@ -456,17 +457,17 @@ export default function AddProductPage() {
           <Card className="rounded-2xl border-border">
             <CardHeader className="pb-4 border-b border-border/60">
               <CardTitle className="text-base font-bold text-foreground">
-                স্ট্যাটাস ও পাবলিশ
+                Status & Publishing
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4 pt-4">
               <div className="flex items-center justify-between">
                 <div>
                   <span className="text-xs font-semibold text-foreground block">
-                    স্টকে উপলব্ধ (In Stock)
+                    In Stock (Available)
                   </span>
                   <span className="text-[11px] text-muted-foreground">
-                    গ্রাহক কার্টে যোগ করতে পারবে
+                    Customers can add this item to cart
                   </span>
                 </div>
                 <Switch
@@ -478,10 +479,10 @@ export default function AddProductPage() {
               <div className="flex items-center justify-between border-t border-border/60 pt-3">
                 <div>
                   <span className="text-xs font-semibold text-foreground block">
-                    সক্রিয় রাখুন (Active)
+                    Active (Visible)
                   </span>
                   <span className="text-[11px] text-muted-foreground">
-                    ওয়েবসাইটে প্রোডাক্টটি দৃশ্যমান হবে
+                    Product is visible on storefront
                   </span>
                 </div>
                 <Switch
@@ -498,12 +499,12 @@ export default function AddProductPage() {
                 {isSubmitting ? (
                   <>
                     <Loader2 className="h-4 w-4 animate-spin mr-2" />
-                    <span>প্রোডাক্ট সেভ করা হচ্ছে...</span>
+                    <span>Publishing product...</span>
                   </>
                 ) : (
                   <>
                     <Plus className="h-4 w-4 mr-1.5" />
-                    <span>প্রোডাক্ট প্রকাশ করুন</span>
+                    <span>Publish Product</span>
                   </>
                 )}
               </Button>

@@ -3,7 +3,6 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/utils/authOptions";
 import { fetchAllAdminOrders } from "@/services/order.service";
 import { fetchAllProducts } from "@/services/product.service";
-import { formatPriceBDT, toBengaliNumber } from "@/lib/utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -63,21 +62,21 @@ export default async function AdminDashboardPage() {
         return (
           <Badge className="bg-emerald-500/10 text-emerald-600 border-emerald-500/20 text-[10px] gap-1">
             <CheckCircle2 className="h-3 w-3" />
-            <span>ডেলিভারি সম্পন্ন</span>
+            <span>Delivered</span>
           </Badge>
         );
       case "shipped":
         return (
           <Badge className="bg-blue-500/10 text-blue-600 border-blue-500/20 text-[10px] gap-1">
             <Truck className="h-3 w-3" />
-            <span>শিপড</span>
+            <span>Shipped</span>
           </Badge>
         );
       case "cancelled":
         return (
           <Badge className="bg-rose-500/10 text-rose-600 border-rose-500/20 text-[10px] gap-1">
             <XCircle className="h-3 w-3" />
-            <span>বাতিল</span>
+            <span>Cancelled</span>
           </Badge>
         );
       case "pending":
@@ -85,7 +84,7 @@ export default async function AdminDashboardPage() {
         return (
           <Badge className="bg-amber-500/10 text-amber-600 border-amber-500/20 text-[10px] gap-1">
             <Clock className="h-3 w-3" />
-            <span>অপেক্ষমান</span>
+            <span>Pending</span>
           </Badge>
         );
     }
@@ -99,14 +98,14 @@ export default async function AdminDashboardPage() {
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs font-semibold text-secondary flex items-center gap-1">
               <Sparkles className="h-3.5 w-3.5" />
-              স্বাগতম, {session?.user?.name || "অ্যাডমিন"}
+              Welcome, {session?.user?.name || "Admin"}
             </span>
           </div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-primary tracking-tight">
-            চন্দ্রিকা ড্যাশবোর্ড ওভারভিউ
+            Dashboard Overview
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-            আজকের বিক্রয়, চলমান অর্ডার ও পণ্যের স্টক সংক্রান্ত সামগ্রিক বিবরণী।
+            Overall summary of today&apos;s sales, active orders, and inventory status.
           </p>
         </div>
 
@@ -114,13 +113,13 @@ export default async function AdminDashboardPage() {
           <Link href="/admin/add-product">
             <Button className="bg-primary hover:bg-primary/95 text-primary-foreground text-xs gap-1.5 h-10 rounded-xl cursor-pointer shadow-xs">
               <PlusCircle className="h-4 w-4" />
-              <span>নতুন প্রোডাক্ট</span>
+              <span>Add Product</span>
             </Button>
           </Link>
           <Link href="/admin/orders">
             <Button variant="outline" className="text-xs gap-1.5 h-10 rounded-xl cursor-pointer">
               <ShoppingBag className="h-4 w-4 text-secondary" />
-              <span>সকল অর্ডার</span>
+              <span>All Orders</span>
             </Button>
           </Link>
         </div>
@@ -132,7 +131,7 @@ export default async function AdminDashboardPage() {
         <Card className="rounded-2xl border-border bg-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              মোট রাজস্ব (Revenue)
+              Total Revenue
             </CardTitle>
             <div className="h-9 w-9 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
               <Banknote className="h-5 w-5" />
@@ -140,10 +139,10 @@ export default async function AdminDashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="font-sans text-2xl font-extrabold text-foreground">
-              {formatPriceBDT(totalRevenue)}
+              ৳{totalRevenue.toLocaleString("en-US")}
             </div>
             <p className="text-[11px] text-muted-foreground mt-1">
-              সফল ও প্রক্রিয়াধীন অর্ডারসমূহের সর্বমোট মূল্য
+              Total value of completed & active orders
             </p>
           </CardContent>
         </Card>
@@ -152,7 +151,7 @@ export default async function AdminDashboardPage() {
         <Card className="rounded-2xl border-border bg-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              মোট অর্ডার
+              Total Orders
             </CardTitle>
             <div className="h-9 w-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
               <ShoppingBag className="h-5 w-5" />
@@ -160,15 +159,15 @@ export default async function AdminDashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="font-sans text-2xl font-extrabold text-foreground">
-              {toBengaliNumber(totalOrders)} টি
+              {totalOrders}
             </div>
             <div className="flex items-center gap-2 mt-1 text-[11px]">
               <span className="text-amber-600 font-semibold">
-                {toBengaliNumber(pendingOrders)} টি অপেক্ষমান
+                {pendingOrders} Pending
               </span>
               <span>•</span>
               <span className="text-blue-600 font-medium">
-                {toBengaliNumber(shippedOrders)} টি শিপড
+                {shippedOrders} Shipped
               </span>
             </div>
           </CardContent>
@@ -178,7 +177,7 @@ export default async function AdminDashboardPage() {
         <Card className="rounded-2xl border-border bg-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              মোট প্রোডাক্ট কম্বো
+              Total Products
             </CardTitle>
             <div className="h-9 w-9 rounded-xl bg-secondary/20 text-secondary-foreground flex items-center justify-center">
               <Package className="h-5 w-5" />
@@ -186,10 +185,10 @@ export default async function AdminDashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="font-sans text-2xl font-extrabold text-foreground">
-              {toBengaliNumber(totalProducts)} টি
+              {totalProducts}
             </div>
             <p className="text-[11px] text-muted-foreground mt-1">
-              {toBengaliNumber(inStockProducts)} টি স্টকে উপলব্ধ
+              {inStockProducts} in stock & available
             </p>
           </CardContent>
         </Card>
@@ -198,7 +197,7 @@ export default async function AdminDashboardPage() {
         <Card className="rounded-2xl border-border bg-card">
           <CardHeader className="flex flex-row items-center justify-between pb-2">
             <CardTitle className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-              ডেলিভারি সম্পন্ন
+              Delivered Orders
             </CardTitle>
             <div className="h-9 w-9 rounded-xl bg-purple-500/10 text-purple-600 flex items-center justify-center">
               <CheckCircle2 className="h-5 w-5" />
@@ -206,12 +205,12 @@ export default async function AdminDashboardPage() {
           </CardHeader>
           <CardContent>
             <div className="font-sans text-2xl font-extrabold text-foreground">
-              {toBengaliNumber(deliveredOrders)} টি
+              {deliveredOrders}
             </div>
             <p className="text-[11px] text-muted-foreground mt-1">
               {cancelledOrders > 0
-                ? `${toBengaliNumber(cancelledOrders)} টি বাতিলকৃত অর্ডার`
-                : "কোনো বাতিলকৃত অর্ডার নেই"}
+                ? `${cancelledOrders} cancelled orders`
+                : "No cancelled orders"}
             </p>
           </CardContent>
         </Card>
@@ -224,13 +223,13 @@ export default async function AdminDashboardPage() {
           <div className="flex items-center justify-between">
             <h2 className="font-serif text-lg font-bold text-foreground flex items-center gap-2">
               <ShoppingBag className="h-5 w-5 text-secondary" />
-              <span>সাম্প্রতিক অর্ডারসমূহ</span>
+              <span>Recent Orders</span>
             </h2>
             <Link
               href="/admin/orders"
               className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
             >
-              <span>সকল অর্ডার দেখুন</span>
+              <span>View All Orders</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -239,17 +238,17 @@ export default async function AdminDashboardPage() {
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>অর্ডার আইডি</TableHead>
-                  <TableHead>গ্রাহক</TableHead>
-                  <TableHead>বিল</TableHead>
-                  <TableHead>স্ট্যাটাস</TableHead>
+                  <TableHead>Order ID</TableHead>
+                  <TableHead>Customer</TableHead>
+                  <TableHead>Amount</TableHead>
+                  <TableHead>Status</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {recentOrders.length === 0 ? (
                   <TableRow>
                     <TableCell colSpan={4} className="text-center py-8 text-xs text-muted-foreground">
-                      বর্তমানে কোনো অর্ডার নেই
+                      No recent orders found
                     </TableCell>
                   </TableRow>
                 ) : (
@@ -263,7 +262,11 @@ export default async function AdminDashboardPage() {
                           #{order.orderId}
                         </Link>
                         <span className="text-[10px] text-muted-foreground block">
-                          {new Date(order.createdAt).toLocaleDateString("bn-BD")}
+                          {new Date(order.createdAt).toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric",
+                          })}
                         </span>
                       </TableCell>
                       <TableCell className="py-3">
@@ -275,7 +278,7 @@ export default async function AdminDashboardPage() {
                         </span>
                       </TableCell>
                       <TableCell className="py-3 font-sans font-bold text-xs text-foreground">
-                        {formatPriceBDT(order.total)}
+                        ৳{order.total.toLocaleString("en-US")}
                       </TableCell>
                       <TableCell className="py-3">
                         {getStatusBadge(order.deliveryStatus)}
@@ -296,17 +299,17 @@ export default async function AdminDashboardPage() {
               <CardTitle className="text-sm font-bold text-foreground flex items-center justify-between">
                 <span className="flex items-center gap-2">
                   <AlertTriangle className="h-4 w-4 text-amber-500" />
-                  <span>সীমিত স্টক সতর্কতা</span>
+                  <span>Low Stock Alerts</span>
                 </span>
                 <Badge variant="outline" className="text-[10px]">
-                  {toBengaliNumber(lowStockProducts.length)} টি পণ্য
+                  {lowStockProducts.length} items
                 </Badge>
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-3 space-y-3">
               {lowStockProducts.length === 0 ? (
                 <p className="text-xs text-muted-foreground py-4 text-center">
-                  সকল পণ্যের পর্যাপ্ত মজুত রয়েছে!
+                  All products have sufficient stock!
                 </p>
               ) : (
                 <div className="space-y-2.5 max-h-52 overflow-y-auto pr-1">
@@ -324,7 +327,7 @@ export default async function AdminDashboardPage() {
                         </span>
                       </div>
                       <Badge className="bg-amber-500/15 text-amber-700 border-amber-500/30 text-[10px] shrink-0">
-                        {toBengaliNumber(prod.stock)} টি বাকি
+                        {prod.stock} left
                       </Badge>
                     </div>
                   ))}
@@ -337,7 +340,7 @@ export default async function AdminDashboardPage() {
           <Card className="rounded-2xl border-border bg-card">
             <CardHeader className="pb-3 border-b border-border/60">
               <CardTitle className="text-sm font-bold text-foreground">
-                দ্রুত অ্যাকশন (Quick Shortcuts)
+                Quick Shortcuts
               </CardTitle>
             </CardHeader>
             <CardContent className="pt-3 space-y-2">
@@ -347,7 +350,7 @@ export default async function AdminDashboardPage() {
               >
                 <span className="flex items-center gap-2">
                   <PlusCircle className="h-4 w-4 text-secondary" />
-                  <span>নতুন শাড়ি কম্বো যুক্ত করুন</span>
+                  <span>Add New Product Combo</span>
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
               </Link>
@@ -358,7 +361,7 @@ export default async function AdminDashboardPage() {
               >
                 <span className="flex items-center gap-2">
                   <Truck className="h-4 w-4 text-blue-500" />
-                  <span>শিপিং ও ডেলিভারি আপডেট</span>
+                  <span>Shipping & Delivery Updates</span>
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
               </Link>
@@ -369,7 +372,7 @@ export default async function AdminDashboardPage() {
               >
                 <span className="flex items-center gap-2">
                   <Package className="h-4 w-4 text-purple-500" />
-                  <span>প্রোডাক্ট ক্যাটালগ ও মূল্য তালিকা</span>
+                  <span>Product Catalog & Pricing</span>
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
               </Link>
@@ -381,7 +384,7 @@ export default async function AdminDashboardPage() {
               >
                 <span className="flex items-center gap-2">
                   <ExternalLink className="h-4 w-4 text-secondary" />
-                  <span>লাইভ ওয়েবসাইট ভিজিট করুন</span>
+                  <span>Visit Live Storefront</span>
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
               </Link>

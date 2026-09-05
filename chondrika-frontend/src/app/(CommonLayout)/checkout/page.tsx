@@ -544,7 +544,7 @@ function CheckoutContent() {
                       htmlFor="name"
                       className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
                     >
-                      ১. আপনার পুরো নাম (Customer Name){" "}
+                    আপনার নাম (Customer Name){" "}
                       <span className="text-destructive">*</span>
                     </label>
                     <input
@@ -578,7 +578,7 @@ function CheckoutContent() {
                         htmlFor="phone"
                         className="block text-xs sm:text-sm font-semibold text-foreground"
                       >
-                        ২. মোবাইল নম্বর (Phone Number){" "}
+                      মোবাইল নম্বর (Phone Number){" "}
                         <span className="text-destructive">*</span>
                       </label>
                     </div>
@@ -629,7 +629,7 @@ function CheckoutContent() {
                         htmlFor="zila"
                         className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
                       >
-                        ৩. জেলা (District) <span className="text-destructive">*</span>
+                      জেলা (District) <span className="text-destructive">*</span>
                       </label>
                       <select
                         id="zila"
@@ -667,7 +667,7 @@ function CheckoutContent() {
                         htmlFor="thana"
                         className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
                       >
-                        ৪. থানা বা উপজেলা (Thana){" "}
+                       থানা বা উপজেলা (Thana){" "}
                         <span className="text-destructive">*</span>
                       </label>
                       {selectedDistrictObj.thanas &&
@@ -741,7 +741,7 @@ function CheckoutContent() {
                       htmlFor="address"
                       className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
                     >
-                      ৫. বিস্তারিত ঠিকানা (House, Road, Area, Landmark){" "}
+                      বিস্তারিত ঠিকানা (House, Road, Area, Landmark){" "}
                       <span className="text-destructive">*</span>
                     </label>
                     <textarea

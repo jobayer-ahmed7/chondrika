@@ -34,23 +34,23 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   {
-    title: "ড্যাশবোর্ড",
+    title: "Dashboard",
     href: "/admin",
     icon: LayoutDashboard,
     exact: true,
   },
   {
-    title: "অর্ডারসমূহ",
+    title: "Orders",
     href: "/admin/orders",
     icon: ShoppingBag,
   },
   {
-    title: "সকল প্রোডাক্ট",
+    title: "All Products",
     href: "/admin/all-product",
     icon: Package,
   },
   {
-    title: "নতুন প্রোডাক্ট যোগ",
+    title: "Add Product",
     href: "/admin/add-product",
     icon: PlusCircle,
   },
@@ -73,14 +73,14 @@ export default function AdminSidebar() {
         <div className="flex items-center gap-1.5 mt-1 px-1">
           <ShieldCheck className="h-3.5 w-3.5 text-secondary" />
           <span className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
-            অ্যাডমিন প্যানেল
+            Admin Panel
           </span>
         </div>
       </SidebarHeader>
 
       <SidebarContent>
         <SidebarGroup>
-          <SidebarGroupLabel>ম্যানেজমেন্ট</SidebarGroupLabel>
+          <SidebarGroupLabel>Management</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {navItems.map((item) => {
@@ -116,7 +116,7 @@ export default function AdminSidebar() {
                 className="flex items-center gap-3 text-muted-foreground hover:text-foreground"
               >
                 <ExternalLink className="h-4 w-4 shrink-0 text-secondary" />
-                <span className="truncate">মূল ওয়েবসাইট</span>
+                <span className="truncate">View Storefront</span>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

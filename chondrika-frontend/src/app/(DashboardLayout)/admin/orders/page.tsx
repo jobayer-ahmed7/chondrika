@@ -5,8 +5,8 @@ import { fetchAllAdminOrders } from "@/services/order.service";
 import AdminOrdersView from "./AdminOrdersView";
 
 export const metadata: Metadata = {
-  title: "অর্ডারসমূহ | চন্দ্রিকা অ্যাডমিন",
-  description: "গ্রাহকদের সকল অর্ডার পর্যবেক্ষণ ও শিপিং স্ট্যাটাস পরিচালনা করুন।",
+  title: "Orders | Chondrika Admin",
+  description: "Monitor customer orders and manage fulfillment and shipping statuses.",
 };
 
 export default async function AdminOrdersPage() {

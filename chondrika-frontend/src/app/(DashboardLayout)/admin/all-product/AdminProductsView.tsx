@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { IProduct } from "@/types/product";
-import { formatPriceBDT, getCategoryLabel, toBengaliNumber } from "@/lib/utils";
 import { deleteProduct, updateProduct } from "@/services/product.service";
 import {
   Table,
@@ -82,13 +81,13 @@ export default function AdminProductsView({
         session?.accessToken
       );
       if (!res.success) {
-        toast.error("স্ট্যাটাস পরিবর্তন করা সম্ভব হয়নি");
+        toast.error("Failed to update availability status");
         setProducts(previous);
       } else {
-        toast.success(newStatus ? "প্রোডাক্ট উপলব্ধ করা হয়েছে" : "প্রোডাক্ট স্টক শেষ হিসেবে চিহ্নিত");
+        toast.success(newStatus ? "Product marked as Available" : "Product marked as Out of Stock");
       }
     } catch {
-      toast.error("সার্ভার ত্রুটি");
+      toast.error("Server error while updating availability");
       setProducts(previous);
     }
   };
@@ -104,14 +103,25 @@ export default function AdminProductsView({
     try {
       const res = await deleteProduct(targetId, session?.accessToken);
       if (!res.success) {
-        toast.error(res.message || "প্রোডাক্ট মুছে ফেলা সম্ভব হয়নি");
+        toast.error(res.message || "Failed to delete product");
         setProducts(previous);
       } else {
-        toast.success("প্রোডাক্ট সফলভাবে মুছে ফেলা হয়েছে");
+        toast.success("Product deleted successfully");
       }
     } catch {
-      toast.error("সার্ভার ত্রুটি: প্রোডাক্ট মুছতে সমস্যা হয়েছে");
+      toast.error("Server error: Could not delete product");
       setProducts(previous);
+    }
+  };
+
+  const getCategoryDisplay = (cat: string) => {
+    switch (cat) {
+      case "katan-silk":
+        return "Katan Silk";
+      case "half-silk":
+        return "Half Silk";
+      default:
+        return cat;
     }
   };
 
@@ -121,17 +131,17 @@ export default function AdminProductsView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-serif text-2xl sm:text-3xl font-bold text-primary tracking-tight">
-            সকল প্রোডাক্ট
+            All Products
           </h1>
           <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-            মোট <strong>{toBengaliNumber(products.length)}</strong> টি শাড়ি কম্বো পণ্য তালিকাভুক্ত রয়েছে।
+            Total <strong>{products.length}</strong> saree combo items currently listed in catalog.
           </p>
         </div>
 
         <Link href="/admin/add-product">
           <Button className="bg-primary hover:bg-primary/95 text-primary-foreground text-xs gap-2 h-9.5 rounded-xl cursor-pointer shadow-xs">
             <Plus className="h-4 w-4" />
-            <span>নতুন প্রোডাক্ট যোগ করুন</span>
+            <span>Add New Product</span>
           </Button>
         </Link>
       </div>
@@ -142,7 +152,7 @@ export default function AdminProductsView({
           <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="text"
-            placeholder="প্রোডাক্টের নাম বা রং খুঁজুন..."
+            placeholder="Search by product name or color..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="pl-9 h-9.5 text-xs bg-background"
@@ -152,9 +162,9 @@ export default function AdminProductsView({
         {/* Category Filter */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
           {[
-            { id: "all", label: "সকল ক্যাটাগরি" },
-            { id: "katan-silk", label: "কাতান সিল্ক" },
-            { id: "half-silk", label: "হাফ সিল্ক" },
+            { id: "all", label: "All Categories" },
+            { id: "katan-silk", label: "Katan Silk" },
+            { id: "half-silk", label: "Half Silk" },
           ].map((cat) => (
             <button
               key={cat.id}
@@ -176,20 +186,20 @@ export default function AdminProductsView({
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead className="w-[80px]">ছবি</TableHead>
-              <TableHead>নাম ও কম্বো তথ্য</TableHead>
-              <TableHead>ক্যাটাগরি</TableHead>
-              <TableHead>মূল্য (নিয়মিত / অফার)</TableHead>
-              <TableHead>মজুত (Stock)</TableHead>
-              <TableHead className="w-[120px]">উপলব্ধতা</TableHead>
-              <TableHead className="text-right w-[90px]">অ্যাকশন</TableHead>
+              <TableHead className="w-[80px]">Image</TableHead>
+              <TableHead>Product & Combo Details</TableHead>
+              <TableHead>Category</TableHead>
+              <TableHead>Price (Regular / Offer)</TableHead>
+              <TableHead>Stock</TableHead>
+              <TableHead className="w-[130px]">Availability</TableHead>
+              <TableHead className="text-right w-[100px]">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {filteredProducts.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={7} className="text-center py-12 text-muted-foreground text-xs">
-                  কোনো প্রোডাক্ট পাওয়া যায়নি
+                  No products found
                 </TableCell>
               </TableRow>
             ) : (
@@ -230,10 +240,10 @@ export default function AdminProductsView({
                         {product.name}
                       </span>
                       <div className="flex items-center gap-1.5 text-[11px] text-muted-foreground mt-0.5">
-                        {product.colorName && <span>রং: {product.colorName}</span>}
+                        {product.colorName && <span>Color: {product.colorName}</span>}
                         <span>•</span>
                         <span>
-                          {toBengaliNumber(product.comboIncludes?.length || 0)} টি কম্বো আইটেম
+                          {product.comboIncludes?.length || 0} combo items
                         </span>
                       </div>
                     </TableCell>
@@ -241,7 +251,7 @@ export default function AdminProductsView({
                     {/* Category */}
                     <TableCell className="align-middle py-3">
                       <Badge variant="secondary" className="text-[10px] font-medium">
-                        {getCategoryLabel(product.category)}
+                        {getCategoryDisplay(product.category)}
                       </Badge>
                     </TableCell>
 
@@ -251,20 +261,20 @@ export default function AdminProductsView({
                         <div className="space-y-0.5">
                           <div className="flex items-baseline gap-1.5">
                             <span className="font-sans font-bold text-xs text-foreground">
-                              {formatPriceBDT(product.discountPrice!)}
+                              ৳{product.discountPrice!.toLocaleString("en-US")}
                             </span>
                             <span className="font-sans text-[11px] text-muted-foreground line-through">
-                              {formatPriceBDT(product.price)}
+                              ৳{product.price.toLocaleString("en-US")}
                             </span>
                           </div>
                           <Badge className="bg-amber-600 text-white border-0 text-[9px] px-1.5 py-0">
                             <Sparkles className="h-2.5 w-2.5 mr-0.5 inline" />
-                            ৳{savings} ছাড়
+                            ৳{savings.toLocaleString("en-US")} OFF
                           </Badge>
                         </div>
                       ) : (
                         <span className="font-sans font-bold text-xs text-foreground">
-                          {formatPriceBDT(product.price)}
+                          ৳{product.price.toLocaleString("en-US")}
                         </span>
                       )}
                     </TableCell>
@@ -272,11 +282,11 @@ export default function AdminProductsView({
                     {/* Stock */}
                     <TableCell className="align-middle py-3">
                       <span className="font-sans text-xs font-semibold text-foreground">
-                        {toBengaliNumber(product.stock)} টি
+                        {product.stock} units
                       </span>
                       {product.stock <= 3 && (
                         <span className="block text-[10px] text-amber-600 font-medium">
-                          সীমিত মজুত!
+                          Low Stock!
                         </span>
                       )}
                     </TableCell>
@@ -292,7 +302,7 @@ export default function AdminProductsView({
                           }
                         />
                         <span className="text-[11px] text-muted-foreground">
-                          {product.isAvailable ? "উপলব্ধ" : "বন্ধ"}
+                          {product.isAvailable ? "In Stock" : "Disabled"}
                         </span>
                       </div>
                     </TableCell>
@@ -304,7 +314,7 @@ export default function AdminProductsView({
                           type="button"
                           onClick={() => setProductToEdit(product)}
                           className="p-1.5 rounded-lg text-muted-foreground hover:text-primary hover:bg-primary/10 transition-colors cursor-pointer"
-                          title="প্রোডাক্ট এডিট করুন"
+                          title="Edit Product"
                         >
                           <Pencil className="h-4 w-4" />
                         </button>
@@ -312,7 +322,7 @@ export default function AdminProductsView({
                           href={`/products/${product._id}`}
                           target="_blank"
                           className="p-1.5 rounded-lg text-muted-foreground hover:text-primary transition-colors"
-                          title="লাইভ প্রিভিউ দেখুন"
+                          title="View Live Product"
                         >
                           <ExternalLink className="h-4 w-4" />
                         </Link>
@@ -320,7 +330,7 @@ export default function AdminProductsView({
                           type="button"
                           onClick={() => setProductToDelete(product)}
                           className="p-1.5 rounded-lg text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors cursor-pointer"
-                          title="প্রোডাক্ট মুছুন"
+                          title="Delete Product"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -355,19 +365,19 @@ export default function AdminProductsView({
           <AlertDialogHeader>
             <AlertDialogTitle className="text-destructive flex items-center gap-2">
               <Trash2 className="h-5 w-5" />
-              <span>প্রোডাক্ট মুছে ফেলতে চান?</span>
+              <span>Delete Product?</span>
             </AlertDialogTitle>
             <AlertDialogDescription className="text-xs sm:text-sm text-muted-foreground">
-              আপনি কি নিশ্চিত যে &ldquo;{productToDelete?.name}&rdquo; প্রোডাক্টটি মুছে ফেলতে চান? এটি ডাটাবেস ও ওয়েবসাইট থেকে সরিয়ে ফেলা হবে।
+              Are you sure you want to delete &ldquo;{productToDelete?.name}&rdquo;? It will be permanently removed from the database and storefront.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel className="cursor-pointer">বাতিল</AlertDialogCancel>
+            <AlertDialogCancel className="cursor-pointer">Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={handleDeleteConfirm}
               className="bg-destructive hover:bg-destructive/90 text-destructive-foreground cursor-pointer"
             >
-              হ্যাঁ, ডিলিট করুন
+              Yes, Delete
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

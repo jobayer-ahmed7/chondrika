@@ -17,7 +17,13 @@ export default function ProductGallery({
   images = [],
   mainImage,
 }: ProductGalleryProps) {
-  const allImages = images?.length > 0 ? images : mainImage ? [mainImage] : [];
+  // Filter out mainImage from extra images, then append mainImage at the end
+  const extraImages = (images || []).filter((img) => img && img !== mainImage);
+  const allImages = mainImage
+    ? [...extraImages, mainImage]
+    : images?.length > 0
+    ? images
+    : [];
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
 

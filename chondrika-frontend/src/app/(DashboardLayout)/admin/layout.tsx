@@ -28,7 +28,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
     redirect("/customer/orders");
   }
 
-  const adminName = session.user.name || "অ্যাডমিন";
+  const adminName = session.user.name || "Admin";
   const adminEmail = session.user.email || "";
 
   return (
@@ -42,11 +42,11 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
             <div className="h-4 w-px bg-border hidden sm:block" />
             <div className="flex items-center gap-1.5">
               <span className="font-serif text-sm sm:text-base font-bold text-primary">
-                চন্দ্রিকা
+                Chondrika
               </span>
               <span className="rounded-md bg-secondary/20 px-1.5 py-0.5 text-[10px] font-bold text-secondary-foreground flex items-center gap-1">
                 <Shield className="h-3 w-3 text-secondary" />
-                অ্যাডমিন
+                Admin
               </span>
             </div>
           </div>
@@ -76,7 +76,7 @@ export default async function AdminLayout({ children }: AdminLayoutProps) {
 
         {/* Admin Footer */}
         <footer className="border-t border-border/60 py-4 px-6 text-center text-xs text-muted-foreground bg-background">
-          <p>© {new Date().getFullYear()} চন্দ্রিকা অ্যাডমিন ম্যানেজমেন্ট পোর্টাল।</p>
+          <p>© {new Date().getFullYear()} Chondrika Admin Management Portal.</p>
         </footer>
       </SidebarInset>
     </SidebarProvider>
