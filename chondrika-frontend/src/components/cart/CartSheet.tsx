@@ -236,6 +236,7 @@ export default function CartSheet() {
             </p>
             <Link
               href="/products"
+              prefetch={true}
               onClick={closeCart}
               className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground transition hover:bg-primary/90 shadow-sm"
             >
@@ -264,6 +265,7 @@ export default function CartSheet() {
             {/* Direct Checkout Button */}
             <Link
               href="/checkout"
+              prefetch={true}
               onClick={closeCart}
               className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-xs sm:text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/95"
             >
@@ -286,6 +288,7 @@ export default function CartSheet() {
             {/* Link to Full Cart Page */}
             <Link
               href="/cart"
+              prefetch={true}
               onClick={closeCart}
               className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-background py-2.5 text-xs font-medium text-foreground transition hover:bg-muted"
             >

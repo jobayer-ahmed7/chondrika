@@ -87,7 +87,7 @@ export default function AdminSidebar() {
                 return (
                   <SidebarMenuItem key={item.href}>
                     <SidebarMenuButton asChild isActive={isActive}>
-                      <Link href={item.href} className="flex items-center gap-3">
+                      <Link href={item.href} prefetch={true} className="flex items-center gap-3">
                         <Icon className={`h-4 w-4 shrink-0 ${isActive ? "text-primary-foreground" : "text-muted-foreground"}`} />
                         <span className="truncate">{item.title}</span>
                       </Link>

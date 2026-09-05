@@ -6,7 +6,7 @@ const BASE_API_URL =
 export async function fetchAllProducts(): Promise<IProduct[]> {
   try {
     const res = await fetch(`${BASE_API_URL}/products`, {
-      cache: "no-store",
+      next: { revalidate: 60, tags: ["products"] },
     });
 
     if (!res.ok) {
@@ -25,7 +25,7 @@ export async function fetchAllProducts(): Promise<IProduct[]> {
 export async function fetchProductById(id: string): Promise<IProduct | null> {
   try {
     const res = await fetch(`${BASE_API_URL}/products/${id}`, {
-      cache: "no-store",
+      next: { revalidate: 60, tags: [`product-${id}`] },
     });
 
     if (!res.ok) {

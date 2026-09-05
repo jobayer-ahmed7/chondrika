@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, Search, ShoppingCart, User } from "lucide-react";
+import { Menu, ShoppingCart, User } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import AnimatedBrandLogo from "./AnimatedBrandLogo";
@@ -108,6 +108,7 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
                       <Link
                         key={link.href}
                         href={link.href}
+                        prefetch={true}
                         onClick={() => setMobileNavOpen(false)}
                         className={`rounded-md px-3 py-2 text-sm font-medium transition-colors ${
                           isActive
@@ -126,6 +127,7 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
                       <Link
                         key={link.href}
                         href={link.href}
+                        prefetch={true}
                         onClick={() => setMobileNavOpen(false)}
                         className={`rounded-md px-3 py-2 text-sm font-medium transition-colors md:hidden${
                           isActive
@@ -150,6 +152,7 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
           {NavLinks.map((link, i) => (
             <Link
               href={link.href}
+              prefetch={true}
               key={i}
               className={`cursor-pointer bg-none border-none p-0 text-sm transition-colors hover:text-secondary ${
                 pathname === link.href
@@ -187,7 +190,7 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
                 {session?.user?.role === "admin" ? (
                   <>
                     <DropdownMenuItem asChild>
-                      <Link href="/admin">Dashboard</Link>
+                      <Link href="/admin" prefetch={true}>Dashboard</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => signOut()}>
                       Logout
@@ -196,7 +199,7 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
                 ) : session?.user ? (
                   <>
                     <DropdownMenuItem asChild>
-                      <Link href="/customer">My Orders</Link>
+                      <Link href="/customer" prefetch={true}>My Orders</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem onClick={() => signOut()}>
                       Logout
@@ -205,10 +208,10 @@ const Navbar = ({ session }: { session: UserProps | null }) => {
                 ) : (
                   <>
                     <DropdownMenuItem asChild>
-                      <Link href="/login">লগইন</Link>
+                      <Link href="/login" prefetch={true}>লগইন</Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
-                      <Link href="/register">রেজিস্টার</Link>
+                      <Link href="/register" prefetch={true}>রেজিস্টার</Link>
                     </DropdownMenuItem>
                   </>
                 )}

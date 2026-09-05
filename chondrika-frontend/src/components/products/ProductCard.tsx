@@ -68,6 +68,7 @@ export default function ProductCard({ product }: ProductCardProps) {
       {/* Top Image Section */}
       <Link
         href={productDetailUrl}
+        prefetch={true}
         className="relative aspect-4/5 w-full overflow-hidden bg-muted/40 block"
       >
         {displayImage ? (
@@ -163,7 +164,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                 </span>
               ))}
               {product.comboIncludes.length > 2 && (
-                <Link href={productDetailUrl}>
+                <Link href={productDetailUrl} prefetch={true}>
                   <span className="rounded-md bg-secondary/15 px-1.5 py-0.5 text-[10px] font-medium text-foreground">
                     +{product.comboIncludes.length - 2}
                   </span>
@@ -176,6 +177,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         {/* Product Title */}
         <Link
           href={productDetailUrl}
+          prefetch={true}
           className="mb-1 font-sans text-xs sm:text-base font-semibold text-foreground line-clamp-1 hover:text-primary transition-colors"
           title={product.name}
         >
