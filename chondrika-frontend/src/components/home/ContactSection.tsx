@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "motion/react";
 import {
   Clock,
   PhoneCall,
@@ -16,6 +17,8 @@ import {
   INSTAGRAM_Link,
   WHATSAPP_Link,
 } from "@/constants/links";
+import Reveal from "@/components/motion/Reveal";
+import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 
 interface ContactChannel {
   id: string;
@@ -157,129 +160,139 @@ export default function ContactSection() {
   return (
     <section className="py-12 sm:py-16">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Eyebrow and Heading */}
-        <div className="mb-8 sm:mb-12">
-          <div className="flex items-center gap-2.5 mb-2.5">
-            <div className="h-px w-7 bg-secondary" />
-            <span className="font-sans text-[10px] tracking-[0.3em] text-secondary uppercase">
-              যোগাযোগ ও সহায়তা
-            </span>
-          </div>
-
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div>
-              <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
-                আমাদের সাথে <span className="text-secondary">কথা বলুন</span>
-              </h2>
-              <p className="font-sans text-xs sm:text-sm text-muted-foreground mt-2 max-w-xl leading-relaxed">
-                শাড়ির কম্বো পছন্দ, ফেব্রিক যাচাই বা ডেলিভারি তথ্য — আপনার পছন্দের প্ল্যাটফর্মে মেসেজ দিন।
-              </p>
+        {/* Section Eyebrow and Heading with Reveal */}
+        <Reveal>
+          <div className="mb-8 sm:mb-12">
+            <div className="flex items-center gap-2.5 mb-2.5">
+              <div className="h-px w-7 bg-secondary" />
+              <span className="font-sans text-[10px] tracking-[0.3em] text-secondary uppercase">
+                যোগাযোগ ও সহায়তা
+              </span>
             </div>
 
-            {/* Live Response Pill */}
-            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1.5 text-xs text-foreground self-start md:self-auto">
-              <Clock className="h-3.5 w-3.5 text-secondary" />
-              <span>গড় রেসপন্স টাইম: <strong className="text-secondary font-semibold">৫–১৫ মিনিট</strong></span>
-            </div>
-          </div>
-        </div>
-
-        {/* Channel Cards Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8">
-          {contactChannels.map((channel) => (
-            <a
-              key={channel.id}
-              href={channel.href}
-              target={channel.isExternal ? "_blank" : undefined}
-              rel={channel.isExternal ? "noopener noreferrer" : undefined}
-              className="group relative flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/60 hover:shadow-lg hover:shadow-primary/5"
-            >
-              {/* Top Row: Icon + Badge */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <div className="flex items-center gap-2 justify-between mb-4">
-                  <div
-                    className="flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-108"
-                    style={{ background: channel.iconBg }}
-                  >
-                    {channel.icon}
+                <h2 className="font-sans text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-foreground">
+                  আমাদের সাথে <span className="text-secondary">কথা বলুন</span>
+                </h2>
+                <p className="font-sans text-xs sm:text-sm text-muted-foreground mt-2 max-w-xl leading-relaxed">
+                  শাড়ির কম্বো পছন্দ, ফেব্রিক যাচাই বা ডেলিভারি তথ্য — আপনার পছন্দের প্ল্যাটফর্মে মেসেজ দিন।
+                </p>
+              </div>
+
+              {/* Live Response Pill */}
+              <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1.5 text-xs text-foreground self-start md:self-auto">
+                <Clock className="h-3.5 w-3.5 text-secondary" />
+                <span>গড় রেসপন্স টাইম: <strong className="text-secondary font-semibold">৫–১৫ মিনিট</strong></span>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Channel Cards Grid with Stagger Container */}
+        <StaggerContainer
+          staggerTime={0.07}
+          className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-8"
+        >
+          {contactChannels.map((channel) => (
+            <StaggerItem key={channel.id}>
+              <motion.a
+                href={channel.href}
+                target={channel.isExternal ? "_blank" : undefined}
+                rel={channel.isExternal ? "noopener noreferrer" : undefined}
+                whileTap={{ scale: 0.98 }}
+                className="group relative flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/60 hover:shadow-lg hover:shadow-primary/5 h-full"
+              >
+                {/* Top Row: Icon + Badge */}
+                <div>
+                  <div className="flex items-center gap-2 justify-between mb-4">
+                    <div
+                      className="flex h-12 w-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-108"
+                      style={{ background: channel.iconBg }}
+                    >
+                      {channel.icon}
+                    </div>
+                    <span className="rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-medium text-foreground/80 border border-border ">
+                      {channel.badge}
+                    </span>
                   </div>
-                  <span className="rounded-full bg-muted px-2.5 py-0.5 text-[10px] font-medium text-foreground/80 border border-border ">
-                    {channel.badge}
+
+                  <h3 className="font-sans text-base font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
+                    {channel.name}
+                  </h3>
+                  <p className="font-mono text-xs text-muted-foreground mb-2 tracking-wide">
+                    {channel.handle}
+                  </p>
+                  <p className="font-sans text-xs text-muted-foreground leading-relaxed line-clamp-2 mb-4">
+                    {channel.desc}
+                  </p>
+                </div>
+
+                {/* Bottom Action Trigger */}
+                <div className="flex items-center justify-between pt-3 border-t border-border/60 mt-auto">
+                  <span className="text-xs font-medium text-secondary group-hover:underline">
+                    {channel.ctaText}
                   </span>
+                  <div className="flex h-7 w-7 items-center justify-center rounded-full bg-muted text-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-secondary group-hover:text-secondary-foreground">
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </div>
                 </div>
-
-                <h3 className="font-sans text-base font-semibold text-foreground mb-1 group-hover:text-primary transition-colors">
-                  {channel.name}
-                </h3>
-                <p className="font-mono text-xs text-muted-foreground mb-2 tracking-wide">
-                  {channel.handle}
-                </p>
-                <p className="font-sans text-xs text-muted-foreground leading-relaxed line-clamp-2 mb-4">
-                  {channel.desc}
-                </p>
-              </div>
-
-              {/* Bottom Action Trigger */}
-              <div className="flex items-center justify-between pt-3 border-t border-border/60 mt-auto">
-                <span className="text-xs font-medium text-secondary group-hover:underline">
-                  {channel.ctaText}
-                </span>
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-muted text-foreground transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-secondary group-hover:text-secondary-foreground">
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </div>
-              </div>
-            </a>
+              </motion.a>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
 
-        {/* Bottom Utility Strip & Assurances */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 rounded-2xl border border-border/80 bg-card p-4 sm:p-5">
-          {/* Quick Hotline action */}
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs font-medium text-muted-foreground">
-              সরাসরি কল করতে চান?
-            </span>
-            <a
-              href="tel:+8801571082103"
-              className="font-mono text-xs font-semibold text-foreground hover:text-primary"
-            >
-              +880 1571-082103
-            </a>
-            <button
-              type="button"
-              onClick={handleCopyPhone}
-              className="inline-flex items-center gap-1 rounded-lg border border-border bg-muted/60 px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted transition cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3 w-3 text-emerald-600" />
-                  <span className="text-emerald-600">কপি হয়েছে!</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3 w-3 text-muted-foreground" />
-                  <span>নম্বর কপি</span>
-                </>
-              )}
-            </button>
-          </div>
+        {/* Bottom Utility Strip & Assurances with Reveal */}
+        <Reveal delay={0.1}>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-4 rounded-2xl border border-border/80 bg-card p-4 sm:p-5">
+            {/* Quick Hotline action */}
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="text-xs font-medium text-muted-foreground">
+                সরাসরি কল করতে চান?
+              </span>
+              <a
+                href="tel:+8801571082103"
+                className="font-mono text-xs font-semibold text-foreground hover:text-primary"
+              >
+                +880 1571-082103
+              </a>
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.95 }}
+                onClick={handleCopyPhone}
+                className="inline-flex items-center gap-1 rounded-lg border border-border bg-muted/60 px-2.5 py-1 text-[11px] font-medium text-foreground hover:bg-muted transition cursor-pointer"
+              >
+                {copied ? (
+                  <>
+                    <Check className="h-3 w-3 text-emerald-600" />
+                    <span className="text-emerald-600">কপি হয়েছে!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3 text-muted-foreground" />
+                    <span>নম্বর কপি</span>
+                  </>
+                )}
+              </motion.button>
+            </div>
 
-          {/* Key Assurances */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-muted-foreground border-t md:border-t-0 border-border/60 pt-3 md:pt-0 w-full md:w-auto">
-            <div className="flex items-center gap-1.5">
-              <Truck className="h-3.5 w-3.5 text-secondary" />
-              <span>সারাদেশে হোম ডেলিভারি</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-secondary" />
-              <span>ক্যাশ অন ডেলিভারি</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <HeartHandshake className="h-3.5 w-3.5 text-secondary" />
-              <span>সহজ এক্সচেঞ্জ</span>
+            {/* Key Assurances */}
+            <div className="flex flex-wrap items-center gap-4 sm:gap-6 text-xs text-muted-foreground border-t md:border-t-0 border-border/60 pt-3 md:pt-0 w-full md:w-auto">
+              <div className="flex items-center gap-1.5">
+                <Truck className="h-3.5 w-3.5 text-secondary" />
+                <span>সারাদেশে হোম ডেলিভারি</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-secondary" />
+                <span>ক্যাশ অন ডেলিভারি</span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <HeartHandshake className="h-3.5 w-3.5 text-secondary" />
+                <span>সহজ এক্সচেঞ্জ</span>
+              </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

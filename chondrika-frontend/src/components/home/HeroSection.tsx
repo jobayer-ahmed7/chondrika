@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { WHATSAPP_Link } from "@/constants/links";
 import { WhatsappIcon } from "@/assets/icons";
+import { EASING_BEZIER, staggerContainer, staggerItem } from "@/components/motion/variants";
 
 const comboItems = [
   { icon: "💎", label: "শাড়ি" },
@@ -48,59 +49,100 @@ export default function HeroSection() {
 
       {/* Main Hero Content */}
       <section className="relative z-10 container mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-28 flex flex-col items-center justify-center text-center">
-        <div className="inline-flex items-center gap-2 rounded-full border border-secondary/35 bg-secondary/10 px-3.5 py-1 text-[11px] sm:text-xs font-medium text-secondary backdrop-blur-md mb-4 sm:mb-6">
+        {/* Eyebrow Badge */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASING_BEZIER }}
+          className="inline-flex items-center gap-2 rounded-full border border-secondary/35 bg-secondary/10 px-3.5 py-1 text-[11px] sm:text-xs font-medium text-secondary backdrop-blur-md mb-4 sm:mb-6"
+        >
           <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-secondary" />
           <span className="tracking-widest uppercase">
             এক্সক্লুসিভ কালেকশন
           </span>
-        </div>
+        </motion.div>
 
-        <h1 className="font-sans text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.2] sm:leading-[1.18] max-w-3xl mb-4 sm:mb-5">
+        {/* Hero Title */}
+        <motion.h1
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: EASING_BEZIER }}
+          className="font-sans text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white leading-[1.2] sm:leading-[1.18] max-w-3xl mb-4 sm:mb-5"
+        >
           প্রতিটি রঙে{" "}
           <span className="text-secondary font-serif font-normal italic">
             তোমার গল্প
           </span>
-        </h1>
+        </motion.h1>
 
-        <p className="font-sans text-xs sm:text-base text-white/75 max-w-lg sm:max-w-xl mx-auto leading-relaxed mb-7 sm:mb-9 font-light">
+        {/* Hero Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2, ease: EASING_BEZIER }}
+          className="font-sans text-xs sm:text-base text-white/75 max-w-lg sm:max-w-xl mx-auto leading-relaxed mb-7 sm:mb-9 font-light"
+        >
           ঐতিহ্যের আভিজাত্য আর আধুনিক রুচির অনন্য শাড়ি কম্বো — প্রিমিয়াম কাতান ও হাফ সিল্ক শাড়ির সাথে ম্যাচিং ব্লাউজ পিস, চুড়ি, বিন্দি ও মেহেদি।
-        </p>
+        </motion.p>
 
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-10 sm:mb-12">
-          <Link
-            href="/products"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-secondary px-6 py-3 sm:px-7 sm:py-3.5 font-sans text-xs sm:text-sm font-semibold text-primary transition-all duration-200 hover:bg-secondary/90 hover:shadow-lg hover:shadow-secondary/20 active:scale-98 cursor-pointer"
+        {/* CTA Buttons with touch feedback */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3, ease: EASING_BEZIER }}
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full sm:w-auto mb-10 sm:mb-12"
+        >
+          <motion.div
+            whileTap={{ scale: 0.97 }}
+            className="w-full sm:w-auto"
           >
-            <span>সকল কম্বো কালেকশন</span>
-            <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-          </Link>
+            <Link
+              href="/products"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-secondary px-6 py-3 sm:px-7 sm:py-3.5 font-sans text-xs sm:text-sm font-semibold text-primary transition-all duration-200 hover:bg-secondary/90 hover:shadow-lg hover:shadow-secondary/20 cursor-pointer"
+            >
+              <span>সকল কম্বো কালেকশন</span>
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+            </Link>
+          </motion.div>
 
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 sm:px-7 sm:py-3.5 font-sans text-xs sm:text-sm font-medium text-white/90 backdrop-blur-md transition-colors hover:bg-white/10 active:scale-98 cursor-pointer"
+          <motion.div
+            whileTap={{ scale: 0.97 }}
+            className="w-full sm:w-auto"
           >
-            <WhatsappIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#25D366]" />
-            <span>হোয়াটসঅ্যাপে অর্ডার</span>
-          </a>
-        </div>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/5 px-6 py-3 sm:px-7 sm:py-3.5 font-sans text-xs sm:text-sm font-medium text-white/90 backdrop-blur-md transition-colors hover:bg-white/10 cursor-pointer"
+            >
+              <WhatsappIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#25D366]" />
+              <span>হোয়াটসঅ্যাপে অর্ডার</span>
+            </a>
+          </motion.div>
+        </motion.div>
 
-        <div className="w-full max-w-2xl border-t border-white/10 pt-6">
+        {/* Combo Items Pills (Staggered Reveal) */}
+        <motion.div
+          variants={staggerContainer(0.06, 0.4)}
+          initial="hidden"
+          animate="visible"
+          className="w-full max-w-2xl border-t border-white/10 pt-6"
+        >
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-[11px] sm:text-xs text-white/70">
             {comboItems.map((item, idx) => (
-              <div
+              <motion.div
                 key={idx}
+                variants={staggerItem}
                 className="inline-flex items-center gap-1.5 rounded-full bg-white/5 border border-white/10 px-2.5 py-1 backdrop-blur-xs"
               >
                 <span className="text-xs" aria-hidden="true">
                   {item.icon}
                 </span>
                 <span className="font-sans">{item.label}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
-        </div>
+        </motion.div>
       </section>
     </div>
   );

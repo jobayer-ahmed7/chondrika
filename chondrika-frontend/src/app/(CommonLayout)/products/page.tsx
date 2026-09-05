@@ -11,6 +11,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Sparkles } from "lucide-react";
+import Reveal from "@/components/motion/Reveal";
 
 export const metadata: Metadata = {
   title: "সকল কম্বো কালেকশন | Chondrika",
@@ -45,21 +46,23 @@ export default async function AllProductsPage() {
       </div>
       {/* Hero Header Section */}
       <section className="relative border-b border-border/70 bg-linear-to-b from-primary/5 via-secondary/5 to-background pt-12 pb-10">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl">
-          {/* Section Tag */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1 text-xs font-medium text-secondary mb-4">
-            <Sparkles className="h-3.5 w-3.5 text-secondary" />
-            <span className="tracking-wider uppercase">এক্সক্লুসিভ কালেকশন</span>
+        <Reveal>
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-4xl">
+            {/* Section Tag */}
+            <div className="inline-flex items-center gap-2 rounded-full border border-secondary/30 bg-secondary/10 px-3.5 py-1 text-xs font-medium text-secondary mb-4">
+              <Sparkles className="h-3.5 w-3.5 text-secondary" />
+              <span className="tracking-wider uppercase">এক্সক্লুসিভ কালেকশন</span>
+            </div>
+
+            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
+              আমাদের সকল শাড়ি কম্বো
+            </h1>
+
+            <p className="font-sans text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              ঐতিহ্যবাহী বুনন আর আধুনিক রুচির অনন্য সমন্বয়ে প্রস্তুত চন্দ্রিকার বিশেষ কাতান ও হাফ সিল্ক শাড়ি কম্বো। প্রতিটি কম্বোতে থাকছে ম্যাচিং ব্লাউজ পিস ও আকর্ষণীয় উপহার।
+            </p>
           </div>
-
-          <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
-            আমাদের সকল শাড়ি কম্বো
-          </h1>
-
-          <p className="font-sans text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            ঐতিহ্যবাহী বুনন আর আধুনিক রুচির অনন্য সমন্বয়ে প্রস্তুত চন্দ্রিকার বিশেষ কাতান ও হাফ সিল্ক শাড়ি কম্বো। প্রতিটি কম্বোতে থাকছে ম্যাচিং ব্লাউজ পিস ও আকর্ষণীয় উপহার।
-          </p>
-        </div>
+        </Reveal>
       </section>
 
       {/* Catalog & Filter Section */}

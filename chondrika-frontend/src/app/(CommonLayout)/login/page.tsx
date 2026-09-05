@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { motion } from "motion/react";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import {
   Card,
@@ -17,6 +18,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { GoogleIcon } from "@/assets/icons";
 import { signIn } from "next-auth/react";
+import { EASING_BEZIER } from "@/components/motion/variants";
 
 type LoginFormValues = {
   email: string;
@@ -78,7 +80,12 @@ function LoginForm() {
 
   return (
     <div className="flex min-h-[85vh] items-center justify-center bg-background px-4 py-12 md:py-16">
-      <div className="w-full max-w-md">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.96, y: 15 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: EASING_BEZIER }}
+        className="w-full max-w-md"
+      >
         <Card className="border border-border bg-card shadow-lg transition-all">
           <CardHeader className="space-y-1.5 text-center mb-6">
             <CardTitle className="font-serif text-3xl font-bold tracking-tight text-primary">
@@ -165,7 +172,7 @@ function LoginForm() {
               <Button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-semibold rounded-xl text-sm mt-2 shadow transition-colors disabled:opacity-70 cursor-pointer"
+                className="w-full h-11 bg-primary hover:bg-primary/95 text-primary-foreground font-semibold rounded-xl text-sm mt-2 shadow transition-colors disabled:opacity-70 cursor-pointer active:scale-98"
               >
                 {isLoading ? (
                   <span className="flex items-center gap-2">
@@ -190,7 +197,7 @@ function LoginForm() {
                 type="button"
                 variant="outline"
                 onClick={handleGoogleLogin}
-                className="w-full h-11 border border-border bg-transparent hover:bg-muted text-foreground hover:text-foreground font-medium rounded-xl text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full h-11 border border-border bg-transparent hover:bg-muted text-foreground hover:text-foreground font-medium rounded-xl text-sm flex items-center justify-center gap-2 transition-colors cursor-pointer active:scale-98"
               >
                 <GoogleIcon />
                 <span>গুগল অ্যাকাউন্ট দিয়ে লগইন</span>
@@ -209,7 +216,7 @@ function LoginForm() {
             </form>
           </CardContent>
         </Card>
-      </div>
+      </motion.div>
     </div>
   );
 }

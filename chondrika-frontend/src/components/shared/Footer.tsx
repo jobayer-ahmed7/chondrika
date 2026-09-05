@@ -23,6 +23,7 @@ import {
   Sparkles,
   ArrowUpRight,
 } from "lucide-react";
+import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -35,8 +36,11 @@ export default function Footer() {
       {/* Trust Badges Strip */}
       <div className="border-b border-primary-foreground/10 bg-primary-foreground/3">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-3.5">
+          <StaggerContainer
+            staggerTime={0.08}
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left"
+          >
+            <StaggerItem className="flex items-center justify-center md:justify-start gap-3.5">
               <div className="h-10 w-10 rounded-2xl bg-secondary/15 flex items-center justify-center text-secondary shrink-0">
                 <Truck className="h-5 w-5" />
               </div>
@@ -48,9 +52,9 @@ export default function Footer() {
                   হাতে পেয়ে দেখে মূল্য পরিশোধের সুবিধা
                 </p>
               </div>
-            </div>
+            </StaggerItem>
 
-            <div className="flex items-center justify-center md:justify-start gap-3.5">
+            <StaggerItem className="flex items-center justify-center md:justify-start gap-3.5">
               <div className="h-10 w-10 rounded-2xl bg-secondary/15 flex items-center justify-center text-secondary shrink-0">
                 <ShieldCheck className="h-5 w-5" />
               </div>
@@ -62,9 +66,9 @@ export default function Footer() {
                   ঐতিহ্যবাহী নিখুঁত কারুকাজ ও সেরা কাপড়
                 </p>
               </div>
-            </div>
+            </StaggerItem>
 
-            <div className="flex items-center justify-center md:justify-start gap-3.5">
+            <StaggerItem className="flex items-center justify-center md:justify-start gap-3.5">
               <div className="h-10 w-10 rounded-2xl bg-secondary/15 flex items-center justify-center text-secondary shrink-0">
                 <RotateCcw className="h-5 w-5" />
               </div>
@@ -76,16 +80,19 @@ export default function Footer() {
                   দ্রুততম কাস্টমার কেয়ার ও রিপ্লেসমেন্ট সেবা
                 </p>
               </div>
-            </div>
-          </div>
+            </StaggerItem>
+          </StaggerContainer>
         </div>
       </div>
 
       {/* Main Footer Content */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10">
+        <StaggerContainer
+          staggerTime={0.07}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-10"
+        >
           {/* Column 1: Brand Info (5 cols) */}
-          <div className="lg:col-span-5 space-y-4">
+          <StaggerItem className="lg:col-span-5 space-y-4">
             <Link href="/" prefetch={true} className="inline-flex items-center gap-2.5 group">
               <div className="relative h-10 w-10 rounded-full overflow-hidden ring-2 ring-secondary/40 group-hover:ring-secondary transition-all">
                 <Image
@@ -116,7 +123,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
-                  className="h-9 w-9 rounded-xl bg-primary-foreground/5 hover:bg-secondary/20 flex items-center justify-center text-primary-foreground/70 hover:text-secondary border border-primary-foreground/10 hover:border-secondary/40 transition-all cursor-pointer"
+                  className="h-9 w-9 rounded-xl bg-primary-foreground/5 hover:bg-secondary/20 flex items-center justify-center text-primary-foreground/70 hover:text-secondary border border-primary-foreground/10 hover:border-secondary/40 transition-all cursor-pointer active:scale-90"
                 >
                   <FacebookIcon size={18} />
                 </a>
@@ -126,7 +133,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Instagram"
-                  className="h-9 w-9 rounded-xl bg-primary-foreground/5 hover:bg-secondary/20 flex items-center justify-center text-primary-foreground/70 hover:text-secondary border border-primary-foreground/10 hover:border-secondary/40 transition-all cursor-pointer"
+                  className="h-9 w-9 rounded-xl bg-primary-foreground/5 hover:bg-secondary/20 flex items-center justify-center text-primary-foreground/70 hover:text-secondary border border-primary-foreground/10 hover:border-secondary/40 transition-all cursor-pointer active:scale-90"
                 >
                   <InstagramIcon size={18} />
                 </a>
@@ -136,7 +143,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="TikTok"
-                  className="h-9 w-9 rounded-xl bg-primary-foreground/5 hover:bg-secondary/20 flex items-center justify-center text-primary-foreground/70 hover:text-secondary border border-primary-foreground/10 hover:border-secondary/40 transition-all cursor-pointer"
+                  className="h-9 w-9 rounded-xl bg-primary-foreground/5 hover:bg-secondary/20 flex items-center justify-center text-primary-foreground/70 hover:text-secondary border border-primary-foreground/10 hover:border-secondary/40 transition-all cursor-pointer active:scale-90"
                 >
                   <TiktokIcon size={18} />
                 </a>
@@ -146,16 +153,16 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="WhatsApp"
-                  className="h-9 w-9 rounded-xl bg-primary-foreground/5 hover:bg-emerald-500/20 flex items-center justify-center text-primary-foreground/70 hover:text-emerald-400 border border-primary-foreground/10 hover:border-emerald-500/40 transition-all cursor-pointer"
+                  className="h-9 w-9 rounded-xl bg-primary-foreground/5 hover:bg-emerald-500/20 flex items-center justify-center text-primary-foreground/70 hover:text-emerald-400 border border-primary-foreground/10 hover:border-emerald-500/40 transition-all cursor-pointer active:scale-90"
                 >
                   <WhatsappIcon size={18} />
                 </a>
               </div>
             </div>
-          </div>
+          </StaggerItem>
 
           {/* Column 2: Quick Links (2 cols) */}
-          <div className="lg:col-span-2 space-y-3.5">
+          <StaggerItem className="lg:col-span-2 space-y-3.5">
             <h3 className="font-sans text-xs font-bold text-secondary uppercase tracking-wider flex items-center gap-1.5">
               <Sparkles className="h-3.5 w-3.5 text-secondary" />
               <span>কালেকশন</span>
@@ -207,10 +214,10 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </StaggerItem>
 
           {/* Column 3: Customer Service (2 cols) */}
-          <div className="lg:col-span-2 space-y-3.5">
+          <StaggerItem className="lg:col-span-2 space-y-3.5">
             <h3 className="font-sans text-xs font-bold text-secondary uppercase tracking-wider">
               সহায়তা ও সেবা
             </h3>
@@ -254,10 +261,10 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </StaggerItem>
 
           {/* Column 4: Contact Info (3 cols) */}
-          <div className="lg:col-span-3 space-y-3.5">
+          <StaggerItem className="lg:col-span-3 space-y-3.5">
             <h3 className="font-sans text-xs font-bold text-secondary uppercase tracking-wider">
               যোগাযোগ
             </h3>
@@ -292,14 +299,14 @@ export default function Footer() {
                 href={WHATSAPP_Link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-3 text-xs font-semibold shadow-md transition-all cursor-pointer"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 px-3 text-xs font-semibold shadow-md transition-all cursor-pointer active:scale-97"
               >
                 <WhatsappIcon size={16} />
                 <span>হোয়াটসঅ্যাপে মেসেজ দিন</span>
               </a>
             </div>
-          </div>
-        </div>
+          </StaggerItem>
+        </StaggerContainer>
       </div>
 
       {/* Bottom Legal & Developer Bar */}

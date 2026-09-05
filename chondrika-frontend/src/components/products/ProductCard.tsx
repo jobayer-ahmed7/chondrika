@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { motion } from "motion/react";
 import { IProduct } from "@/types/product";
 import { formatPriceBDT, getCategoryLabel } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
@@ -60,10 +61,12 @@ export default function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div
+    <motion.div
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10"
+      whileTap={{ scale: 0.985 }}
+      transition={{ duration: 0.2 }}
+      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border/80 bg-card transition-shadow duration-300 hover:shadow-xl hover:shadow-primary/10 h-full"
     >
       {/* Top Image Section */}
       <Link
@@ -210,17 +213,19 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
 
           <div className="flex items-center gap-1 sm:gap-1.5 w-full xs:w-auto">
-            <button
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.92 }}
               onClick={handleAddToCart}
               className="flex-1 xs:flex-none inline-flex items-center justify-center gap-1 h-6.5 sm:h-8 px-2 sm:px-2.5 rounded-lg border border-border/80 bg-background text-foreground hover:bg-muted font-sans text-[10px] sm:text-xs font-medium transition-colors cursor-pointer"
               title="কার্টে যোগ করুন"
             >
               <ShoppingCart className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-secondary" />
               <span>কার্ট</span>
-            </button>
-            <button
+            </motion.button>
+            <motion.button
               type="button"
+              whileTap={{ scale: 0.92 }}
               onClick={handleDirectOrder}
               disabled={!product.isAvailable || product.stock <= 0}
               className="flex-1 xs:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 h-6.5 sm:h-8 px-2.5 sm:px-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40 font-sans text-[10px] sm:text-xs font-semibold transition-colors shadow-xs cursor-pointer"
@@ -228,10 +233,10 @@ export default function ProductCard({ product }: ProductCardProps) {
             >
               <Zap className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-secondary" />
               <span>অর্ডার</span>
-            </button>
+            </motion.button>
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

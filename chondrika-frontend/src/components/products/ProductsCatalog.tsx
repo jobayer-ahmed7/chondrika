@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, useMemo } from "react";
+import { motion } from "motion/react";
 import { IProduct } from "@/types/product";
 import ProductCard from "./ProductCard";
 import ProductFilters, { FilterState } from "./ProductFilters";
 import { PackageOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { staggerContainer, staggerItem } from "@/components/motion/variants";
+import Reveal from "@/components/motion/Reveal";
 
 interface ProductsCatalogProps {
   initialProducts: IProduct[];
@@ -69,27 +72,44 @@ export default function ProductsCatalog({
 
   return (
     <div className="space-y-8">
-      {/* Filters Bar */}
-      <ProductFilters
-        filters={filters}
-        onFilterChange={setFilters}
-        totalCount={initialProducts.length}
-        filteredCount={filteredProducts.length}
-      />
+      {/* Filters Bar with Reveal */}
+      <Reveal distance={12}>
+        <ProductFilters
+          filters={filters}
+          onFilterChange={setFilters}
+          totalCount={initialProducts.length}
+          filteredCount={filteredProducts.length}
+        />
+      </Reveal>
 
-      {/* Products Grid */}
+      {/* Products Grid with Animated Transitions */}
       {filteredProducts.length > 0 ? (
-        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5">
+        <motion.div
+          key={`${filters.category}-${filters.sortBy}-${filters.inStockOnly}`}
+          variants={staggerContainer(0.05, 0.02)}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5"
+        >
           {filteredProducts.map((product) => (
-            <ProductCard
+            <motion.div
               key={product._id || product.name}
-              product={product}
-            />
+              variants={staggerItem}
+              layout
+              transition={{ duration: 0.3 }}
+            >
+              <ProductCard product={product} />
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       ) : (
         /* Empty State */
-        <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-border/80 bg-card/60 p-12 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4 }}
+          className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-border/80 bg-card/60 p-12 text-center"
+        >
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary/10 text-secondary mb-4">
             <PackageOpen className="h-8 w-8" />
           </div>
@@ -109,11 +129,11 @@ export default function ProductsCatalog({
                 sortBy: "default",
               })
             }
-            className="rounded-xl cursor-pointer"
+            className="rounded-xl cursor-pointer active:scale-97"
           >
             সব ফিল্টার রিসেট করুন
           </Button>
-        </div>
+        </motion.div>
       )}
     </div>
   );

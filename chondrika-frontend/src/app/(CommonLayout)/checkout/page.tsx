@@ -44,6 +44,8 @@ import {
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import Loader from "@/components/shared/Loader";
+import { motion } from "motion/react";
+import Reveal from "@/components/motion/Reveal";
 
 interface CheckoutItem {
   product: IProduct;
@@ -441,45 +443,45 @@ function CheckoutContent() {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         {/* Header Banner */}
-        <div className="mb-6 sm:mb-8">
-          <div className="flex flex-wrap items-center gap-2 mb-6">
+        <Reveal>
+          <div className="mb-6 sm:mb-8">
+            <div className="flex flex-wrap items-center gap-2 mb-6">
+              {isDirectCheckout ? (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/15 text-foreground text-[11px] font-semibold">
+                  <Zap className="h-3 w-3 text-secondary" />
+                  <span>একক পণ্য সরাসরি অর্ডার</span>
+                </div>
+              ) : (
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-semibold">
+                  <ShoppingBag className="h-3 w-3" />
+                  <span>কার্টের সকল পণ্য অর্ডার করুন</span>
+                </div>
+              )}
+            </div>
 
+            <h1 className="font-sans text-2xl sm:text-3xl font-bold text-foreground">
+              অর্ডার নিশ্চিতকরণ ফর্ম
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground mt-1">
+              নিচের তথ্যগুলো দিয়ে খুব সহজেই ক্যাশ অন ডেলিভারিতে অর্ডার করুন
+            </p>
 
-            {isDirectCheckout ? (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/15 text-foreground text-[11px] font-semibold">
-                <Zap className="h-3 w-3 text-secondary" />
-                <span>একক পণ্য সরাসরি অর্ডার</span>
-              </div>
-            ) : (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-semibold">
-                <ShoppingBag className="h-3 w-3" />
-                <span>কার্টের সকল পণ্য অর্ডার করুন</span>
+            {/* Mode Switch Notice for Direct Mode */}
+            {isDirectCheckout && cartItems.length > 0 && (
+              <div className="mt-3 p-3 rounded-xl bg-muted/40 border border-border/70 text-xs flex items-center justify-between gap-3">
+                <span className="text-muted-foreground">
+                  আপনার কার্টে আরও <strong>{toBengaliNumber(cartItems.length)}</strong> টি পণ্য রয়েছে। আপনি কি সম্পূর্ণ কার্ট অর্ডার করতে চান?
+                </span>
+                <Link
+                  href="/cart"
+                  className="shrink-0 font-semibold text-primary hover:underline"
+                >
+                  কার্ট চেকআউটে যান &rarr;
+                </Link>
               </div>
             )}
           </div>
-
-          <h1 className="font-sans text-2xl sm:text-3xl font-bold text-foreground">
-            অর্ডার নিশ্চিতকরণ ফর্ম
-          </h1>
-          <p className="text-xs sm:text-sm text-muted-foreground mt-1">
-            নিচের তথ্যগুলো দিয়ে খুব সহজেই ক্যাশ অন ডেলিভারিতে অর্ডার করুন
-          </p>
-
-          {/* Mode Switch Notice for Direct Mode */}
-          {isDirectCheckout && cartItems.length > 0 && (
-            <div className="mt-3 p-3 rounded-xl bg-muted/40 border border-border/70 text-xs flex items-center justify-between gap-3">
-              <span className="text-muted-foreground">
-                আপনার কার্টে আরও <strong>{toBengaliNumber(cartItems.length)}</strong> টি পণ্য রয়েছে। আপনি কি সম্পূর্ণ কার্ট অর্ডার করতে চান?
-              </span>
-              <Link
-                href="/cart"
-                className="shrink-0 font-semibold text-primary hover:underline"
-              >
-                কার্ট চেকআউটে যান &rarr;
-              </Link>
-            </div>
-          )}
-        </div>
+        </Reveal>
 
         {/* Global Error Banner */}
         {errorMessage && (
@@ -495,535 +497,540 @@ function CheckoutContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           {/* Left Column: 5 Input Fields Checkout Form */}
           <div className="lg:col-span-7">
-            <form
-              onSubmit={handleOrderSubmit}
-              noValidate
-              className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-xs space-y-6"
-            >
-              {/* Anti-Bot Honeypot Field (invisible to genuine visitors) */}
-              <div
-                style={{
-                  position: "absolute",
-                  left: "-9999px",
-                  opacity: 0,
-                  pointerEvents: "none",
-                  height: 0,
-                  width: 0,
-                  overflow: "hidden",
-                }}
-                aria-hidden="true"
+            <Reveal distance={15}>
+              <form
+                onSubmit={handleOrderSubmit}
+                noValidate
+                className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-xs space-y-6"
               >
-                <label htmlFor="website">Website Address</label>
-                <input
-                  id="website"
-                  type="text"
-                  name="website"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  value={websiteHoneypot}
-                  onChange={(e) => setWebsiteHoneypot(e.target.value)}
-                />
-              </div>
-
-              <div className="border-b border-border/70 pb-4">
-                <h2 className="font-sans text-lg font-bold text-foreground flex items-center gap-2">
-
-                  <span>ডেলিভারির প্রয়োজনীয় তথ্য</span>
-                </h2>
-                <p className="text-xs text-muted-foreground mt-1">
-                  পণ্য হাতে পাওয়ার জন্য সঠিক নাম, মোবাইল ও ঠিকানা দিন
-                </p>
-              </div>
-
-              <div className="space-y-5">
-                {/* 1. Customer Name */}
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
-                  >
-                    ১. আপনার পুরো নাম (Customer Name){" "}
-                    <span className="text-destructive">*</span>
-                  </label>
+                {/* Anti-Bot Honeypot Field (invisible to genuine visitors) */}
+                <div
+                  style={{
+                    position: "absolute",
+                    left: "-9999px",
+                    opacity: 0,
+                    pointerEvents: "none",
+                    height: 0,
+                    width: 0,
+                    overflow: "hidden",
+                  }}
+                  aria-hidden="true"
+                >
+                  <label htmlFor="website">Website Address</label>
                   <input
-                    id="name"
+                    id="website"
                     type="text"
-                    required
-                    value={name}
-                    onChange={(e) => {
-                      setName(e.target.value);
-                      if (errors.name)
-                        setErrors((prev) => ({ ...prev, name: undefined }));
-                    }}
-                    className={`w-full rounded-xl border bg-background px-4 py-3 text-xs sm:text-sm text-foreground transition focus:outline-hidden focus:ring-2 ${
-                      errors.name
-                        ? "border-destructive focus:ring-destructive/30"
-                        : "border-border/80 focus:border-primary focus:ring-primary/20"
-                    }`}
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={websiteHoneypot}
+                    onChange={(e) => setWebsiteHoneypot(e.target.value)}
                   />
-                  {errors.name && (
-                    <p className="text-[11px] text-destructive mt-1.5 flex items-center gap-1">
-                      <AlertCircle className="h-3 w-3" />
-                      <span>{errors.name}</span>
-                    </p>
-                  )}
                 </div>
 
-                {/* 2. Phone Number: Enforcing "01" and 11 digits */}
-                <div>
-                  <div className="flex items-center justify-between mb-1.5">
+                <div className="border-b border-border/70 pb-4">
+                  <h2 className="font-sans text-lg font-bold text-foreground flex items-center gap-2">
+                    <span>ডেলিভারির প্রয়োজনীয় তথ্য</span>
+                  </h2>
+                  <p className="text-xs text-muted-foreground mt-1">
+                    পণ্য হাতে পাওয়ার জন্য সঠিক নাম, মোবাইল ও ঠিকানা দিন
+                  </p>
+                </div>
+
+                <div className="space-y-5">
+                  {/* 1. Customer Name */}
+                  <div>
                     <label
-                      htmlFor="phone"
-                      className="block text-xs sm:text-sm font-semibold text-foreground"
+                      htmlFor="name"
+                      className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
                     >
-                      ২. মোবাইল নম্বর (Phone Number){" "}
+                      ১. আপনার পুরো নাম (Customer Name){" "}
                       <span className="text-destructive">*</span>
                     </label>
-                  </div>
-                  <div className="relative">
                     <input
-                      id="phone"
-                      type="tel"
+                      id="name"
+                      type="text"
                       required
-                      maxLength={11}
-                      value={phone}
+                      value={name}
                       onChange={(e) => {
-                        // Allow only numbers
-                        const numeric = e.target.value.replace(/\D/g, "");
-                        setPhone(numeric);
-                        if (errors.phone)
-                          setErrors((prev) => ({ ...prev, phone: undefined }));
+                        setName(e.target.value);
+                        if (errors.name)
+                          setErrors((prev) => ({ ...prev, name: undefined }));
                       }}
-                      className={`w-full rounded-xl border bg-background px-4 py-3 text-xs sm:text-sm font-mono tracking-wider text-foreground transition focus:outline-hidden focus:ring-2 ${
-                        errors.phone
+                      className={`w-full rounded-xl border bg-background px-4 py-3 text-xs sm:text-sm text-foreground transition focus:outline-hidden focus:ring-2 ${
+                        errors.name
                           ? "border-destructive focus:ring-destructive/30"
                           : "border-border/80 focus:border-primary focus:ring-primary/20"
                       }`}
                     />
-                    {phone.length === 11 && /^01\d{9}$/.test(phone) && (
-                      <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-600 flex items-center gap-1 text-xs font-semibold">
-                        <CheckCircle2 className="h-4 w-4" />
-                        <span>সঠিক</span>
-                      </span>
-                    )}
-                  </div>
-                  {errors.phone ? (
-                    <p className="text-[11px] text-destructive mt-1.5 flex items-center gap-1">
-                      <AlertCircle className="h-3 w-3" />
-                      <span>{errors.phone}</span>
-                    </p>
-                  ) : (
-                    <p className="text-[11px] text-muted-foreground mt-1">
-                      রাইডার এই নম্বরে কল করে পার্সেল ডেলিভারি করবেন।
-                    </p>
-                  )}
-                </div>
-
-                {/* 3. Zila / District & 4. Thana / Upazila in Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {/* 3. Zila */}
-                  <div>
-                    <label
-                      htmlFor="zila"
-                      className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
-                    >
-                      ৩. জেলা (District) <span className="text-destructive">*</span>
-                    </label>
-                    <select
-                      id="zila"
-                      value={zila}
-                      onChange={(e) => {
-                        const newZila = e.target.value;
-                        setZila(newZila);
-                        setThana("");
-                        setCustomThana("");
-                        if (errors.zila)
-                          setErrors((prev) => ({ ...prev, zila: undefined }));
-                      }}
-                      className="w-full rounded-xl border border-border/80 bg-background px-3 py-3 text-xs sm:text-sm text-foreground transition focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/20 cursor-pointer"
-                    >
-                      {BD_DISTRICTS.map((d) => (
-                        <option key={d.id} value={d.id}>
-                          {d.nameBn} ({d.nameEn})
-                        </option>
-                      ))}
-                    </select>
-                    <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
-                      <Truck className="h-3 w-3 text-secondary shrink-0" />
-                      <span>ঢাকা ও সিরাজগঞ্জ ৮০৳, অন্যান্য জেলা ১৩৫৳</span>
-                    </p>
-                    {errors.zila && (
-                      <p className="text-[11px] text-destructive mt-1.5">
-                        {errors.zila}
+                    {errors.name && (
+                      <p className="text-[11px] text-destructive mt-1.5 flex items-center gap-1">
+                        <AlertCircle className="h-3 w-3" />
+                        <span>{errors.name}</span>
                       </p>
                     )}
                   </div>
 
-                  {/* 4. Thana / Upazila */}
+                  {/* 2. Phone Number: Enforcing "01" and 11 digits */}
                   <div>
-                    <label
-                      htmlFor="thana"
-                      className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
-                    >
-                      ৪. থানা বা উপজেলা (Thana){" "}
-                      <span className="text-destructive">*</span>
-                    </label>
-                    {selectedDistrictObj.thanas &&
-                    selectedDistrictObj.thanas.length > 0 ? (
-                      <select
-                        id="thana"
-                        value={thana}
+                    <div className="flex items-center justify-between mb-1.5">
+                      <label
+                        htmlFor="phone"
+                        className="block text-xs sm:text-sm font-semibold text-foreground"
+                      >
+                        ২. মোবাইল নম্বর (Phone Number){" "}
+                        <span className="text-destructive">*</span>
+                      </label>
+                    </div>
+                    <div className="relative">
+                      <input
+                        id="phone"
+                        type="tel"
+                        required
+                        maxLength={11}
+                        value={phone}
                         onChange={(e) => {
-                          setThana(e.target.value);
-                          if (errors.thana)
-                            setErrors((prev) => ({
-                              ...prev,
-                              thana: undefined,
-                            }));
+                          // Allow only numbers
+                          const numeric = e.target.value.replace(/\D/g, "");
+                          setPhone(numeric);
+                          if (errors.phone)
+                            setErrors((prev) => ({ ...prev, phone: undefined }));
                         }}
-                        className={`w-full rounded-xl border bg-background px-3 py-3 text-xs sm:text-sm text-foreground transition focus:outline-hidden focus:ring-2 cursor-pointer ${
-                          errors.thana
+                        className={`w-full rounded-xl border bg-background px-4 py-3 text-xs sm:text-sm font-mono tracking-wider text-foreground transition focus:outline-hidden focus:ring-2 ${
+                          errors.phone
                             ? "border-destructive focus:ring-destructive/30"
                             : "border-border/80 focus:border-primary focus:ring-primary/20"
                         }`}
-                      >
-                        <option value="">-- থানা নির্বাচন করুন --</option>
-                        {selectedDistrictObj.thanas.map((t) => (
-                          <option key={t} value={t}>
-                            {t}
-                          </option>
-                        ))}
-                        <option value="other">অন্যান্য (নিজে লিখুন)</option>
-                      </select>
-                    ) : (
-                      <input
-                        id="thana"
-                        type="text"
-                        placeholder="আপনার থানা বা উপজেলার নাম"
-                        value={thana}
-                        onChange={(e) => {
-                          setThana(e.target.value);
-                          if (errors.thana)
-                            setErrors((prev) => ({
-                              ...prev,
-                              thana: undefined,
-                            }));
-                        }}
-                        className="w-full rounded-xl border border-border/80 bg-background px-4 py-3 text-xs sm:text-sm text-foreground transition focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/20"
                       />
-                    )}
-
-                    {/* Custom thana text input if 'other' selected */}
-                    {thana === "other" && (
-                      <input
-                        type="text"
-                        placeholder="আপনার থানার নাম লিখুন"
-                        value={customThana}
-                        onChange={(e) => setCustomThana(e.target.value)}
-                        className="mt-2 w-full rounded-xl border border-border/80 bg-background px-4 py-2.5 text-xs sm:text-sm text-foreground transition focus:border-primary focus:outline-hidden"
-                      />
-                    )}
-
-                    {errors.thana && (
+                      {phone.length === 11 && /^01\d{9}$/.test(phone) && (
+                        <span className="absolute right-3.5 top-1/2 -translate-y-1/2 text-emerald-600 flex items-center gap-1 text-xs font-semibold">
+                          <CheckCircle2 className="h-4 w-4" />
+                          <span>সঠিক</span>
+                        </span>
+                      )}
+                    </div>
+                    {errors.phone ? (
                       <p className="text-[11px] text-destructive mt-1.5 flex items-center gap-1">
                         <AlertCircle className="h-3 w-3" />
-                        <span>{errors.thana}</span>
+                        <span>{errors.phone}</span>
+                      </p>
+                    ) : (
+                      <p className="text-[11px] text-muted-foreground mt-1">
+                        রাইডার এই নম্বরে কল করে পার্সেল ডেলিভারি করবেন।
+                      </p>
+                    )}
+                  </div>
+
+                  {/* 3. Zila / District & 4. Thana / Upazila in Grid */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {/* 3. Zila */}
+                    <div>
+                      <label
+                        htmlFor="zila"
+                        className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
+                      >
+                        ৩. জেলা (District) <span className="text-destructive">*</span>
+                      </label>
+                      <select
+                        id="zila"
+                        value={zila}
+                        onChange={(e) => {
+                          const newZila = e.target.value;
+                          setZila(newZila);
+                          setThana("");
+                          setCustomThana("");
+                          if (errors.zila)
+                            setErrors((prev) => ({ ...prev, zila: undefined }));
+                        }}
+                        className="w-full rounded-xl border border-border/80 bg-background px-3 py-3 text-xs sm:text-sm text-foreground transition focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/20 cursor-pointer"
+                      >
+                        {BD_DISTRICTS.map((d) => (
+                          <option key={d.id} value={d.id}>
+                            {d.nameBn} ({d.nameEn})
+                          </option>
+                        ))}
+                      </select>
+                      <p className="text-[11px] text-muted-foreground mt-1.5 flex items-center gap-1">
+                        <Truck className="h-3 w-3 text-secondary shrink-0" />
+                        <span>ঢাকা ও সিরাজগঞ্জ ৮০৳, অন্যান্য জেলা ১৩৫৳</span>
+                      </p>
+                      {errors.zila && (
+                        <p className="text-[11px] text-destructive mt-1.5">
+                          {errors.zila}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* 4. Thana / Upazila */}
+                    <div>
+                      <label
+                        htmlFor="thana"
+                        className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
+                      >
+                        ৪. থানা বা উপজেলা (Thana){" "}
+                        <span className="text-destructive">*</span>
+                      </label>
+                      {selectedDistrictObj.thanas &&
+                      selectedDistrictObj.thanas.length > 0 ? (
+                        <select
+                          id="thana"
+                          value={thana}
+                          onChange={(e) => {
+                            setThana(e.target.value);
+                            if (errors.thana)
+                              setErrors((prev) => ({
+                                ...prev,
+                                thana: undefined,
+                              }));
+                          }}
+                          className={`w-full rounded-xl border bg-background px-3 py-3 text-xs sm:text-sm text-foreground transition focus:outline-hidden focus:ring-2 cursor-pointer ${
+                            errors.thana
+                              ? "border-destructive focus:ring-destructive/30"
+                              : "border-border/80 focus:border-primary focus:ring-primary/20"
+                          }`}
+                        >
+                          <option value="">-- থানা নির্বাচন করুন --</option>
+                          {selectedDistrictObj.thanas.map((t) => (
+                            <option key={t} value={t}>
+                              {t}
+                            </option>
+                          ))}
+                          <option value="other">অন্যান্য (নিজে লিখুন)</option>
+                        </select>
+                      ) : (
+                        <input
+                          id="thana"
+                          type="text"
+                          placeholder="আপনার থানা বা উপজেলার নাম"
+                          value={thana}
+                          onChange={(e) => {
+                            setThana(e.target.value);
+                            if (errors.thana)
+                              setErrors((prev) => ({
+                                ...prev,
+                                thana: undefined,
+                              }));
+                          }}
+                          className="w-full rounded-xl border border-border/80 bg-background px-4 py-3 text-xs sm:text-sm text-foreground transition focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/20"
+                        />
+                      )}
+
+                      {/* Custom thana text input if 'other' selected */}
+                      {thana === "other" && (
+                        <input
+                          type="text"
+                          placeholder="আপনার থানার নাম লিখুন"
+                          value={customThana}
+                          onChange={(e) => setCustomThana(e.target.value)}
+                          className="mt-2 w-full rounded-xl border border-border/80 bg-background px-4 py-2.5 text-xs sm:text-sm text-foreground transition focus:border-primary focus:outline-hidden"
+                        />
+                      )}
+
+                      {errors.thana && (
+                        <p className="text-[11px] text-destructive mt-1.5 flex items-center gap-1">
+                          <AlertCircle className="h-3 w-3" />
+                          <span>{errors.thana}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* 5. Detailed Address Field */}
+                  <div>
+                    <label
+                      htmlFor="address"
+                      className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
+                    >
+                      ৫. বিস্তারিত ঠিকানা (House, Road, Area, Landmark){" "}
+                      <span className="text-destructive">*</span>
+                    </label>
+                    <textarea
+                      id="address"
+                      rows={3}
+                      required
+                      placeholder="যেমন: বাসা নং ১২, রোড নং ৫, ব্লক সি, ধানমন্ডি (অথবা এলাকার স্পষ্ট ল্যান্ডমার্কসহ পূর্ণ ঠিকানা)"
+                      value={address}
+                      onChange={(e) => {
+                        setAddress(e.target.value);
+                        if (errors.address)
+                          setErrors((prev) => ({ ...prev, address: undefined }));
+                      }}
+                      className={`w-full rounded-xl border bg-background px-4 py-3 text-xs sm:text-sm text-foreground transition focus:outline-hidden focus:ring-2 ${
+                        errors.address
+                          ? "border-destructive focus:ring-destructive/30"
+                          : "border-border/80 focus:border-primary focus:ring-primary/20"
+                      }`}
+                    />
+                    {errors.address && (
+                      <p className="text-[11px] text-destructive mt-1 flex items-center gap-1">
+                        <AlertCircle className="h-3 w-3" />
+                        <span>{errors.address}</span>
                       </p>
                     )}
                   </div>
                 </div>
 
-                {/* 5. Detailed Address Field */}
-                <div>
-                  <label
-                    htmlFor="address"
-                    className="block text-xs sm:text-sm font-semibold text-foreground mb-1.5"
-                  >
-                    ৫. বিস্তারিত ঠিকানা (House, Road, Area, Landmark){" "}
-                    <span className="text-destructive">*</span>
-                  </label>
-                  <textarea
-                    id="address"
-                    rows={3}
-                    required
-                    placeholder="যেমন: বাসা নং ১২, রোড নং ৫, ব্লক সি, ধানমন্ডি (অথবা এলাকার স্পষ্ট ল্যান্ডমার্কসহ পূর্ণ ঠিকানা)"
-                    value={address}
-                    onChange={(e) => {
-                      setAddress(e.target.value);
-                      if (errors.address)
-                        setErrors((prev) => ({ ...prev, address: undefined }));
-                    }}
-                    className={`w-full rounded-xl border bg-background px-4 py-3 text-xs sm:text-sm text-foreground transition focus:outline-hidden focus:ring-2 ${
-                      errors.address
-                        ? "border-destructive focus:ring-destructive/30"
-                        : "border-border/80 focus:border-primary focus:ring-primary/20"
-                    }`}
-                  />
-                  {errors.address && (
-                    <p className="text-[11px] text-destructive mt-1 flex items-center gap-1">
-                      <AlertCircle className="h-3 w-3" />
-                      <span>{errors.address}</span>
-                    </p>
+                {/* Payment Method Preview */}
+                <div className="rounded-2xl border border-secondary/30 bg-secondary/5 p-4 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-foreground flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                      পেমেন্ট মেথড: ক্যাশ অন ডেলিভারি (Cash on Delivery)
+                    </span>
+                    <span className="rounded-md bg-secondary/20 px-2 py-0.5 text-[10px] font-bold text-foreground">
+                      COD
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-muted-foreground leading-relaxed">
+                    পণ্য হাতে পেয়ে দেখে মূল্য পরিশোধ করার সম্পূর্ণ সুবিধা। কোনো অগ্রিম পেমেন্ট প্রয়োজন নেই।
+                  </p>
+                </div>
+
+                {/* Submit Button */}
+                <motion.button
+                  whileTap={{ scale: 0.98 }}
+                  type="submit"
+                  disabled={isSubmitting}
+                  className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-primary py-4 text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/95 disabled:opacity-50 cursor-pointer"
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 className="h-5 w-5 animate-spin" />
+                      <span>অর্ডার নিশ্চিত করা হচ্ছে...</span>
+                    </>
+                  ) : (
+                    <>
+                      <CheckCircle2 className="h-5 w-5 text-secondary" />
+                      <span>অর্ডার কনফার্ম করুন • {formatPriceBDT(grandTotal)}</span>
+                    </>
                   )}
-                </div>
-              </div>
+                </motion.button>
 
-              {/* Payment Method Preview */}
-              <div className="rounded-2xl border border-secondary/30 bg-secondary/5 p-4 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-foreground flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    পেমেন্ট মেথড: ক্যাশ অন ডেলিভারি (Cash on Delivery)
-                  </span>
-                  <span className="rounded-md bg-secondary/20 px-2 py-0.5 text-[10px] font-bold text-foreground">
-                    COD
-                  </span>
-                </div>
-                <p className="text-[11px] text-muted-foreground leading-relaxed">
-                  পণ্য হাতে পেয়ে দেখে মূল্য পরিশোধ করার সম্পূর্ণ সুবিধা। কোনো অগ্রিম পেমেন্ট প্রয়োজন নেই।
+                <p className="text-center text-[11px] text-muted-foreground">
+                  অর্ডার নিশ্চিত করার মাধ্যমে আপনি আমাদের শর্তাবলীর সাথে সম্মত হচ্ছেন।
                 </p>
-              </div>
-
-              {/* Submit Button */}
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="w-full flex items-center justify-center gap-2.5 rounded-2xl bg-primary py-4 text-sm font-bold text-primary-foreground shadow-md transition hover:bg-primary/95 disabled:opacity-50 cursor-pointer"
-              >
-                {isSubmitting ? (
-                  <>
-                    <Loader2 className="h-5 w-5 animate-spin" />
-                    <span>অর্ডার নিশ্চিত করা হচ্ছে...</span>
-                  </>
-                ) : (
-                  <>
-                    <CheckCircle2 className="h-5 w-5 text-secondary" />
-                    <span>অর্ডার কনফার্ম করুন • {formatPriceBDT(grandTotal)}</span>
-                  </>
-                )}
-              </button>
-
-              <p className="text-center text-[11px] text-muted-foreground">
-                অর্ডার নিশ্চিত করার মাধ্যমে আপনি আমাদের শর্তাবলীর সাথে সম্মত হচ্ছেন।
-              </p>
-            </form>
+              </form>
+            </Reveal>
           </div>
 
           {/* Right Column: Order Summary & Trust Badges */}
           <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
-            {/* Order Items Box */}
-            <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-border/70 pb-3">
-                <h3 className="font-sans text-base font-bold text-foreground">
-                  {isDirectCheckout
-                    ? "নির্বাচিত পণ্য"
-                    : `অর্ডারের পণ্যাদি (${toBengaliNumber(totalItems)} টি)`}
-                </h3>
-                {!isDirectCheckout && (
-                  <Link
-                    href="/cart"
-                    className="text-xs text-secondary hover:underline"
-                  >
-                    কার্ট এডিট করুন
-                  </Link>
-                )}
-              </div>
-
-              {/* Items List */}
-              <div className="max-h-72 overflow-y-auto space-y-3 pr-1">
-                {activeItems.map((item) => {
-                  const rawImageSrc =
-                    item.product.mainImage ||
-                    (item.product.images && item.product.images[0]);
-
-                  const isPlaceholderDomain = Boolean(
-                    rawImageSrc &&
-                      (rawImageSrc.includes("example.com") ||
-                        rawImageSrc.includes("via.placeholder.com"))
-                  );
-                  const imageSrc = !isPlaceholderDomain ? rawImageSrc : null;
-
-                  return (
-                    <div
-                      key={item.product._id}
-                      className="flex gap-3 items-center rounded-xl bg-muted/20 p-2.5 border border-border/50"
+            <Reveal distance={15} delay={0.1}>
+              {/* Order Items Box */}
+              <div className="rounded-3xl border border-border/80 bg-card p-6 shadow-xs space-y-4">
+                <div className="flex items-center justify-between border-b border-border/70 pb-3">
+                  <h3 className="font-sans text-base font-bold text-foreground">
+                    {isDirectCheckout
+                      ? "নির্বাচিত পণ্য"
+                      : `অর্ডারের পণ্যাদি (${toBengaliNumber(totalItems)} টি)`}
+                  </h3>
+                  {!isDirectCheckout && (
+                    <Link
+                      href="/cart"
+                      className="text-xs text-secondary hover:underline"
                     >
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-muted border border-border/60">
-                        {imageSrc ? (
-                          <Image
-                            src={imageSrc}
-                            alt={item.product.name}
-                            fill
-                            sizes="56px"
-                            className="object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center text-xs font-serif bg-primary/5 text-primary/70">
-                            শাড়ি
-                          </div>
-                        )}
-                      </div>
-
-                      <div className="flex-1 min-w-0">
-                        <h4 className="text-xs font-semibold text-foreground truncate">
-                          {item.product.name}
-                        </h4>
-                        <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-0.5">
-                          <span>{getCategoryLabel(item.product.category)}</span>
-                          <span>•</span>
-                          <span>পরিমাণ: {toBengaliNumber(item.quantity)} টি</span>
-                        </div>
-                      </div>
-
-                      <div className="text-right shrink-0">
-                        <div className="text-xs font-bold text-foreground">
-                          {formatPriceBDT(getEffectivePrice(item.product) * item.quantity)}
-                        </div>
-                        {item.product.discountPrice &&
-                          item.product.discountPrice > 0 &&
-                          item.product.discountPrice < item.product.price && (
-                            <div className="text-[10px] text-muted-foreground line-through">
-                              {formatPriceBDT(item.product.price * item.quantity)}
-                            </div>
-                          )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Coupon Redemption Section */}
-              <div className="border-t border-border/80 pt-3.5 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                    <TicketPercent className="h-4 w-4 text-secondary" />
-                    <span>কুপন কোড (Promo Code)</span>
-                  </span>
-                  {appliedCoupon && (
-                    <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-                      কুপন সক্রিয়
-                    </span>
+                      কার্ট এডিট করুন
+                    </Link>
                   )}
                 </div>
 
-                {!appliedCoupon ? (
-                  <form
-                    onSubmit={handleApplyCoupon}
-                    className="flex items-center gap-2"
-                  >
-                    <div className="relative flex-1">
-                      <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
-                      <input
-                        type="text"
-                        placeholder="কুপন কোড লিখুন..."
-                        value={couponInput}
-                        onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                        className="w-full rounded-xl border border-border/80 bg-background pl-8 pr-3 py-2 text-xs uppercase tracking-wider text-foreground placeholder:normal-case placeholder:tracking-normal focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/20 font-mono"
-                      />
-                    </div>
-                    <button
-                      type="submit"
-                      disabled={isValidatingCoupon || !couponInput.trim()}
-                      className="shrink-0 rounded-xl bg-secondary/15 px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-secondary/25 transition disabled:opacity-50 cursor-pointer flex items-center gap-1"
-                    >
-                      {isValidatingCoupon ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <span>প্রয়োগ করুন</span>
-                      )}
-                    </button>
-                  </form>
-                ) : (
-                  <div className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono font-bold text-xs text-emerald-700 bg-emerald-500/20 px-2 py-0.5 rounded-md">
-                        {appliedCoupon.code}
-                      </span>
-                      <span className="text-xs text-emerald-700 font-medium">
-                        (-{formatPriceBDT(discountAmount)})
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={handleRemoveCoupon}
-                      className="text-muted-foreground hover:text-destructive p-1 rounded-md transition cursor-pointer"
-                      title="কুপন মুছে ফেলুন"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                )}
-              </div>
+                {/* Items List */}
+                <div className="max-h-72 overflow-y-auto space-y-3 pr-1">
+                  {activeItems.map((item) => {
+                    const rawImageSrc =
+                      item.product.mainImage ||
+                      (item.product.images && item.product.images[0]);
 
-              {/* Financial Calculation */}
-              <div className="space-y-2 border-t border-border/80 pt-3 text-xs sm:text-sm">
-                <div className="flex items-center justify-between text-muted-foreground">
-                  <span>সাবটোটাল (Subtotal):</span>
-                  <span className="font-semibold text-foreground">
-                    {formatPriceBDT(subtotal)}
-                  </span>
+                    const isPlaceholderDomain = Boolean(
+                      rawImageSrc &&
+                        (rawImageSrc.includes("example.com") ||
+                          rawImageSrc.includes("via.placeholder.com"))
+                    );
+                    const imageSrc = !isPlaceholderDomain ? rawImageSrc : null;
+
+                    return (
+                      <div
+                        key={item.product._id}
+                        className="flex gap-3 items-center rounded-xl bg-muted/20 p-2.5 border border-border/50"
+                      >
+                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-muted border border-border/60">
+                          {imageSrc ? (
+                            <Image
+                              src={imageSrc}
+                              alt={item.product.name}
+                              fill
+                              sizes="56px"
+                              className="object-cover"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center text-xs font-serif bg-primary/5 text-primary/70">
+                              শাড়ি
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="flex-1 min-w-0">
+                          <h4 className="text-xs font-semibold text-foreground truncate">
+                            {item.product.name}
+                          </h4>
+                          <div className="flex items-center gap-2 text-[11px] text-muted-foreground mt-0.5">
+                            <span>{getCategoryLabel(item.product.category)}</span>
+                            <span>•</span>
+                            <span>পরিমাণ: {toBengaliNumber(item.quantity)} টি</span>
+                          </div>
+                        </div>
+
+                        <div className="text-right shrink-0">
+                          <div className="text-xs font-bold text-foreground">
+                            {formatPriceBDT(getEffectivePrice(item.product) * item.quantity)}
+                          </div>
+                          {item.product.discountPrice &&
+                            item.product.discountPrice > 0 &&
+                            item.product.discountPrice < item.product.price && (
+                              <div className="text-[10px] text-muted-foreground line-through">
+                                {formatPriceBDT(item.product.price * item.quantity)}
+                              </div>
+                            )}
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
 
-                {discountAmount > 0 && (
-                  <div className="flex items-center justify-between text-emerald-600 font-medium">
-                    <span className="flex items-center gap-1">
-                      <Tag className="h-3.5 w-3.5" />
-                      <span>কুপন ছাড় (Coupon Discount):</span>
+                {/* Coupon Redemption Section */}
+                <div className="border-t border-border/80 pt-3.5 space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                      <TicketPercent className="h-4 w-4 text-secondary" />
+                      <span>কুপন কোড (Promo Code)</span>
                     </span>
-                    <span>-{formatPriceBDT(discountAmount)}</span>
+                    {appliedCoupon && (
+                      <span className="text-[11px] font-semibold text-emerald-600 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                        কুপন সক্রিয়
+                      </span>
+                    )}
                   </div>
-                )}
 
-                <div className="flex items-center justify-between text-muted-foreground">
-                  <span>
-                    ডেলিভারি চার্জ (
-                    {isLowDeliveryDistrict
-                      ? selectedDistrictObj.id === "sirajganj"
-                        ? "সিরাজগঞ্জ"
-                        : "ঢাকা"
-                      : "অন্যান্য জেলা"}
-                    ):
-                  </span>
-                  <span className="font-semibold text-foreground">
-                    {formatPriceBDT(deliveryCharge)}
-                  </span>
+                  {!appliedCoupon ? (
+                    <form
+                      onSubmit={handleApplyCoupon}
+                      className="flex items-center gap-2"
+                    >
+                      <div className="relative flex-1">
+                        <Tag className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-muted-foreground" />
+                        <input
+                          type="text"
+                          placeholder="কুপন কোড লিখুন..."
+                          value={couponInput}
+                          onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                          className="w-full rounded-xl border border-border/80 bg-background pl-8 pr-3 py-2 text-xs uppercase tracking-wider text-foreground placeholder:normal-case placeholder:tracking-normal focus:border-primary focus:outline-hidden focus:ring-2 focus:ring-primary/20 font-mono"
+                        />
+                      </div>
+                      <motion.button
+                        whileTap={{ scale: 0.95 }}
+                        type="submit"
+                        disabled={isValidatingCoupon || !couponInput.trim()}
+                        className="shrink-0 rounded-xl bg-secondary/15 px-3.5 py-2 text-xs font-semibold text-foreground hover:bg-secondary/25 transition disabled:opacity-50 cursor-pointer flex items-center gap-1"
+                      >
+                        {isValidatingCoupon ? (
+                          <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                        ) : (
+                          <span>প্রয়োগ করুন</span>
+                        )}
+                      </motion.button>
+                    </form>
+                  ) : (
+                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                      <div className="flex items-center gap-2">
+                        <span className="font-mono font-bold text-xs text-emerald-700 bg-emerald-500/20 px-2 py-0.5 rounded-md">
+                          {appliedCoupon.code}
+                        </span>
+                        <span className="text-xs text-emerald-700 font-medium">
+                          (-{formatPriceBDT(discountAmount)})
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={handleRemoveCoupon}
+                        className="text-muted-foreground hover:text-destructive p-1 rounded-md transition cursor-pointer"
+                        title="কুপন মুছে ফেলুন"
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  )}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-border/80 pt-3 text-base font-bold">
-                  <span className="text-foreground">সর্বমোট পরিশোধযোগ্য:</span>
-                  <span className="font-sans text-xl font-extrabold text-foreground">
-                    {formatPriceBDT(grandTotal)}
-                  </span>
+                {/* Financial Calculation */}
+                <div className="space-y-2 border-t border-border/80 pt-3 text-xs sm:text-sm">
+                  <div className="flex items-center justify-between text-muted-foreground">
+                    <span>সাবটোটাল (Subtotal):</span>
+                    <span className="font-semibold text-foreground">
+                      {formatPriceBDT(subtotal)}
+                    </span>
+                  </div>
+
+                  {discountAmount > 0 && (
+                    <div className="flex items-center justify-between text-emerald-600 font-medium">
+                      <span className="flex items-center gap-1">
+                        <Tag className="h-3.5 w-3.5" />
+                        <span>কুপন ছাড় (Coupon Discount):</span>
+                      </span>
+                      <span>-{formatPriceBDT(discountAmount)}</span>
+                    </div>
+                  )}
+
+                  <div className="flex items-center justify-between text-muted-foreground">
+                    <span>
+                      ডেলিভারি চার্জ (
+                      {isLowDeliveryDistrict
+                        ? selectedDistrictObj.id === "sirajganj"
+                          ? "সিরাজগঞ্জ"
+                          : "ঢাকা"
+                        : "অন্যান্য জেলা"}
+                      ):
+                    </span>
+                    <span className="font-semibold text-foreground">
+                      {formatPriceBDT(deliveryCharge)}
+                    </span>
+                  </div>
+
+                  <div className="flex items-center justify-between border-t border-border/80 pt-3 text-base font-bold">
+                    <span className="text-foreground">সর্বমোট পরিশোধযোগ্য:</span>
+                    <span className="font-sans text-xl font-extrabold text-foreground">
+                      {formatPriceBDT(grandTotal)}
+                    </span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Trust Assurances */}
-            <div className="grid grid-cols-2 gap-3">
-              <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-muted/20 p-3.5">
-                <Truck className="h-5 w-5 text-secondary shrink-0" />
-                <div className="text-left">
-                  <p className="text-xs font-semibold text-foreground">
-                    দ্রুত ডেলিভারি
-                  </p>
-                  <p className="text-[10px] text-muted-foreground">
-                    সারাদেশে হোম ডেলিভারি
-                  </p>
+              {/* Trust Assurances */}
+              <div className="grid grid-cols-2 gap-3">
+                <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-muted/20 p-3.5">
+                  <Truck className="h-5 w-5 text-secondary shrink-0" />
+                  <div className="text-left">
+                    <p className="text-xs font-semibold text-foreground">
+                      দ্রুত ডেলিভারি
+                    </p>
+                    <p className="text-[10px] text-muted-foreground">
+                      সারাদেশে হোম ডেলিভারি
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-muted/20 p-3.5">
+                  <ShieldCheck className="h-5 w-5 text-secondary shrink-0" />
+                  <div className="text-left">
+                    <p className="text-xs font-semibold text-foreground">
+                      ১০০% অরিজিনাল
+                    </p>
+                    <p className="text-[10px] text-muted-foreground">
+                      যাচাই করে মূল্য পরিশোধ
+                    </p>
+                  </div>
                 </div>
               </div>
-
-              <div className="flex items-center gap-3 rounded-2xl border border-border/60 bg-muted/20 p-3.5">
-                <ShieldCheck className="h-5 w-5 text-secondary shrink-0" />
-                <div className="text-left">
-                  <p className="text-xs font-semibold text-foreground">
-                    ১০০% অরিজিনাল
-                  </p>
-                  <p className="text-[10px] text-muted-foreground">
-                    যাচাই করে মূল্য পরিশোধ
-                  </p>
-                </div>
-              </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </div>
