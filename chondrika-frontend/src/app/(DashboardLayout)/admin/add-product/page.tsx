@@ -22,17 +22,23 @@ import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import { ImageUploadDropzone } from "@/components/ui/ImageUploadDropzone";
 
-const comboSuggestions = [
-  "ম্যাচিং ব্লাউজ পিস",
-  "ভেলভেট চুড়ি",
-  "গলার মালা",
-  "কানের দুল",
-  "টিপ",
-  "খোঁপার কাঁটা",
-  "হাতের আংটি",
+export const comboSuggestions = [
+  "হাফ সিল্ক শাড়ি",
+  "কাতান শাড়ি",
+  "ম্যাচিং ব্লাউজ পিস (শাড়ির সাথে লাগানো)",
+  "ইন্ডিয়ান ভেলভেট চুড়ি (২ মুঠা)",
+  "বেলি গাজরা",
   "গোলাপ গাজরা",
+  "কান টানা সহ গলা ও কানের সেট (ছবিতে দেওয়া)",
+  "গলা ও কানের সেট (ছবিতে দেওয়া)",
   "মেহেদী",
+  "টিপ",
+ 
+ 
 ];
+
+
+
 
 export default function AddProductPage() {
   const router = useRouter();

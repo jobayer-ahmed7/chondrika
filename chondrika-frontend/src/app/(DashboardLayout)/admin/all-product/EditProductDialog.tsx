@@ -26,18 +26,9 @@ import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import { useSession } from "next-auth/react";
 import { ImageUploadDropzone } from "@/components/ui/ImageUploadDropzone";
+import { comboSuggestions } from "../add-product/page";
 
-const comboSuggestions = [
-  "ম্যাচিং ব্লাউজ পিস",
-  "ভেলভেট চুড়ি",
-  "গলার মালা",
-  "কানের দুল",
-  "টিপ",
-  "খোঁপার কাঁটা",
-  "হাতের আংটি",
-  "গোলাপ গাজরা",
-  "মেহেদী",
-];
+
 
 interface EditProductDialogProps {
   product: IProduct | null;
