@@ -110,7 +110,7 @@ export default function CategoryCarousel({
           api.scrollTo(0);
         }
       }
-    }, 2500);
+    }, 3500);
 
     return () => {
       clearTimeout(initialTimeout);
@@ -137,12 +137,14 @@ export default function CategoryCarousel({
       <div className="flex items-center justify-between gap-3 border-b border-border/60 pb-3 sm:pb-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-secondary">
-              <Sparkles className="h-3 w-3" />
-              {subtitle || "কালেকশন"}
-            </span>
+            {subtitle && (
+              <span className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-secondary">
+                <Sparkles className="h-3 w-3" />
+                {subtitle}
+              </span>
+            )}
 
-            {/* Mobile swipe helper badge */}
+
             <AnimatePresence>
               {!userTouched && (
                 <motion.span

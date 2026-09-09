@@ -158,8 +158,9 @@ export default function ContactSection() {
   };
 
   return (
-    <section className="py-12 sm:py-16">
+    <section id="contact" className="py-12 sm:py-16 scroll-mt-16 sm:scroll-mt-20">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+
         {/* Section Eyebrow and Heading with Reveal */}
         <Reveal>
           <div className="mb-8 sm:mb-12">

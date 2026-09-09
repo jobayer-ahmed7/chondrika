@@ -80,8 +80,9 @@ export default function HowToOrder() {
   const currentSteps = activeTab === "website" ? websiteSteps : inboxSteps;
 
   return (
-    <div className="bg-background border-t border-border/60">
+    <div id="how-to-order" className="bg-background border-t border-border/60 scroll-mt-16 sm:scroll-mt-20">
       <section className="px-4 sm:px-8 py-12 md:py-16 container mx-auto">
+
         <Reveal>
           <SectionLabel text="সহজ অর্ডার নির্দেশিকা" />
 
