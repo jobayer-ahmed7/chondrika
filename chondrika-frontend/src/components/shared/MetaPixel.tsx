@@ -10,6 +10,11 @@ function MetaPixelPageView() {
   const isFirstMount = useRef(true);
 
   useEffect(() => {
+    // Exclude /admin and any sub-routes from tracking
+    if (pathname?.startsWith("/admin")) {
+      return;
+    }
+
     if (isFirstMount.current) {
       isFirstMount.current = false;
       return;
@@ -48,7 +53,9 @@ export default function MetaPixel() {
               s.parentNode.insertBefore(t,s)}(window, document,'script',
               'https://connect.facebook.net/en_US/fbevents.js');
               fbq('init', '${pixelId}');
-              fbq('track', 'PageView');
+              if (!window.location.pathname.startsWith('/admin')) {
+                fbq('track', 'PageView');
+              }
             }
           `,
         }}

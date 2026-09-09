@@ -22,6 +22,7 @@ export function fbqTrack(
   options?: { eventID?: string }
 ) {
   if (typeof window === "undefined" || !window.fbq) return;
+  if (window.location.pathname.startsWith("/admin")) return;
 
   if (options?.eventID) {
     window.fbq("track", eventName, params, options);
