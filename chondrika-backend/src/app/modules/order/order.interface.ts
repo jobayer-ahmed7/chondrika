@@ -33,6 +33,8 @@ export interface IOrder {
   deliveryStatus: (typeof DeliveryStatus)[number];
   fbp?: string;
   fbc?: string;
+  eventSourceUrl?: string;
   createdAt?: Date;
+
   updatedAt?: Date;
 }

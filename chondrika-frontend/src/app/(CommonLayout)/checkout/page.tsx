@@ -324,7 +324,9 @@ function CheckoutContent() {
         website: websiteHoneypot, // Honeypot field sent to backend
         fbp: getFbpCookie(),
         fbc: getFbcCookie(),
+        eventSourceUrl: typeof window !== "undefined" ? window.location.href : undefined,
       };
+
 
       const response = await createGuestOrder(orderPayload, session?.accessToken);
 

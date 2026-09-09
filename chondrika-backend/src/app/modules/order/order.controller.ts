@@ -85,7 +85,12 @@ const createOrder = async (req: Request, res: Response): Promise<void> => {
       req.ip;
     const clientUserAgent = req.headers['user-agent'];
     const userEmail = req.user?.email || undefined;
-    const eventSourceUrl = (req.headers.referer as string) || (req.headers.origin as string) || undefined;
+    const eventSourceUrl =
+      orderData.eventSourceUrl ||
+      (req.headers.referer as string) ||
+      (req.headers.origin as string) ||
+      undefined;
+
 
     CapiService.sendMetaPurchaseEvent(newOrder, {
       clientIp,

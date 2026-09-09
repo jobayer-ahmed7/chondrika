@@ -174,16 +174,25 @@ export const CapiService = {
         eventRequest.setTestEventCode(testCode);
       }
 
-      // console.log(
-      //   `[Meta CAPI] 🚀 Dispatching Purchase event for order ${orderIdentifier} (TestCode: ${testCode || 'None'})...`,
-      // );
+      if (config.nodeEnv !== 'production' || testCode) {
+        console.log(
+          `[Meta CAPI] 🚀 Dispatching Purchase event for order ${orderIdentifier} (TestCode: ${testCode || 'None'})...`,
+        );
+      }
 
-      // const response = await eventRequest.execute();
-      // const eventsReceived = response.events_received ?? (response as unknown as { _events_received?: number })._events_received ?? 1;
+      const response = await eventRequest.execute();
+      const eventsReceived =
+        response.events_received ??
+        (response as unknown as { _events_received?: number })._events_received ??
+        1;
 
-      // console.log(
-      //   `[Meta CAPI] ✅ Purchase event sent successfully for ${orderIdentifier}. Events received by Meta: ${eventsReceived}`,
-      // );
+      if (config.nodeEnv !== 'production' || testCode) {
+        console.log(
+          `[Meta CAPI] ✅ Purchase event sent successfully for ${orderIdentifier}. Events received by Meta: ${eventsReceived}`,
+        );
+      }
+
+
     } catch (error) {
       console.error('[Meta CAPI] ❌ Error dispatching Purchase event to Meta:', error);
     }

@@ -27,7 +27,9 @@ export interface ICreateOrderPayload {
   website?: string; // Honeypot field
   fbp?: string; // Meta Facebook Browser Cookie
   fbc?: string; // Meta Facebook Click ID
+  eventSourceUrl?: string; // Meta Event Source URL
 }
+
 
 export interface IOrderItemDetail {
   product: string | { _id: string; name: string; mainImage?: string; price?: number };
