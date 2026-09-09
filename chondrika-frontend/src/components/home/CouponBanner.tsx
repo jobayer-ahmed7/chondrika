@@ -2,7 +2,8 @@
 
 import { motion } from "motion/react";
 
-import { Sparkles, MessageCircle, Ticket, ArrowDown, Gift, Percent } from "lucide-react";
+import { Sparkles, MessageCircle, ArrowDown, Gift } from "lucide-react";
+
 import Reveal from "@/components/motion/Reveal";
 
 export default function CouponBanner() {
