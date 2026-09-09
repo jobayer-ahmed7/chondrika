@@ -17,7 +17,7 @@ import { WHATSAPP_Link } from "@/constants/links";
 import { WhatsappIcon } from "@/assets/icons";
 import { formatPriceBDT, toBengaliNumber } from "@/lib/utils";
 import { fetchOrderById } from "@/services/order.service";
-import { trackPurchase } from "@/lib/pixel";
+import { trackPurchase, trackContact } from "@/lib/pixel";
 import { IOrderData } from "@/types/order";
 import { EASING_BEZIER } from "@/components/motion/variants";
 import Reveal from "@/components/motion/Reveal";
@@ -363,6 +363,7 @@ function ThankYouContent() {
               href={WHATSAPP_Link}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackContact("whatsapp")}
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-600/30 bg-emerald-600/10 px-8 py-3.5 text-sm font-semibold text-emerald-700 transition hover:bg-emerald-600/20 active:scale-97"
             >
               <WhatsappIcon size={20} />

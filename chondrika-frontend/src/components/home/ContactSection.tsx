@@ -17,6 +17,7 @@ import {
   INSTAGRAM_Link,
   WHATSAPP_Link,
 } from "@/constants/links";
+import { trackContact } from "@/lib/pixel";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 
@@ -202,6 +203,11 @@ export default function ContactSection() {
                 target={channel.isExternal ? "_blank" : undefined}
                 rel={channel.isExternal ? "noopener noreferrer" : undefined}
                 whileTap={{ scale: 0.98 }}
+                onClick={() => {
+                  if (channel.id === "whatsapp" || channel.id === "messenger") {
+                    trackContact(channel.id);
+                  }
+                }}
                 className="group relative flex flex-col justify-between rounded-2xl border border-border/80 bg-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-secondary/60 hover:shadow-lg hover:shadow-primary/5 h-full"
               >
                 {/* Top Row: Icon + Badge */}

@@ -9,9 +9,7 @@ import {
   Hind_Siliguri,
 } from "next/font/google";
 import "./globals.css";
-import { GoogleTagManager } from "@next/third-parties/google";
 import AuthProvider from "@/providers/AuthProvider";
-import MetaPixel from "@/components/shared/MetaPixel";
 import NextTopLoader from "nextjs-toploader";
 
 const fontSans = Inter({
@@ -62,14 +60,11 @@ export default function RootLayout({
           height={3}
           crawl={true}
           showSpinner={false}
-          easing="ease"
+          easing="ease" 
           speed={250}
           shadow="0 0 10px #800020,0 0 5px #D4AF37"
         /> 
-        {process.env.NEXT_PUBLIC_GTM_ID && (
-          <GoogleTagManager gtmId={process.env.NEXT_PUBLIC_GTM_ID} />
-        )}
-        <MetaPixel />
+        
         <AuthProvider>
           {children}
         </AuthProvider>

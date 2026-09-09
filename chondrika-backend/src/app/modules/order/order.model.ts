@@ -32,6 +32,7 @@ const OrderSchema = new Schema<IOrder>({
   deliveryStatus: { type: String, enum: DeliveryStatus, default: 'pending' },
   fbp: { type: String },
   fbc: { type: String },
+  eventSourceUrl: { type: String },
   createdAt: { type: Date, default: Date.now },
   updatedAt: { type: Date, default: Date.now },
 });

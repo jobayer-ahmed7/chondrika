@@ -49,6 +49,37 @@ export interface ICapiContext {
   eventSourceUrl?: string | undefined;
 }
 
+export interface ICapiEventPayload {
+  event_name: string;
+  event_id: string;
+  event_time: number;
+  event_source_url: string;
+  action_source: string;
+  user_data?: {
+    em?: string;
+    ph?: string;
+    fn?: string;
+    ln?: string;
+    ct?: string;
+    country?: string;
+    external_id?: string;
+    fbp?: string;
+    fbc?: string;
+    client_ip_address?: string;
+    client_user_agent?: string;
+  };
+  custom_data?: {
+    value?: number;
+    currency?: string;
+    content_ids?: string[];
+    content_type?: string;
+    contents?: Array<{ id: string; quantity: number; item_price: number; title?: string; category?: string }>;
+    content_name?: string;
+    content_category?: string;
+    num_items?: number;
+  };
+}
+
 export const CapiService = {
   /**
    * Dispatches a server-side Purchase event to Meta Conversions API (CAPI)
@@ -195,6 +226,104 @@ export const CapiService = {
 
     } catch (error) {
       console.error('[Meta CAPI] ❌ Error dispatching Purchase event to Meta:', error);
+    }
+  },
+
+  /**
+   * Dispatches a generic server-side event to Meta Conversions API (CAPI)
+   */
+  async sendGenericEvent(payload: ICapiEventPayload): Promise<void> {
+    const pixelId = config.meta_pixel_id;
+    const accessToken = config.meta_capi_access_token;
+
+    if (!pixelId || !accessToken) {
+      console.warn(
+        '[Meta CAPI] ⚠️ META_PIXEL_ID or META_CAPI_ACCESS_TOKEN is missing in environment variables. Server-side generic event skipped.',
+      );
+      return;
+    }
+
+    try {
+      FacebookAdsApi.init(accessToken);
+
+      const userData = new UserData();
+      if (payload.user_data) {
+        if (payload.user_data.em) userData.setEmail(payload.user_data.em);
+        if (payload.user_data.ph) userData.setPhone(payload.user_data.ph);
+        if (payload.user_data.fn) userData.setFirstName(payload.user_data.fn);
+        if (payload.user_data.ln) userData.setLastName(payload.user_data.ln);
+        if (payload.user_data.ct) userData.setCity(payload.user_data.ct);
+        if (payload.user_data.country) userData.setCountry(payload.user_data.country);
+        if (payload.user_data.external_id) userData.setExternalId(payload.user_data.external_id);
+        
+        if (payload.user_data.fbp) userData.setFbp(payload.user_data.fbp);
+        if (payload.user_data.fbc) userData.setFbc(payload.user_data.fbc);
+        if (payload.user_data.client_ip_address) userData.setClientIpAddress(payload.user_data.client_ip_address);
+        if (payload.user_data.client_user_agent) userData.setClientUserAgent(payload.user_data.client_user_agent);
+      }
+
+      const customData = new CustomData();
+      if (payload.custom_data) {
+        if (payload.custom_data.value !== undefined) customData.setValue(payload.custom_data.value);
+        if (payload.custom_data.currency) customData.setCurrency(payload.custom_data.currency);
+        if (payload.custom_data.content_ids) customData.setContentIds(payload.custom_data.content_ids);
+        if (payload.custom_data.content_type) customData.setContentType(payload.custom_data.content_type);
+        if (payload.custom_data.content_name) customData.setContentName(payload.custom_data.content_name);
+        if (payload.custom_data.content_category) customData.setContentCategory(payload.custom_data.content_category);
+        if (payload.custom_data.num_items !== undefined) customData.setNumItems(payload.custom_data.num_items);
+
+        if (payload.custom_data.contents) {
+          const contents = payload.custom_data.contents.map((item) => {
+            const contentItem = new Content();
+            contentItem.setId(item.id);
+            contentItem.setQuantity(item.quantity);
+            contentItem.setItemPrice(item.item_price);
+            if (item.title) contentItem.setTitle(item.title);
+            if (item.category) contentItem.setCategory(item.category);
+            return contentItem;
+          });
+          customData.setContents(contents);
+        }
+      }
+
+      const serverEvent = new ServerEvent();
+      serverEvent.setEventName(payload.event_name);
+      serverEvent.setEventTime(payload.event_time);
+      serverEvent.setEventId(payload.event_id);
+      serverEvent.setActionSource(payload.action_source);
+      if (payload.event_source_url) {
+        serverEvent.setEventSourceUrl(payload.event_source_url);
+      }
+      serverEvent.setUserData(userData);
+      serverEvent.setCustomData(customData);
+
+      const eventRequest = new EventRequest(accessToken, pixelId);
+      eventRequest.setEvents([serverEvent]);
+
+      const testCode = config.meta_test_event_code ? config.meta_test_event_code.trim() : undefined;
+      if (testCode) {
+        eventRequest.setTestEventCode(testCode);
+      }
+
+      if (config.nodeEnv !== 'production' || testCode) {
+        console.log(
+          `[Meta CAPI] 🚀 Dispatching ${payload.event_name} event ${payload.event_id} (TestCode: ${testCode || 'None'})...`,
+        );
+      }
+
+      const response = await eventRequest.execute();
+      const eventsReceived =
+        response.events_received ??
+        (response as unknown as { _events_received?: number })._events_received ??
+        1;
+
+      if (config.nodeEnv !== 'production' || testCode) {
+        console.log(
+          `[Meta CAPI] ✅ ${payload.event_name} event sent successfully for ${payload.event_id}. Events received by Meta: ${eventsReceived}`,
+        );
+      }
+    } catch (error) {
+      console.error(`[Meta CAPI] ❌ Error dispatching ${payload.event_name} event to Meta:`, error);
     }
   },
 };

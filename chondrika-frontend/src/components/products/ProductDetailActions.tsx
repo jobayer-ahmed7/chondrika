@@ -9,7 +9,7 @@ import { formatPriceBDT, toBengaliNumber } from "@/lib/utils";
 import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { WHATSAPP_Link } from "@/constants/links";
 import { WhatsappIcon } from "@/assets/icons";
-import { trackAddToCart, trackInitiateCheckout } from "@/lib/pixel";
+import { trackAddToCart, trackInitiateCheckout, trackContact } from "@/lib/pixel";
 import showAlert from "@/lib/sweetalert";
 
 interface ProductDetailActionsProps {
@@ -144,6 +144,7 @@ export default function ProductDetailActions({
             target="_blank"
             rel="noopener noreferrer"
             whileTap={{ scale: 0.97 }}
+            onClick={() => trackContact("whatsapp")}
             className="flex items-center justify-center gap-2.5 rounded-xl bg-emerald-600 px-4 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700"
           >
             <WhatsappIcon size={20}/>
