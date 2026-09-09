@@ -178,8 +178,8 @@ export const CapiService = {
       //   `[Meta CAPI] 🚀 Dispatching Purchase event for order ${orderIdentifier} (TestCode: ${testCode || 'None'})...`,
       // );
 
-      const response = await eventRequest.execute();
-      const eventsReceived = response.events_received ?? (response as unknown as { _events_received?: number })._events_received ?? 1;
+      // const response = await eventRequest.execute();
+      // const eventsReceived = response.events_received ?? (response as unknown as { _events_received?: number })._events_received ?? 1;
 
       // console.log(
       //   `[Meta CAPI] ✅ Purchase event sent successfully for ${orderIdentifier}. Events received by Meta: ${eventsReceived}`,

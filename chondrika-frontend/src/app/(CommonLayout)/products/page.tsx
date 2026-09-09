@@ -20,9 +20,16 @@ export const metadata: Metadata = {
 };
 
 export const revalidate = 60; // ISR revalidation every 60 seconds
+export const dynamic = "force-dynamic";
 
-export default async function AllProductsPage() {
+interface PageProps {
+  searchParams: Promise<{ category?: string }>;
+}
+
+export default async function AllProductsPage({ searchParams }: PageProps) {
+  const { category } = await searchParams;
   const products = await fetchAllProducts();
+
 
   return (
     <main className="min-h-screen bg-background pb-16">
@@ -67,8 +74,9 @@ export default async function AllProductsPage() {
 
       {/* Catalog & Filter Section */}
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        <ProductsCatalog initialProducts={products} />
+        <ProductsCatalog initialProducts={products} initialCategory={category} />
       </section>
     </main>
+
   );
 }

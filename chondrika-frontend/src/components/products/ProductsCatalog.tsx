@@ -12,17 +12,20 @@ import Reveal from "@/components/motion/Reveal";
 
 interface ProductsCatalogProps {
   initialProducts: IProduct[];
+  initialCategory?: string;
 }
 
 export default function ProductsCatalog({
   initialProducts,
+  initialCategory,
 }: ProductsCatalogProps) {
   const [filters, setFilters] = useState<FilterState>({
     search: "",
-    category: "all",
+    category: initialCategory || "all",
     inStockOnly: false,
     sortBy: "default",
   });
+
 
   const filteredProducts = useMemo(() => {
     return initialProducts

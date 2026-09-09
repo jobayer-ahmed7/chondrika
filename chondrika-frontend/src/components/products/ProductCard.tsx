@@ -136,10 +136,10 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         {/* Floating Overlay on Hover (Desktop) */}
         <div
-          className={`absolute inset-x-3 bottom-3 z-10 hidden sm:flex gap-2 transition-all duration-300 ${
+          className={`absolute inset-x-3 bottom-3 z-10 flex gap-2 transition-all duration-300 lg:translate-y-3 lg:opacity-0 lg:pointer-events-none ${
             isHovered
-              ? "translate-y-0 opacity-100"
-              : "translate-y-3 opacity-0 pointer-events-none"
+              ? "lg:translate-y-0 lg:opacity-100 lg:pointer-events-auto"
+              : ""
           }`}
         >
           <div className="w-full rounded-xl bg-card/95 py-2 text-center text-foreground border border-border/80 shadow-md backdrop-blur-md font-sans text-xs font-medium flex items-center justify-center gap-1.5">

@@ -103,23 +103,35 @@ export function trackInitiateCheckout(
  * IMPORTANT: Sends eventID matching orderId for Meta Pixel / CAPI Deduplication
  */
 export function trackPurchase(order: IOrderData) {
-  const contentIds = order.items.map((item) => {
+  if (!order || !order.orderId) return;
+
+  const contentIds = (order.items || []).map((item) => {
     return typeof item.product === "object" && item.product?._id
       ? item.product._id
       : String(item.product || "");
   });
 
-  const totalQuantity = order.items.reduce(
-    (sum, item) => sum + item.quantity,
+  const totalQuantity = (order.items || []).reduce(
+    (sum, item) => sum + (item.quantity || 1),
     0
   );
+
+  const rawValue =
+    typeof order.total === "number"
+      ? order.total
+      : Number(order.total) ||
+        (Number(order.subtotal) || 0) +
+          (Number(order.deliveryCharge) || 0) -
+          (Number(order.discountAmount) || 0);
+
+  const finalValue = Math.max(0, isNaN(rawValue) ? 0 : rawValue);
 
   fbqTrack(
     "Purchase",
     {
       content_ids: contentIds,
       content_type: "product",
-      value: order.total,
+      value: finalValue,
       currency: "BDT",
       num_items: totalQuantity,
     },
