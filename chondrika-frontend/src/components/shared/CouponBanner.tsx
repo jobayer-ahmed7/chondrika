@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Link from "next/link";
 
 import { Sparkles, MessageCircle, ArrowDown, Gift } from "lucide-react";
 
@@ -8,9 +9,9 @@ import Reveal from "@/components/motion/Reveal";
 
 export default function CouponBanner() {
   const scrollToContact = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
     const element = document.getElementById("contact");
     if (element) {
+      e.preventDefault();
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
@@ -49,15 +50,15 @@ export default function CouponBanner() {
 
                 {/* CTA Action */}
                 <div className="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
-                  <a
-                    href="#contact"
+                  <Link
+                    href="/#contact"
                     onClick={scrollToContact}
                     className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-xl bg-secondary hover:bg-secondary/90 text-primary font-sans text-xs sm:text-sm font-bold py-3.5 px-6 shadow-lg transition-all duration-300 hover:scale-103 active:scale-97 cursor-pointer"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>কুপন পেতে মেসেজ দিন</span>
                     <ArrowDown className="h-4 w-4" />
-                  </a>
+                  </Link>
 
                   <span className="text-[11px] text-primary-foreground/60 hidden sm:inline-block">
                     *যেকোনো শাড়ি কম্বো অর্ডারে প্রযোজ্য
@@ -71,8 +72,8 @@ export default function CouponBanner() {
                 transition={{ duration: 0.3 }}
                 className="w-full sm:w-auto shrink-0 max-w-sm"
               >
-                <a
-                  href="#contact"
+                <Link
+                  href="/#contact"
                   onClick={scrollToContact}
                   className="group relative block rounded-2xl border-2 border-dashed border-secondary/60 bg-black/25 p-5 sm:p-6 backdrop-blur-md transition-all duration-300 hover:border-secondary hover:bg-black/35 cursor-pointer shadow-lg"
                 >
@@ -111,7 +112,7 @@ export default function CouponBanner() {
                       কোড পাওয়ার জন্য মেসেজ করুন 👉
                     </span>
                   </div>
-                </a>
+                </Link>
               </motion.div>
             </div>
           </div>

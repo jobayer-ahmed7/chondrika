@@ -12,6 +12,7 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Sparkles } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
+import CouponBanner from "@/components/shared/CouponBanner";
 
 export const metadata: Metadata = {
   title: "সকল কম্বো কালেকশন | Chondrika",
@@ -76,6 +77,7 @@ export default async function AllProductsPage({ searchParams }: PageProps) {
       <section className="container mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         <ProductsCatalog initialProducts={products} initialCategory={category} />
       </section>
+      <CouponBanner/>
     </main>
 
   );

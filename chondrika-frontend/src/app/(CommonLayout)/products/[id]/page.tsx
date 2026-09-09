@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
+import CouponBanner from "@/components/shared/CouponBanner";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -298,6 +299,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </div>
         )}
       </div>
+      <CouponBanner/>
     </main>
   );
 }
