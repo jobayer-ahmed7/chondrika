@@ -9,7 +9,6 @@ import {
   Hind_Siliguri,
 } from "next/font/google";
 import "./globals.css";
-import { Toaster } from "@/components/ui/sonner";
 import { GoogleTagManager } from "@next/third-parties/google";
 import AuthProvider from "@/providers/AuthProvider";
 import MetaPixel from "@/components/shared/MetaPixel";
@@ -74,7 +73,6 @@ export default function RootLayout({
         <AuthProvider>
           {children}
         </AuthProvider>
-        <Toaster position="top-right"/>
       </body>
     </html>
   );

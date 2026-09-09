@@ -41,8 +41,9 @@ import {
   Tag,
   X,
 } from "lucide-react";
-import { toast } from "sonner";
+import showAlert from "@/lib/sweetalert";
 import { useSession } from "next-auth/react";
+
 import Loader from "@/components/shared/Loader";
 import { motion } from "motion/react";
 import Reveal from "@/components/motion/Reveal";
@@ -105,7 +106,7 @@ function CheckoutContent() {
               quantity: Math.max(1, Number(directQuantityParam) || 1),
             });
           } else {
-            toast.error("পণ্যটি খুঁজে পাওয়া যায়নি");
+            showAlert.error("পণ্য খুঁজে পাওয়া যায়নি", "পণ্যটি বর্তমানে উপলব্ধ নেই।");
           }
           setIsLoadingProduct(false);
         }
@@ -193,7 +194,7 @@ function CheckoutContent() {
   const handleApplyCoupon = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     if (!couponInput.trim()) {
-      toast.error("অনুগ্রহ করে একটি কুপন কোড লিখুন");
+      showAlert.warning("কুপন কোড আবশ্যক", "অনুগ্রহ করে একটি কুপন কোড লিখুন");
       return;
     }
 
@@ -202,7 +203,7 @@ function CheckoutContent() {
     try {
       const res = await validateCoupon(couponInput.trim().toUpperCase(), subtotal);
       if (!res.success || !res.data) {
-        toast.error(res.message || "অবৈধ কুপন কোড");
+        showAlert.error("অবৈধ কুপন", res.message || "কুপন কোডটি সঠিক নয় বা এর মেয়াদ শেষ হয়ে গেছে।");
         return;
       }
 
@@ -212,13 +213,14 @@ function CheckoutContent() {
         discountType: res.data.discountType,
       });
 
-      toast.success(
+      showAlert.success(
+        "কুপন যোগ হয়েছে!",
         `কুপন "${res.data.code}" সফলভাবে প্রয়োগ করা হয়েছে! ${formatPriceBDT(
           res.data.discountAmount
         )} ছাড় পেয়েছেন।`
       );
     } catch {
-      toast.error("কুপন যাচাই করতে সমস্যা হয়েছে");
+      showAlert.error("কুপন যাচাই ত্রুটি", "কুপন যাচাই করতে সমস্যা হয়েছে, আবার চেষ্টা করুন।");
     } finally {
       setIsValidatingCoupon(false);
     }
@@ -227,8 +229,9 @@ function CheckoutContent() {
   const handleRemoveCoupon = () => {
     setAppliedCoupon(null);
     setCouponInput("");
-    toast.info("কুপনটি মুছে ফেলা হয়েছে");
+    showAlert.toast.info("কুপনটি মুছে ফেলা হয়েছে");
   };
+
 
   // Track InitiateCheckout event on checkout page load
   useEffect(() => {
@@ -282,12 +285,12 @@ function CheckoutContent() {
     setErrorMessage(null);
 
     if (activeItems.length === 0) {
-      toast.error("অর্ডারের জন্য কোনো পণ্য পাওয়া যায়নি।");
+      showAlert.warning("কার্ট খালি", "অর্ডারের জন্য কোনো পণ্য পাওয়া যায়নি।");
       return;
     }
 
     if (!validateForm()) {
-      toast.error("অনুগ্রহ করে ফর্মের প্রয়োজনীয় তথ্যগুলো সঠিকভাবে পূরণ করুন");
+      showAlert.warning("তথ্য অসম্পূর্ণ", "অনুগ্রহ করে ডেলিভারি ফর্মের প্রয়োজনীয় লাল চিহ্নিত তথ্যগুলো সঠিকভাবে পূরণ করুন।");
       return;
     }
 
@@ -335,7 +338,7 @@ function CheckoutContent() {
           response.message ||
             "অর্ডার প্রক্রিয়া সম্পন্ন করা সম্ভব হয়নি। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।"
         );
-        toast.error(response.message || "অর্ডার সম্পন্ন হতে ত্রুটি দেখা দিয়েছে");
+        showAlert.error("অর্ডার ত্রুটি", response.message || "অর্ডার সম্পন্ন হতে ত্রুটি দেখা দিয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।");
         setIsSubmitting(false);
         return;
       }
@@ -362,7 +365,7 @@ function CheckoutContent() {
         clearCart();
       }
 
-      toast.success("আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে!");
+      showAlert.toast.success("আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে!");
 
       // Redirect to Thank You page with order ID
       router.push(`/checkout/thank-you?orderId=${response.data.orderId}`);
@@ -371,10 +374,11 @@ function CheckoutContent() {
       setErrorMessage(
         "নেটওয়ার্ক বা সার্ভারে সমস্যা দেখা দিয়েছে। আপনার ইন্টারনেট চেক করুন এবং পুনরায় চেষ্টা করুন।"
       );
-      toast.error("সার্ভার ত্রুটি");
+      showAlert.error("সার্ভার সমস্যা", "নেটওয়ার্ক বা সার্ভারে সমস্যা দেখা দিয়েছে। অনুগ্রহ করে আপনার ইন্টারনেট কানেকশন চেক করে আবার চেষ্টা করুন।");
       setIsSubmitting(false);
     }
   };
+
 
   if (!isHydrated || isLoadingProduct) {
     return (

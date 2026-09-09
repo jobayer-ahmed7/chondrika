@@ -1,7 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 import { IProduct, CartItem } from "@/types/product";
-import { toast } from "sonner";
 
 interface CartState {
   items: CartItem[];
@@ -48,23 +47,13 @@ export const useCartStore = create<CartState>()(
         }
 
         set({ items: updatedItems });
-        toast.success(`"${product.name}" কার্টে যোগ করা হয়েছে`, {
-          description: "আপনার শপিং কার্ট আপডেট হয়েছে।",
-        });
       },
 
       removeItem: (productId: string) => {
-        const itemToRemove = get().items.find(
-          (item) => item.product._id === productId
-        );
         const updatedItems = get().items.filter(
           (item) => item.product._id !== productId
         );
         set({ items: updatedItems });
-
-        if (itemToRemove) {
-          toast.info(`"${itemToRemove.product.name}" কার্ট থেকে সরানো হয়েছে`);
-        }
       },
 
       updateQuantity: (productId: string, quantity: number) => {
@@ -87,7 +76,6 @@ export const useCartStore = create<CartState>()(
 
       clearCart: () => {
         set({ items: [] });
-        toast.info("কার্ট খালি করা হয়েছে");
       },
 
       openCart: () => set({ isOpen: true }),

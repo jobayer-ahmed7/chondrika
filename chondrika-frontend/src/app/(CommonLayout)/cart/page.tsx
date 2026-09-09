@@ -30,6 +30,8 @@ import { WHATSAPP_Link } from "@/constants/links";
 import { WhatsappIcon } from "@/assets/icons";
 import { EASING_BEZIER } from "@/components/motion/variants";
 import Reveal from "@/components/motion/Reveal";
+import showAlert from "@/lib/sweetalert";
+
 
 export default function CartPage() {
   const isHydrated = useSyncExternalStore(
@@ -44,6 +46,20 @@ export default function CartPage() {
     removeItem,
     clearCart,
   } = useCartStore();
+
+  const handleClearCart = async () => {
+    const confirmed = await showAlert.confirm(
+      "কার্ট খালি করতে চান?",
+      "আপনার কার্ট থেকে সমস্ত শাড়ি কম্বো মুছে ফেলা হবে।",
+      "হ্যাঁ, খালি করুন",
+      "না"
+    );
+    if (confirmed) {
+      clearCart();
+      showAlert.toast.info("কার্ট খালি করা হয়েছে");
+    }
+  };
+
 
   const totalItems = isHydrated
     ? items.reduce((sum, item) => sum + item.quantity, 0)
@@ -127,12 +143,13 @@ export default function CartPage() {
             {items.length > 0 && (
               <button
                 type="button"
-                onClick={clearCart}
+                onClick={handleClearCart}
                 className="text-xs flex items-center gap-1 text-muted-foreground hover:text-destructive transition underline self-start sm:self-auto cursor-pointer active:scale-95"
               >
                 <Trash2 size={10}/>সব পণ্য মুছে ফেলুন
               </button>
             )}
+
           </div>
         </Reveal>
 
@@ -194,7 +211,10 @@ export default function CartPage() {
                             <motion.button
                               whileTap={{ scale: 0.85 }}
                               type="button"
-                              onClick={() => removeItem(item.product._id)}
+                              onClick={() => {
+                                removeItem(item.product._id);
+                                showAlert.toast.info(`"${item.product.name}" কার্ট থেকে সরানো হয়েছে`);
+                              }}
                               className="text-muted-foreground hover:text-destructive p-1.5 transition-colors cursor-pointer"
                               title="মুছে ফেলুন"
                             >

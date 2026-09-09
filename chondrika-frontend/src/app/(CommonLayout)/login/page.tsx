@@ -4,7 +4,7 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import showAlert from "@/lib/sweetalert";
 import { motion } from "motion/react";
 import { Eye, EyeOff, Loader2 } from "lucide-react";
 import {
@@ -59,20 +59,21 @@ function LoginForm() {
 
       if (res?.error) {
         setLoginError(res.error);
-        toast.error(res.error);
+        showAlert.error("লগইন ব্যর্থ হয়েছে", res.error);
         setIsLoading(false);
         return;
       }
 
-      toast.success("লগইন সফল হয়েছে!");
+      showAlert.toast.success("লগইন সফল হয়েছে!");
       router.push(callbackUrl);
       router.refresh();
     } catch {
       setLoginError("লগইন প্রক্রিয়ায় সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
-      toast.error("লগইন ব্যর্থ হয়েছে");
+      showAlert.error("লগইন ব্যর্থ হয়েছে", "সার্ভারের সাথে সংযোগ স্থাপন করা সম্ভব হয়নি। আবার চেষ্টা করুন।");
       setIsLoading(false);
     }
   };
+
 
   const handleGoogleLogin = () => {
     signIn("google", { callbackUrl });

@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { toast } from "sonner";
+import showAlert from "@/lib/sweetalert";
 import { Eye, EyeOff, Loader2, Info } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
@@ -114,7 +114,7 @@ export default function RegisterPage() {
       });
 
       if (!response.success) {
-        toast.error(response.message || "রেজিস্ট্রেশন করতে সমস্যা হয়েছে");
+        showAlert.error("রেজিস্ট্রেশন ত্রুটি", response.message || "রেজিস্ট্রেশন করতে সমস্যা হয়েছে");
         return;
       }
 
@@ -124,12 +124,13 @@ export default function RegisterPage() {
       setOtp("");
       setOtpError("");
       startResendTimer();
-      toast.success(response.message || "আপনার ইমেইলে OTP পাঠানো হয়েছে");
+      showAlert.success("OTP পাঠানো হয়েছে", response.message || "আপনার ইমেইলে ৬ সংখ্যার ভেরিফিকেশন OTP কোড পাঠানো হয়েছে।");
     } catch {
-      toast.error("সার্ভারে সমস্যা হয়েছে, আবার চেষ্টা করুন");
+      showAlert.error("সার্ভার ত্রুটি", "সার্ভারে সমস্যা হয়েছে, অনুগ্রহ করে আবার চেষ্টা করুন।");
     } finally {
       setIsSendingOtp(false);
     }
+
   };
 
   const handleBackToRegister = () => {
@@ -148,7 +149,7 @@ export default function RegisterPage() {
     }
 
     if (!pendingData.current?.email) {
-      toast.error("রেজিস্ট্রেশন তথ্য পাওয়া যায়নি");
+      showAlert.error("ত্রুটি", "রেজিস্ট্রেশন তথ্য পাওয়া যায়নি");
       return;
     }
 
@@ -162,11 +163,11 @@ export default function RegisterPage() {
 
       if (!response.success) {
         setOtpError(response.message || "ভুল OTP কোড বা মেয়াদ শেষ হয়ে গেছে");
-        toast.error(response.message || "ভেরিফিকেশন ব্যর্থ হয়েছে");
+        showAlert.error("ভেরিফিকেশন ব্যর্থ", response.message || "ভেরিফিকেশন ব্যর্থ হয়েছে");
         return;
       }
 
-      toast.success("অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!");
+      showAlert.toast.success("অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!");
       if (timerRef.current) clearInterval(timerRef.current);
 
       // Automatically sign in the user
@@ -184,7 +185,7 @@ export default function RegisterPage() {
       }
     } catch {
       setOtpError("ভেরিফিকেশন প্রক্রিয়ায় সমস্যা হয়েছে");
-      toast.error("সার্ভার সমস্যা");
+      showAlert.error("সার্ভার সমস্যা", "ভেরিফিকেশন সম্পন্ন করা সম্ভব হয়নি। আবার চেষ্টা করুন।");
     } finally {
       setIsVerifyingOtp(false);
     }
@@ -197,15 +198,16 @@ export default function RegisterPage() {
     try {
       const response = await resendOtp(pendingData.current.email.toLowerCase().trim());
       if (response.success) {
-        toast.success(response.message || "নতুন OTP পাঠানো হয়েছে");
+        showAlert.toast.success(response.message || "নতুন OTP পাঠানো হয়েছে");
         startResendTimer();
       } else {
-        toast.error(response.message || "ওটিপি পাঠাতে সমস্যা হয়েছে");
+        showAlert.error("OTP ত্রুটি", response.message || "ওটিপি পাঠাতে সমস্যা হয়েছে");
       }
     } catch {
-      toast.error("সার্ভার ত্রুটি");
+      showAlert.error("সার্ভার ত্রুটি", "ওটিপি পুনরায় পাঠাতে সমস্যা হয়েছে। আবার চেষ্টা করুন।");
     }
   };
+
 
   const handleGoogleLogin = () => {
     signIn("google", { callbackUrl: "/admin" });

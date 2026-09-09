@@ -10,6 +10,7 @@ import { Minus, Plus, ShoppingCart } from "lucide-react";
 import { WHATSAPP_Link } from "@/constants/links";
 import { WhatsappIcon } from "@/assets/icons";
 import { trackAddToCart, trackInitiateCheckout } from "@/lib/pixel";
+import showAlert from "@/lib/sweetalert";
 
 interface ProductDetailActionsProps {
   product: IProduct;
@@ -37,7 +38,9 @@ export default function ProductDetailActions({
     if (isOutOfStock) return;
     addItem(product, quantity);
     trackAddToCart(product, quantity);
+    showAlert.toast.success(`"${product.name}" (${toBengaliNumber(quantity)} টি) কার্টে যোগ করা হয়েছে!`);
   };
+
 
   const handleBuyNow = () => {
     if (isOutOfStock) return;

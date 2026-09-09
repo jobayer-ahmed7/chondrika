@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { toast } from "sonner";
+import { toast } from "@/lib/sweetalert";
 import { useSession } from "next-auth/react";
 import { ImageUploadDropzone } from "@/components/ui/ImageUploadDropzone";
 

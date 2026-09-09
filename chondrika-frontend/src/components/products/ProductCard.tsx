@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Eye, Package, ShoppingCart, Sparkles, Zap } from "lucide-react";
 import { useCartStore } from "@/store/useCartStore";
 import { trackAddToCart, trackInitiateCheckout } from "@/lib/pixel";
+import showAlert from "@/lib/sweetalert";
 
 interface ProductCardProps {
   product: IProduct;
@@ -42,7 +43,9 @@ export default function ProductCard({ product }: ProductCardProps) {
     e.stopPropagation();
     addItem(product, 1);
     trackAddToCart(product, 1);
+    showAlert.toast.success(`"${product.name}" কার্টে যোগ করা হয়েছে!`);
   };
+
 
   const handleDirectOrder = (e: React.MouseEvent) => {
     e.preventDefault();
