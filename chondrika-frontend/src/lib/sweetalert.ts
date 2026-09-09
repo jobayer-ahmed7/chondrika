@@ -16,6 +16,7 @@ const ChondrikaSwal = Swal.mixin({
     popup: "rounded-3xl border border-[#E8E0D0] shadow-2xl font-sans",
     title: "font-sans font-bold text-lg sm:text-xl text-[#2A0D5C]",
     htmlContainer: "font-sans text-xs sm:text-sm text-[#2A0D5C]/80 leading-relaxed",
+    actions: "gap-3",
     confirmButton:
       "rounded-xl px-5 py-2.5 font-sans font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95 cursor-pointer bg-[#2A0D5C] text-white hover:bg-[#3D1A7A]",
     cancelButton:
@@ -30,6 +31,7 @@ const ChondrikaSwal = Swal.mixin({
 const ToastMixin = Swal.mixin({
   toast: true,
   position: "top-end",
+  showCloseButton: true,
   showConfirmButton: false,
   timer: 3000,
   timerProgressBar: true,

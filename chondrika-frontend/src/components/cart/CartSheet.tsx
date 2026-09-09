@@ -42,6 +42,9 @@ export default function CartSheet() {
   } = useCartStore();
 
   const handleClearCart = async () => {
+    closeCart();
+    await new Promise<void>((resolve) => setTimeout(resolve, 0));
+
     const confirmed = await showAlert.confirm(
       "কার্ট খালি করতে চান?",
       "আপনার কার্ট থেকে সমস্ত শাড়ি কম্বো মুছে ফেলা হবে।",
