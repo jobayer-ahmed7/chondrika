@@ -19,7 +19,7 @@
 
 ## 📖 About
 
-**Chondrika** (চন্দ্রিকা) is a full-stack e-commerce platform specializing in traditional Bengali heritage sarees — including **Half Silk** (হাফ সিল্ক) and **Katan Silk** (কাতান) — as well as artisanal combo packages. The platform serves customers across Bangladesh with a seamless, no-account-required ordering experience while offering a powerful admin dashboard for business management.
+**Chondrika** (চন্দ্রিকা) is a full-stack e-commerce platform specializing in traditional Bengali heritage sarees — including **Half Silk** (হাফ সিল্ক) and **Katan** (কাতান) — as well as artisanal combo packages. The platform serves customers across Bangladesh with a seamless, no-account-required ordering experience while offering a powerful admin dashboard for business management.
 
 The entire codebase is organized as a **monorepo** containing a modern Next.js 16 frontend and a modular Express 5 backend, both written in TypeScript.
 
@@ -29,7 +29,7 @@ The entire codebase is organized as a **monorepo** containing a modern Next.js 1
 
 ### 🛍️ Storefront & Product Catalog
 - **Bilingual Bengali UI** — all customer-facing pages rendered in Bangla
-- **Product catalog** with category filtering (Katan Silk / Half Silk)
+- **Product catalog** with category filtering (Katan / Half Silk)
 - **Product detail pages** with an image carousel gallery (`ProductGallery`)
 - **Interactive combo explorer** — each product shows a `comboIncludes` breakdown of what's included in the package
 - **Category carousel** on the homepage for quick navigation

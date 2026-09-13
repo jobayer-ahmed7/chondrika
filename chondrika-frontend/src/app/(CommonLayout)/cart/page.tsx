@@ -432,7 +432,7 @@ export default function CartPage() {
               আপনার কার্ট বর্তমানে খালি আছে
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground mb-8 max-w-sm">
-              আমাদের ঐতিহ্যবাহী কাতান সিল্ক ও হাফ সিল্ক শাড়ি কালেকশন থেকে আপনার
+              আমাদের ঐতিহ্যবাহী কাতান ও হাফ সিল্ক শাড়ি কালেকশন থেকে আপনার
               পছন্দের কম্বোটি বেছে নিন।
             </p>
             <Link

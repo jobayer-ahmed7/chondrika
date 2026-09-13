@@ -393,7 +393,7 @@ export default function AdminProductsView({
   const getCategoryDisplay = (cat: string) => {
     switch (cat) {
       case "katan-silk":
-        return "Katan Silk";
+        return "Katan";
       case "half-silk":
         return "Half Silk";
       default:
@@ -439,7 +439,7 @@ export default function AdminProductsView({
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none">
           {[
             { id: "all", label: "All Categories" },
-            { id: "katan-silk", label: "Katan Silk" },
+            { id: "katan-silk", label: "Katan" },
             { id: "half-silk", label: "Half Silk" },
           ].map((cat) => (
             <button

@@ -183,7 +183,7 @@ export default function Footer() {
                   prefetch={true}
                   className="hover:text-secondary transition-colors inline-flex items-center gap-1"
                 >
-                  <span>কাতান সিল্ক শাড়ি</span>
+                  <span>কাতান শাড়ি</span>
                 </Link>
               </li>
               <li>

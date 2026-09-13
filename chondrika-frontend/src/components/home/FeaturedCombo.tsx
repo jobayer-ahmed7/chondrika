@@ -33,7 +33,7 @@ export default async function FeaturedCombo() {
           </div>
         </Reveal>
 
-        {/* Category 1: Katan Silk Combo Carousel */}
+        {/* Category 1: Katan Combo Carousel */}
         <Reveal delay={0.05}>
           <div className="mb-12 sm:mb-16">
             <CategoryCarousel

@@ -199,7 +199,7 @@ export default function AddProductPage() {
                 </label>
                 <Input
                   type="text"
-                  placeholder="e.g. অফ-হোয়াইট কাতান সিল্ক শাড়ি কম্বো"
+                  placeholder="e.g. অফ-হোয়াইট কাতান শাড়ি কম্বো"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
@@ -219,7 +219,7 @@ export default function AddProductPage() {
                     }
                     className="w-full h-10 rounded-xl border border-border bg-background px-3 text-xs text-foreground cursor-pointer"
                   >
-                    <option value="katan-silk">Katan Silk (কাতান সিল্ক)</option>
+                    <option value="katan-silk">Katan (কাতান)</option>
                     <option value="half-silk">Half Silk (হাফ সিল্ক)</option>
                   </select>
                 </div>
