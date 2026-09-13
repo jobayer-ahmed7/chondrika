@@ -2,27 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import Order from '../modules/order/order.model';
 
 /**
- * 1. Anti-Bot Honeypot Middleware
- * Automated spam bots fill hidden fields. If 'website' has a value, reject.
- */
-export const honeypotMiddleware = (
-  req: Request,
-  res: Response,
-  next: NextFunction
-): void => {
-  const honeypot = req.body?.website || req.body?.hp_website;
-  if (honeypot && String(honeypot).trim().length > 0) {
-    res.status(400).json({
-      success: false,
-      message: 'Invalid submission detected.',
-    });
-    return;
-  }
-  next();
-};
-
-/**
- * 2. In-Memory IP Rate Limiter
+ * 1. In-Memory IP Rate Limiter
  * Limits order attempts from a single IP (Max 5 requests per 15 minutes).
  */
 interface RateLimitEntry {
@@ -87,7 +67,7 @@ export const ipOrderLimiter = (
 };
 
 /**
- * 3. Phone Number Rate Limiting Middleware
+ * 2. Phone Number Rate Limiting Middleware
  * Prevents rapid repeated orders or spamming with the same phone number.
  * - Minimum 60-second cooldown between orders for the same phone.
  * - Maximum 2 orders per 30 minutes for the same phone number.

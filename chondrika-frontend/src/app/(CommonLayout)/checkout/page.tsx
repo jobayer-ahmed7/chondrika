@@ -136,9 +136,6 @@ function CheckoutContent() {
   const [customThana, setCustomThana] = useState("");
   const [address, setAddress] = useState("");
 
-  // Anti-bot Honeypot Field (hidden from real users)
-  const [websiteHoneypot, setWebsiteHoneypot] = useState("");
-
   // Submission & Validation States
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -324,7 +321,6 @@ function CheckoutContent() {
         deliveryCharge,
         total: grandTotal,
         paymentMethod: "COD" as const,
-        website: websiteHoneypot, // Honeypot field sent to backend
         fbp: getFbpCookie(),
         fbc: getFbcCookie(),
         eventSourceUrl: typeof window !== "undefined" ? window.location.href : undefined,
@@ -509,31 +505,6 @@ function CheckoutContent() {
                 noValidate
                 className="rounded-3xl border border-border/80 bg-card p-6 sm:p-8 shadow-xs space-y-6"
               >
-                {/* Anti-Bot Honeypot Field (invisible to genuine visitors) */}
-                <div
-                  style={{
-                    position: "absolute",
-                    left: "-9999px",
-                    opacity: 0,
-                    pointerEvents: "none",
-                    height: 0,
-                    width: 0,
-                    overflow: "hidden",
-                  }}
-                  aria-hidden="true"
-                >
-                  <label htmlFor="website">Website Address</label>
-                  <input
-                    id="website"
-                    type="text"
-                    name="website"
-                    tabIndex={-1}
-                    autoComplete="off"
-                    value={websiteHoneypot}
-                    onChange={(e) => setWebsiteHoneypot(e.target.value)}
-                  />
-                </div>
-
                 <div className="border-b border-border/70 pb-4">
                   <h2 className="font-sans text-lg font-bold text-foreground flex items-center gap-2">
                     <span>ডেলিভারির প্রয়োজনীয় তথ্য</span>

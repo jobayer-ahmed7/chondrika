@@ -94,7 +94,6 @@ The entire codebase is organized as a **monorepo** containing a modern Next.js 1
 - **Role-protected access** — admin-only server-side session guard
 
 ### 🛡️ Security & Anti-Abuse
-- **Honeypot trap** — invisible fields `website` / `hp_website`; bot submissions → `400`
 - **IP rate limiting** — in-memory sliding-window: max 5 orders per 15 minutes per IP
 - **Phone rate limiting** — MongoDB-backed: 60-second cooldown + max 2 orders per 30 minutes per phone number
 - **CORS allowlist** — strict origin validation with support for dynamic `FRONTEND_URL` env var
@@ -396,7 +395,6 @@ The App Router uses two layout groups:
 
 ```
 POST /api/v1/orders
-  └── honeypotMiddleware     (bot detection)
   └── ipOrderLimiter         (5 req / 15 min per IP)
   └── phoneOrderLimiter      (2 req / 30 min per phone)
   └── validateGuestOrder     (input validation)

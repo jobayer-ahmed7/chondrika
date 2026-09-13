@@ -24,7 +24,6 @@ export interface ICreateOrderPayload {
   deliveryCharge: number;
   total: number;
   paymentMethod: 'COD';
-  website?: string; // Honeypot field
   fbp?: string; // Meta Facebook Browser Cookie
   fbc?: string; // Meta Facebook Click ID
   eventSourceUrl?: string; // Meta Event Source URL

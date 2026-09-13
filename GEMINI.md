@@ -117,7 +117,7 @@ chondrika/
 │   │       │   └── cloudinary.config.ts  # Cloudinary SDK initialization
 │   │       ├── middlewares/
 │   │       │   ├── auth.ts               # auth() RBAC enforcer + authOptional() guest-passthrough
-│   │       │   ├── orderLimiter.ts       # honeypotMiddleware, ipOrderLimiter, phoneOrderLimiter
+│   │       │   ├── orderLimiter.ts       # ipOrderLimiter, phoneOrderLimiter
 │   │       │   └── upload.ts             # Multer memory storage middleware for file uploads
 │   │       ├── modules/
 │   │       │   ├── auth/
@@ -197,7 +197,7 @@ chondrika/
 - **Email / SMTP:** `nodemailer` (Gmail SMTP for 6-digit OTP delivery)
 - **File Uploads:** `multer` (memory storage) → Cloudinary (`cloudinary` SDK v2)
 - **Marketing Integration:** `facebook-nodejs-business-sdk` (Meta Conversions API / CAPI server-side events)
-- **Abuse Prevention:** Custom in-memory sliding window IP rate limiter, MongoDB-backed phone rate limiter, Honeypot bot trap
+- **Abuse Prevention:** Custom in-memory sliding window IP rate limiter, MongoDB-backed phone rate limiter
 - **HTTP Status:** `http-status` package
 
 ---
@@ -283,7 +283,7 @@ Base path: `/api/v1`
 | `GET` | `/my-orders` | `customer` | Get authenticated customer's own orders |
 | `GET` | `/` | Public | Get all orders (admin usage) |
 | `GET` | `/:orderId` | Public | Get single order by human-readable `CHN-XXXXXX` orderId |
-| `POST` | `/` | Optional | Create order — guarded by honeypot + IP limiter + phone limiter + validation |
+| `POST` | `/` | Optional | Create order — guarded by IP limiter + phone limiter + validation |
 | `PATCH` | `/:id/status` | `admin` | Update delivery/payment status |
 | `DELETE` | `/:id` | `admin` | Delete order by MongoDB `_id` |
 
@@ -353,8 +353,7 @@ The platform supports two co-existing checkout pathways:
 - `orderId` is used for customer-facing lookup (`GET /:orderId`) and the thank-you page.
 
 ### D. Anti-Abuse & Rate Limiting System
-All order creation (`POST /api/v1/orders`) passes through 3 layers of defense:
-- **Honeypot Trap** (`honeypotMiddleware`): Invisible fields `website` and `hp_website` styled off-screen. Any automated bot populating them is blocked with `400 Bad Request`.
+All order creation (`POST /api/v1/orders`) passes through 2 layers of defense:
 - **IP Rate Limiting** (`ipOrderLimiter`): In-memory sliding-window Map allowing a maximum of **5 orders per 15 minutes** per IP address. Map entries are cleaned up every 5 minutes via `setInterval`.
 - **Phone Rate Limiting** (`phoneOrderLimiter`): MongoDB-backed check enforcing:
   - A **60-second cooldown** between consecutive submissions for the same phone number.

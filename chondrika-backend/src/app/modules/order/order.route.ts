@@ -2,7 +2,6 @@ import { Router } from 'express';
 import { OrderController } from './order.controller';
 import { validateGuestOrder } from './order.validation';
 import {
-  honeypotMiddleware,
   ipOrderLimiter,
   phoneOrderLimiter,
 } from '../../middlewares/orderLimiter';
@@ -26,7 +25,6 @@ OrderRouter.delete('/:id', auth('admin'), OrderController.deleteOrder);
 // Order Placement: Supports BOTH non-logged-in guests and logged-in customers
 OrderRouter.post(
   '/',
-  honeypotMiddleware,
   ipOrderLimiter,
   phoneOrderLimiter,
   validateGuestOrder,
