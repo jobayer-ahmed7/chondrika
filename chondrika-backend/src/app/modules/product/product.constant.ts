@@ -1,1 +1,1 @@
-export const productCategories = ['katan-silk', 'half-silk'] as const;
+export const productCategories = ['katan-silk', 'half-silk'] as const; 

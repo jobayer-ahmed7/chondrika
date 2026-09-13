@@ -11,6 +11,11 @@ const ProductSchema = new Schema<IProduct>(
       required: true,
     },
     price: { type: Number, required: true, min: 0 },
+    discountPrice: {
+      type: Number,
+      required: false,
+      min: 0,
+    },
     description: { type: String, required: true, trim: true },
     comboIncludes: { type: [String], default: [] },
     colorName: { type: String, required: true, trim: true },
@@ -40,3 +45,4 @@ export default Product;
 
 
 
+ 

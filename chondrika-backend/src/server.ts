@@ -1,40 +1,33 @@
 
-import { Server } from 'http';
 import app from './app';
 import config from './app/config';
 import mongoose from 'mongoose';
 
-let server: Server;
+let connectionPromise: Promise<typeof mongoose> | undefined;
+
+const connectToDatabase = () => {
+  connectionPromise ??= mongoose.connect(config.mongodbUrl as string);
+  return connectionPromise;
+};
+
+const handler = async (req: Parameters<typeof app>[0], res: Parameters<typeof app>[1]) => {
+  await connectToDatabase();
+  app(req, res);
+};
+
+export default handler;
 
 async function main() {
   try {
-    await mongoose.connect(config.mongodbUrl as string);
-
-    server = app.listen(config.port, () => {
-      console.log(`Example app listening on port ${config.port}`);
+    await connectToDatabase();
+    app.listen(config.port, () => {
+      console.log(`Chondrika app listening on port ${config.port}`);
     });
   } catch (error) {
     console.error(error);
   }
 }
 
-void main();
-
-// if unexpected error occurs, we will close the server and exit the process
-
-process.on('unhandledRejection', (err) => {
-  console.log(`Unhandled rejection detected, shutting down...`, err);
-  if (server) {
-    server.close(() => {
-      process.exit(1);
-    });
-  } else {
-    process.exit(1);
-  }
-});
-
-process.on('uncaughtException', (err) => {
-  console.log(`Uncaught exception detected, shutting down...`, err);
-
-  process.exit(1);
-});
+if (process.env.VERCEL !== '1') {
+  void main();
+}
