@@ -16,6 +16,7 @@ export interface IProduct {
   stock: number;
   isAvailable: boolean;
   isActive: boolean;
+  sortOrder?: number;
   createdAt: Date;
   updatedAt: Date;
 }

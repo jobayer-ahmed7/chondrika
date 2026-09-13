@@ -2,7 +2,7 @@ import { IProduct } from './product.interface';
 import Product from './product.model';
 
 const getAllProductsFromDB = async () => {
-  const products = await Product.find().sort({ createdAt: -1 });
+  const products = await Product.find().sort({ sortOrder: 1, createdAt: -1 });
   return products;
 };
 
@@ -32,11 +32,24 @@ const deleteProductFromDB = async (productId: string) => {
   return product;
 };
 
+const reorderProductsInDB = async (
+  items: { id: string; sortOrder: number }[],
+) => {
+  const ops = items.map(({ id, sortOrder }) => ({
+    updateOne: {
+      filter: { _id: id },
+      update: { $set: { sortOrder } },
+    },
+  }));
+  return Product.bulkWrite(ops);
+};
+
 export const ProductService = {
   getAllProductsFromDB,
   getProductByIdFromDB,
   createProductIntoDB,
   updateProductIntoDB,
   deleteProductFromDB,
+  reorderProductsInDB,
 };
 

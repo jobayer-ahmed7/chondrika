@@ -113,10 +113,37 @@ const deleteProduct = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
+const reorderProducts = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { items } = req.body;
+    if (!Array.isArray(items) || items.length === 0) {
+      res.status(400).json({
+        success: false,
+        message: 'items array is required',
+      });
+      return;
+    }
+
+    await ProductService.reorderProductsInDB(items);
+    res.status(200).json({
+      success: true,
+      message: 'প্রোডাক্ট সিরিয়াল সফলভাবে আপডেট হয়েছে',
+    });
+  } catch (error: unknown) {
+    console.error(error);
+    const err = error as { message?: string };
+    res.status(500).json({
+      success: false,
+      message: err.message || 'সিরিয়াল আপডেট করতে সমস্যা হয়েছে',
+    });
+  }
+};
+
 export const ProductController = {
   getAllProducts,
   getProductById,
   createProduct,
   updateProduct,
   deleteProduct,
+  reorderProducts,
 };

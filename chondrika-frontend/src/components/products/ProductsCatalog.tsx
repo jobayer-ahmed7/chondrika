@@ -85,6 +85,9 @@ export default function ProductsCatalog({
           const dateB = b.createdAt ? new Date(b.createdAt).getTime() : 0;
           return dateB - dateA;
         }
+        const orderA = a.sortOrder ?? 0;
+        const orderB = b.sortOrder ?? 0;
+        if (orderA !== orderB) return orderA - orderB;
         return 0;
       });
   }, [initialProducts, filters]);

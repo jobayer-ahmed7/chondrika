@@ -127,3 +127,32 @@ export async function deleteProduct(
   }
 }
 
+export async function reorderProducts(
+  items: { id: string; sortOrder: number }[],
+  token?: string
+): Promise<{ success: boolean; message?: string }> {
+  try {
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+    };
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    const res = await fetch(`${BASE_API_URL}/products/reorder`, {
+      method: "PATCH",
+      headers,
+      body: JSON.stringify({ items }),
+    });
+
+    const data = await res.json();
+    return data;
+  } catch (error) {
+    console.error("Error reordering products:", error);
+    return {
+      success: false,
+      message: "সার্ভারের সাথে সংযোগ স্থাপন করা সম্ভব হয়নি",
+    };
+  }
+}
+

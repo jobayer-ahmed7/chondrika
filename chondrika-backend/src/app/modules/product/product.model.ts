@@ -33,6 +33,7 @@ const ProductSchema = new Schema<IProduct>(
     stock: { type: Number, required: true, default: 0, min: 0 },
     isAvailable: { type: Boolean, required: true, default: true },
     isActive: { type: Boolean, default: true },
+    sortOrder: { type: Number, default: 0 },
   },
   { timestamps: true },
 );
