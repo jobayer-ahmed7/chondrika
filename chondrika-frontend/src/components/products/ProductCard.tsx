@@ -30,11 +30,13 @@ export default function ProductCard({ product }: ProductCardProps) {
 
   const hasDiscount = Boolean(
     product.discountPrice &&
-      product.discountPrice > 0 &&
-      product.discountPrice < product.price
+    product.discountPrice > 0 &&
+    product.discountPrice < product.price,
   );
   const effectivePrice = hasDiscount ? product.discountPrice! : product.price;
-  const discountAmount = hasDiscount ? product.price - product.discountPrice! : 0;
+  const discountAmount = hasDiscount
+    ? product.price - product.discountPrice!
+    : 0;
 
   const productDetailUrl = `/products/${product._id}`;
 
@@ -46,7 +48,6 @@ export default function ProductCard({ product }: ProductCardProps) {
     showAlert.toast.success(`"${product.name}" কার্টে যোগ করা হয়েছে!`);
   };
 
-
   const handleDirectOrder = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -54,7 +55,7 @@ export default function ProductCard({ product }: ProductCardProps) {
     try {
       sessionStorage.setItem(
         "chondrika_direct_item",
-        JSON.stringify({ product, quantity: 1 })
+        JSON.stringify({ product, quantity: 1 }),
       );
     } catch (err) {
       console.warn("Could not set direct checkout item in session", err);
@@ -97,43 +98,32 @@ export default function ProductCard({ product }: ProductCardProps) {
           </div>
         )}
 
-        {/* Floating Category & Color Badges */}
-        <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-wrap gap-1 z-10">
+        {/* floating badges */}
+        <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 flex flex-wrap items-center justify-between gap-1.5 z-10">
+          <div className="flex gap-1.5">
           <Badge
             variant="secondary"
-            className="bg-primary/90 text-primary-foreground backdrop-blur-md px-1.5 py-0.2 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[11px] font-medium tracking-wide shadow-sm"
+            className="bg-primary/90 text-primary-foreground backdrop-blur-md px-1.5 py-0.5 sm:px-2.5 sm:py-0.5 text-[9px] sm:text-[11px] font-medium tracking-wide shadow-sm"
           >
             {getCategoryLabel(product.category)}
           </Badge>
           {hasDiscount && (
             <Badge
               variant="destructive"
-              className="bg-amber-600 text-white border-0 px-1.5 py-0.2 sm:px-2 sm:py-0.5 text-[9px] sm:text-[10px] font-bold shadow-xs"
+              className="bg-amber-600 text-white border-0 px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[9px] sm:text-[10px] font-bold shadow-xs"
             >
-              ৳{discountAmount} ছাড়
+              ৳{discountAmount} ছাড়
             </Badge>
           )}
-          {product.colorName && (
-            <Badge
-              variant="outline"
-              className="hidden sm:inline-flex bg-card/90 text-foreground border-border/80 backdrop-blur-md px-2 py-0.5 text-[11px]"
-            >
-              {product.colorName}
-            </Badge>
-          )}
-        </div>
-
-        {/* Stock Badge */}
-        <div className="absolute top-2 right-2 sm:top-3 sm:right-3 z-10">
+          </div>
           {product.isAvailable && product.stock > 0 ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/90 px-1.5 py-0.2 sm:px-2 sm:py-0.5 text-[8px] sm:text-[10px] font-medium text-white shadow-xs backdrop-blur-xs">
-              <span className="h-1.2 w-1.2 rounded-full bg-white animate-pulse" />
+            <Badge className="border-0 bg-emerald-500/90 px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[9px] sm:text-[10px] font-medium text-white shadow-xs backdrop-blur-xs">
               স্টকে আছে
-            </span>
+            </Badge>
           ) : (
-            <span className="inline-flex items-center rounded-full bg-destructive/90 px-1.5 py-0.2 sm:px-2 sm:py-0.5 text-[8px] sm:text-[10px] font-medium text-white shadow-xs">
+            <Badge className="border-0 bg-destructive/90 px-1.5 py-0.5 sm:px-2 sm:py-0.5 text-[9px] sm:text-[10px] font-medium text-white shadow-xs">
               স্টক শেষ
-            </span>
+            </Badge>
           )}
         </div>
 
@@ -220,22 +210,22 @@ export default function ProductCard({ product }: ProductCardProps) {
               type="button"
               whileTap={{ scale: 0.92 }}
               onClick={handleAddToCart}
-              className="flex-1 xs:flex-none inline-flex items-center justify-center gap-1 h-6.5 sm:h-8 px-2 sm:px-2.5 rounded-lg border border-border/80 bg-background text-foreground hover:bg-muted font-sans text-[10px] sm:text-xs font-medium transition-colors cursor-pointer"
+              className="flex-1 xs:flex-none inline-flex items-center justify-center gap-1 h-[1.95rem] sm:h-[2.4rem] px-2 sm:px-2.5 rounded-lg border border-border/80 bg-background text-foreground hover:bg-muted font-sans text-[10px] sm:text-xs font-medium transition-colors cursor-pointer"
               title="কার্টে যোগ করুন"
             >
               <ShoppingCart className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-secondary" />
-              <span>কার্ট</span>
+              <span>কার্ট করুন</span>
             </motion.button>
             <motion.button
               type="button"
               whileTap={{ scale: 0.92 }}
               onClick={handleDirectOrder}
               disabled={!product.isAvailable || product.stock <= 0}
-              className="flex-1 xs:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 h-6.5 sm:h-8 px-2.5 sm:px-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40 font-sans text-[10px] sm:text-xs font-semibold transition-colors shadow-xs cursor-pointer"
+              className="flex-1 xs:flex-none inline-flex items-center justify-center gap-1 sm:gap-1.5 h-[1.95rem] sm:h-[2.4rem] px-2.5 sm:px-3 rounded-lg bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-40 font-sans text-[10px] sm:text-xs font-semibold transition-colors shadow-xs cursor-pointer"
               title="সরাসরি চেকআউটে অর্ডার করুন"
             >
               <Zap className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-secondary" />
-              <span>অর্ডার</span>
+              <span>অর্ডার করুন</span>
             </motion.button>
           </div>
         </div>

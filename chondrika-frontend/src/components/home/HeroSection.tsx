@@ -43,7 +43,7 @@ export default function HeroSection() {
 
       {/* Royal Overlay */}
       <div
-        className="absolute inset-0 bg-gradient-to-b from-[#2A0D5C]/90 via-[#22094c]/85 to-[#15042e]/92 pointer-events-none"
+        className="absolute inset-0 bg-linear-to-b from-[#2A0D5C]/90 via-[#22094c]/85 to-[#15042e]/92 pointer-events-none"
         aria-hidden="true"
       />
 

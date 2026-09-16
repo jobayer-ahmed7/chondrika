@@ -251,7 +251,7 @@ export default function CategoryCarousel({
                     {viewAllCardTitle}
                   </h4>
 
-                  <p className="font-sans text-xs text-muted-foreground max-w-[200px] leading-relaxed">
+                  <p className="font-sans text-xs text-muted-foreground max-w-50 leading-relaxed">
                     আমাদের শপের সকল প্রিমিয়াম {title}-এর তালিকা দেখুন
                   </p>
                 </div>
@@ -260,10 +260,10 @@ export default function CategoryCarousel({
                 <div className="relative z-10 w-full pt-3 border-t border-border/50">
                   <motion.div
                     whileTap={{ scale: 0.95 }}
-                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary py-2.5 px-4 font-sans text-xs font-semibold text-primary-foreground shadow-sm transition-colors group-hover:bg-primary/90"
+                    className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-primary py-3 px-5 font-sans text-xs font-semibold text-primary-foreground shadow-sm transition-colors group-hover:bg-primary/90"
                   >
                     <span>সব কম্বো দেখুন</span>
-                    <ArrowRight className="h-3.5 w-3.5 text-secondary" />
+                    <ArrowRight className="h-4 w-4 text-secondary" />
                   </motion.div>
                 </div>
               </Link>
