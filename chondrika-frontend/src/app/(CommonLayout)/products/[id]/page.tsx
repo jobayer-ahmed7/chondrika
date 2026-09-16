@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fetchAllProducts, fetchProductById } from "@/services/product.service";
 import ProductGallery from "@/components/products/ProductGallery";
-import ProductCard from "@/components/products/ProductCard";
+import RelatedProductsSection from "@/components/products/RelatedProductsSection";
 import ProductDetailActions from "@/components/products/ProductDetailActions";
 import ProductViewTracker from "@/components/products/ProductViewTracker";
 import { formatPriceBDT, getCategoryLabel } from "@/lib/utils";
@@ -26,7 +26,6 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import Reveal from "@/components/motion/Reveal";
-import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 import CouponBanner from "@/components/shared/CouponBanner";
 
 interface ProductPageProps {
@@ -265,40 +264,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
 
         {/* Related Products Section */}
-        {relatedProducts.length > 0 && (
-          <div className="mt-20 border-t border-border/70 pt-12 space-y-6">
-            <Reveal>
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="font-sans text-xl sm:text-2xl font-bold text-foreground">
-                    একই ক্যাটাগরির আরো কম্বো
-                  </h2>
-                  <p className="text-xs sm:text-sm text-muted-foreground">
-                    {getCategoryLabel(product.category)} কালেকশন থেকে আপনার পছন্দের অন্যান্য শাড়ি কম্বো
-                  </p>
-                </div>
-
-                <Link
-                  href="/products"
-                  className="hidden sm:inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:underline"
-                >
-                  সব দেখুন →
-                </Link>
-              </div>
-            </Reveal>
-
-            <StaggerContainer
-              staggerTime={0.07}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"
-            >
-              {relatedProducts.map((relProduct) => (
-                <StaggerItem key={relProduct._id}>
-                  <ProductCard product={relProduct} />
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </div>
-        )}
+        <RelatedProductsSection
+          products={relatedProducts}
+          category={product.category}
+        />
       </div>
       <CouponBanner/>
     </main>
