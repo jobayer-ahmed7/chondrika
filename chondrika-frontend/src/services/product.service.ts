@@ -3,10 +3,30 @@ import { IProduct, ProductsApiResponse, ProductApiResponse } from "@/types/produ
 const BASE_API_URL =
   process.env.NEXT_PUBLIC_API_URL;
 
-export async function fetchAllProducts(): Promise<IProduct[]> {
+export interface FetchProductsParams {
+  category?: string;
+  limit?: number;
+  exclude?: string;
+}
+
+export async function fetchAllProducts(
+  params?: FetchProductsParams
+): Promise<IProduct[]> {
   try {
-    const res = await fetch(`${BASE_API_URL}/products`, {
-      next: { revalidate: 60, tags: ["products"] },
+    const searchParams = new URLSearchParams();
+    if (params?.category) searchParams.set("category", params.category);
+    if (params?.limit) searchParams.set("limit", params.limit.toString());
+    if (params?.exclude) searchParams.set("exclude", params.exclude);
+
+    const queryString = searchParams.toString();
+    const url = queryString
+      ? `${BASE_API_URL}/products?${queryString}`
+      : `${BASE_API_URL}/products`;
+
+    const tag = params?.category ? `products-${params.category}` : "products";
+
+    const res = await fetch(url, {
+      next: { revalidate: 60, tags: [tag] },
     });
 
     if (!res.ok) {

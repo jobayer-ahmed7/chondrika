@@ -1,9 +1,14 @@
 import { Request, Response } from 'express';
 import { ProductService } from './product.service';
 
-const getAllProducts = async (_req: Request, res: Response): Promise<void> => {
+const getAllProducts = async (req: Request, res: Response): Promise<void> => {
   try {
-    const products = await ProductService.getAllProductsFromDB();
+    const { category, limit, exclude } = req.query;
+    const products = await ProductService.getAllProductsFromDB({
+      category: typeof category === 'string' ? category : undefined,
+      limit: limit ? Number(limit) : undefined,
+      exclude: typeof exclude === 'string' ? exclude : undefined,
+    });
     res.status(200).json({ success: true, data: products });
   } catch (error) {
     console.error(error);

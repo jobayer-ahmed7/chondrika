@@ -12,8 +12,8 @@ const OrderRouter = Router();
 // Private customer route: Get orders belonging to authenticated customer
 OrderRouter.get('/my-orders', auth('customer'), OrderController.getMyOrders);
 
-// Admin or General Order listing
-OrderRouter.get('/', OrderController.getAllOrders);
+// Admin Order listing
+OrderRouter.get('/', auth('admin'), OrderController.getAllOrders);
 
 // Single order details by human-readable orderId
 OrderRouter.get('/:orderId', OrderController.getOrderByOrderId);

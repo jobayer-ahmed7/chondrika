@@ -38,6 +38,9 @@ const ProductSchema = new Schema<IProduct>(
   { timestamps: true },
 );
 
+ProductSchema.index({ category: 1, sortOrder: 1, createdAt: -1 });
+ProductSchema.index({ sortOrder: 1, createdAt: -1 });
+
 // product model
 
 const Product = model<IProduct>('Product', ProductSchema);

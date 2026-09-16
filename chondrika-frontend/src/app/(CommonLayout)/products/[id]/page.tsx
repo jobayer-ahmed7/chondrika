@@ -70,10 +70,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     notFound();
   } 
 
-  const allProducts = await fetchAllProducts();
-  const relatedProducts = allProducts
-    .filter((p) => p._id !== product._id && p.category === product.category)
-    .slice(0, 4);
+  const relatedProducts = await fetchAllProducts({
+    category: product.category,
+    exclude: String(product._id),
+    limit: 4,
+  });
 
   return (
     <main className="min-h-screen pb-20">

@@ -9,12 +9,15 @@ const generateOrderId = (): string => {
 };
 
 const getAllOrdersFromDB = async () => {
-  const orders = await Order.find().sort({ createdAt: -1 });
+  const orders = await Order.find()
+    .sort({ createdAt: -1 })
+    .select('-fbp -fbc -eventSourceUrl')
+    .lean();
   return orders;
 };
 
 const getOrderByOrderIdFromDB = async (orderId: string) => {
-  const order = await Order.findOne({ orderId }).populate('items.product');
+  const order = await Order.findOne({ orderId }).lean();
   return order;
 };
 
@@ -46,12 +49,12 @@ const createOrderIntoDB = async (orderData: Partial<IOrder>) => {
           0
         );
 
-  // 4. Validate coupon code if provided
+  // 4. Atomically validate and claim coupon code if provided
   let calculatedDiscount = 0;
   let appliedCouponCode: string | undefined = undefined;
 
   if (orderData.couponCode) {
-    const couponValidation = await CouponService.validateCouponCode(
+    const couponValidation = await CouponService.applyAndIncrementCoupon(
       orderData.couponCode,
       subtotal
     );
@@ -59,8 +62,6 @@ const createOrderIntoDB = async (orderData: Partial<IOrder>) => {
     if (couponValidation.isValid && typeof couponValidation.discountAmount === 'number') {
       calculatedDiscount = couponValidation.discountAmount;
       appliedCouponCode = couponValidation.coupon?.code || orderData.couponCode.trim().toUpperCase();
-      // Increment coupon usage
-      await CouponService.incrementCouponUsage(appliedCouponCode);
     }
   }
 
@@ -85,14 +86,21 @@ const createOrderIntoDB = async (orderData: Partial<IOrder>) => {
     deliveryStatus: orderData.deliveryStatus || 'pending',
   };
 
-  const newOrder = await Order.create(finalOrderData);
-  return newOrder;
+  try {
+    const newOrder = await Order.create(finalOrderData);
+    return newOrder;
+  } catch (err) {
+    if (appliedCouponCode) {
+      await CouponService.rollbackCouponUsage(appliedCouponCode).catch(() => {});
+    }
+    throw err;
+  }
 };
 
 const getMyOrdersFromDB = async (userId: string) => {
   const orders = await Order.find({ user: userId })
     .sort({ createdAt: -1 })
-    .populate('items.product');
+    .lean();
   return orders;
 };
 
@@ -111,24 +119,24 @@ const updateOrderStatusIntoDB = async (
     const order = await Order.findOneAndUpdate({ orderId: identifier }, updatePayload, {
       returnDocument: 'after',
       runValidators: true,
-    }).populate('items.product');
+    }).lean();
     return order;
   }
 
   const order = await Order.findByIdAndUpdate(identifier, updatePayload, {
     new: true,
     runValidators: true,
-  }).populate('items.product');
+  }).lean();
   return order;
 };
 
 const deleteOrderFromDB = async (identifier: string) => {
   if (identifier.startsWith('CHN-')) {
-    const order = await Order.findOneAndDelete({ orderId: identifier });
+    const order = await Order.findOneAndDelete({ orderId: identifier }).lean();
     return order;
   }
 
-  const order = await Order.findByIdAndDelete(identifier);
+  const order = await Order.findByIdAndDelete(identifier).lean();
   return order;
 };
 

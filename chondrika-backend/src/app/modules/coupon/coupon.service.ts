@@ -52,12 +52,12 @@ const createCouponIntoDB = async (payload: Partial<ICoupon>) => {
 };
 
 const getAllCouponsFromDB = async () => {
-  const coupons = await Coupon.find().sort({ createdAt: -1 });
+  const coupons = await Coupon.find().sort({ createdAt: -1 }).lean();
   return coupons;
 };
 
 const getCouponByIdFromDB = async (id: string) => {
-  const coupon = await Coupon.findById(id);
+  const coupon = await Coupon.findById(id).lean();
   return coupon;
 };
 
@@ -102,7 +102,7 @@ const validateCouponCode = async (
   }
 
   const normalizedCode = code.trim().toUpperCase();
-  const coupon = await Coupon.findOne({ code: normalizedCode });
+  const coupon = await Coupon.findOne({ code: normalizedCode }).lean();
 
   if (!coupon) {
     return {
@@ -166,6 +166,86 @@ const validateCouponCode = async (
   };
 };
 
+// Atomically validate and increment coupon in a single DB operation to eliminate race conditions
+const applyAndIncrementCoupon = async (
+  code: string,
+  subtotal: number,
+): Promise<ValidateCouponResult> => {
+  if (!code || typeof code !== 'string') {
+    return {
+      isValid: false,
+      message: 'কুপন কোড প্রদান করা আবশ্যক। (Coupon code is required)',
+    };
+  }
+
+  const normalizedCode = code.trim().toUpperCase();
+  const now = new Date();
+
+  // Atomically check eligibility and increment usageCount in one round-trip
+  const coupon = await Coupon.findOneAndUpdate(
+    {
+      code: normalizedCode,
+      isActive: true,
+      $and: [
+        {
+          $or: [
+            { expiresAt: null },
+            { expiresAt: { $gt: now } },
+          ],
+        },
+        {
+          $or: [
+            { usageLimit: null },
+            { $expr: { $lt: ['$usageCount', '$usageLimit'] } },
+          ],
+        },
+        {
+          $or: [
+            { minOrderAmount: { $exists: false } },
+            { minOrderAmount: 0 },
+            { minOrderAmount: { $lte: subtotal } },
+          ],
+        },
+      ],
+    },
+    { $inc: { usageCount: 1 } },
+    { returnDocument: 'after' },
+  ).lean();
+
+  if (!coupon) {
+    // Determine the specific reason for failure for clear customer feedback
+    return validateCouponCode(normalizedCode, subtotal);
+  }
+
+  let discount = 0;
+  if (coupon.discountType === 'percentage') {
+    discount = Math.round((subtotal * coupon.discountAmount) / 100);
+    if (coupon.maxDiscountAmount && discount > coupon.maxDiscountAmount) {
+      discount = coupon.maxDiscountAmount;
+    }
+  } else {
+    discount = coupon.discountAmount;
+  }
+
+  discount = Math.min(subtotal, Math.max(0, discount));
+
+  return {
+    isValid: true,
+    message: 'কুপনটি সফলভাবে প্রয়োগ করা হয়েছে! (Coupon applied successfully)',
+    coupon,
+    discountAmount: discount,
+  };
+};
+
+const rollbackCouponUsage = async (code: string) => {
+  if (!code) return;
+  const normalizedCode = code.trim().toUpperCase();
+  await Coupon.findOneAndUpdate(
+    { code: normalizedCode, usageCount: { $gt: 0 } },
+    { $inc: { usageCount: -1 } },
+  );
+};
+
 const incrementCouponUsage = async (code: string) => {
   if (!code) return;
   const normalizedCode = code.trim().toUpperCase();
@@ -182,6 +262,8 @@ export const CouponService = {
   updateCouponInDB,
   deleteCouponFromDB,
   validateCouponCode,
+  applyAndIncrementCoupon,
+  rollbackCouponUsage,
   incrementCouponUsage,
   generateRandomAlphabetCode,
 };
