@@ -7,9 +7,9 @@ import CategoryCarousel from "./CategoryCarousel";
 export default async function FeaturedCombo() {
   const allProducts = await fetchAllProducts();
 
-  // Filter products by category (katan-silk and half-silk)
+  // Filter products by category (katan and half-silk)
   const katanProducts = allProducts.filter(
-    (product) => product.category === "katan-silk"
+    (product) => product.category === "katan"
   );
   const halfSilkProducts = allProducts.filter(
     (product) => product.category === "half-silk"
@@ -38,7 +38,7 @@ export default async function FeaturedCombo() {
           <div className="mb-12 sm:mb-16">
             <CategoryCarousel
               title="কাতান কম্বো"
-              categorySlug="katan-silk"
+              categorySlug="katan"
               viewAllText="সব দেখুন"
               viewAllCardTitle="সকল কাতান কম্বো দেখুন"
               products={katanProducts}

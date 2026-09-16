@@ -45,7 +45,7 @@ export default function AddProductPage() {
   const { data: session } = useSession();
 
   const [name, setName] = useState("");
-  const [category, setCategory] = useState<"katan-silk" | "half-silk">("katan-silk");
+  const [category, setCategory] = useState<"katan" | "half-silk">("katan");
   const [price, setPrice] = useState("");
   const [discountPrice, setDiscountPrice] = useState("");
   const [colorName, setColorName] = useState("");
@@ -215,11 +215,11 @@ export default function AddProductPage() {
                   <select
                     value={category}
                     onChange={(e) =>
-                      setCategory(e.target.value as "katan-silk" | "half-silk")
+                      setCategory(e.target.value as "katan" | "half-silk")
                     }
                     className="w-full h-10 rounded-xl border border-border bg-background px-3 text-xs text-foreground cursor-pointer"
                   >
-                    <option value="katan-silk">Katan (কাতান)</option>
+                    <option value="katan">Katan (কাতান)</option>
                     <option value="half-silk">Half Silk (হাফ সিল্ক)</option>
                   </select>
                 </div>

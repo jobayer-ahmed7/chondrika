@@ -133,7 +133,7 @@ chondrika/
 │   │       │   ├── product/
 │   │       │   │   ├── product.interface.ts  # IProduct
 │   │       │   │   ├── product.model.ts      # Mongoose Product schema
-│   │       │   │   ├── product.constant.ts   # productCategories: ['katan-silk' (Katan), 'half-silk' (Half Silk)]
+│   │       │   │   ├── product.constant.ts   # productCategories: ['katan' (Katan), 'half-silk' (Half Silk)]
 │   │       │   │   ├── product.service.ts    # getAllProducts, getProductById, createProduct, updateProduct, deleteProduct
 │   │       │   │   ├── product.controller.ts # Route handlers
 │   │       │   │   └── product.route.ts      # GET /, GET /:productId, POST /, PATCH /:productId, DELETE /:productId

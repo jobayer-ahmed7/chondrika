@@ -51,8 +51,8 @@ function EditProductFormContent({
   const { data: session } = useSession();
 
   const [name, setName] = useState(product.name || "");
-  const [category, setCategory] = useState<"katan-silk" | "half-silk">(
-    product.category === "half-silk" ? "half-silk" : "katan-silk"
+  const [category, setCategory] = useState<"katan" | "half-silk">(
+    product.category === "half-silk" ? "half-silk" : "katan"
   );
   const [price, setPrice] = useState(String(product.price ?? ""));
   const [discountPrice, setDiscountPrice] = useState(
@@ -236,11 +236,11 @@ function EditProductFormContent({
                   <select
                     value={category}
                     onChange={(e) =>
-                      setCategory(e.target.value as "katan-silk" | "half-silk")
+                      setCategory(e.target.value as "katan" | "half-silk")
                     }
                     className="w-full h-9.5 rounded-xl border border-border bg-background px-3 text-xs text-foreground cursor-pointer"
                   >
-                    <option value="katan-silk">Katan (কাতান)</option>
+                    <option value="katan">Katan (কাতান)</option>
                     <option value="half-silk">Half Silk (হাফ সিল্ক)</option>
                   </select>
                 </div>

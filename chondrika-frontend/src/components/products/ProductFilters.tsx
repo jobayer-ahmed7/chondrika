@@ -21,7 +21,7 @@ interface ProductFiltersProps {
 
 const CATEGORIES = [
   { id: "all", label: "সব কম্বো" },
-  { id: "katan-silk", label: "কাতান " },
+  { id: "katan", label: "কাতান " },
   { id: "half-silk", label: "হাফ সিল্ক" },
 ];
 

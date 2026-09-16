@@ -179,7 +179,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="/products?category=katan-silk"
+                  href="/products?category=katan"
                   prefetch={true}
                   className="hover:text-secondary transition-colors inline-flex items-center gap-1"
                 >

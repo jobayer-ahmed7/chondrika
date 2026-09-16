@@ -1,7 +1,7 @@
 export interface IProduct {
   _id: string;
   name: string;
-  category: "katan-silk" | "half-silk" | string;
+  category: "katan" | "half-silk" | string;
   price: number;
   discountPrice?: number;
   description: string;

@@ -5,7 +5,7 @@ import { productCategories } from "./product.constant";
 export interface IProduct {
   _id: Types.ObjectId; 
   name: string;                       // e.g. "অফ-হোয়াইট হাফ সিল্ক শড়ি কম্বো"
-  category: typeof productCategories[number];  // "katan-silk" | "half-silk"
+  category: typeof productCategories[number];  // "katan" | "half-silk"
   price: number;                      // 1350 or 1450
   discountPrice?: number;             // discounted price e.g. 1150 (optional)
   description: string;                // combo contents, Bengali, plain text

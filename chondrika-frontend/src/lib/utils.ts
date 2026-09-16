@@ -29,7 +29,7 @@ export function formatPriceBDT(price: number): string {
 
 export function getCategoryLabel(category: string): string {
   switch (category) {
-    case "katan-silk":
+    case "katan":
       return "কাতান";
     case "half-silk":
       return "হাফ সিল্ক";
